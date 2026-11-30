@@ -194,7 +194,7 @@ Write an equation using R code that correctly calculates the quantities provided
 ```{r}
 # Use the round() function to round your answers to two decimal places.
 e_x <- round(0.05 * 36.5 + 0.95 * -3.5, 2)
-se_x <- round((36.5 + 3.5) * sqrt(0.05 * 0.95), 2)
+se_x <- round(sqrt(0.05*(36.5-e_x)^2+ 0.95*(-3.5-e_x)^2), 2)
 
 all.equal(e_x, -1.5)
 all.equal(se_x, 8.72)

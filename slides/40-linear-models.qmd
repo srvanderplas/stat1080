@@ -1,0 +1,371 @@
+---
+title: "1.40 Linear Regression"
+format: revealjs
+code-annotations: hover
+lightbox:  true
+bibliography: refs.bib
+csl: chicago-syllabus.csl
+---
+```{r}
+library(tidyverse)
+library(mvtnorm)
+```
+
+# Describing Variable Relationships
+
+## Direction
+
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| out-width: 100%
+#| fig-alt: A set of two plots, with the left labeled 'Direction- Positive' and the right labeled 'Direction- Negative'. On the left, the points start in the bottom left and spread to the top right; on the right, the points start in the top left and spread to the bottom right. Text on the top of the left plot emphasizes this relationship - 'Low values of x -> low values of y, high values of x -> high values of y'; similar text on the top of the right plot emphasizes the hallmark of a negative relationship - 'low values of x -> high values of y, high values of x -> low values of y'. 
+set.seed(20200404)
+dat <- tibble(
+  Direction = rep(c("Positive", "Negative"), 
+                  each = 100),
+  x = rep(rnorm(100, 
+                seq(-5, 5, length.out = 100), 
+                sd = .2), times = 2),
+  sign = ifelse(Direction == "Positive", 1, -1),
+  y = rnorm(200, x, .5)*sign) |>
+  mutate(Direction = factor(Direction, levels = unique(Direction)))
+
+txt <- tibble(
+  Direction = c("Positive", "Negative"),
+  x = c(-1, -1), 
+  y = c(4.5, -4.5), 
+  label = c(
+    "Low values of x -> Low values of y\nHigh values of x -> High values of y", 
+    "Low values of x -> High values of y\nHigh values of x -> Low values of y")) |>
+  mutate(Direction = factor(Direction, levels = unique(Direction)))
+
+ggplot() + 
+  geom_point(data = dat, aes(x = x, y = y)) + 
+  geom_text(data = txt, aes(x = x, y = y, label = label), inherit.aes = F) + 
+  facet_wrap(~Direction, labeller = label_both)+ 
+  theme_bw()  + 
+  theme(axis.title = element_blank(), axis.text = element_blank()) 
+```
+
+
+Positive slope: as $x$ increases, $y$ increases too.
+
+Negative slope: as $x$ increases, $y$ decreases.
+
+## Form
+
+The **form** of an association is whether it follows a linear pattern, or some sort of more complicated pattern - periodic, polynomial (quadratic, cubic, etc.)
+
+```{r, fig.width = 8, fig.height = 2.5, out.width = "100%"}
+#| fig-width: 8
+#| fig-height: 2.5
+#| out-width: 100%
+#| fig-alt: "A set of 4 plots showing linear, quadratic, periodic, and a dinosaur in the pattern of the points. The linear form has points increasing from left to right across the plot in a straight line. In the quadratic form, the points make a 'u' shape. In the periodic form, there is a up-down-up-down-up pattern. And the dinosaur points show the outline of a t-rex."
+#| 
+set.seed(20200404)
+library(datasauRus)
+library(dplyr)
+data("datasaurus_dozen")
+d2 <- datasaurus_dozen |>
+  dplyr::filter(dataset == "dino")
+dat <- tibble(Form = rep(c("Linear", "Quadratic", "Periodic"), each = 100),
+              x = rep(rnorm(100, seq(-5, 6, length.out = 100), sd = .2), times = 3),
+              y = rnorm(300, ifelse(Form == "Linear", x, ifelse(Form == "Quadratic", x^2 * 1/6 - 3, 5*sin(x))), 1)) %>%
+  bind_rows(mutate(d2, Form = "Dinosaur")) %>%
+  group_by(Form) %>%
+  mutate(x = scale(x), y = scale(y)) %>%
+  ungroup() %>%
+  mutate(Form = factor(Form, levels = c("Linear", "Quadratic", "Periodic", "Dinosaur")))
+
+ggplot() + 
+  geom_point(data = dat, aes(x = x, y = y)) + 
+  facet_wrap(~Form, labeller = label_both, ncol = 4) +
+  coord_fixed(xlim = c(-2, 2), ylim = c(-2, 2))  + 
+  theme_bw() + 
+  theme(axis.title = element_blank(), axis.text = element_blank())
+```
+## Strength
+
+The **strength** of an association indicates how well the value of one variable can be predicted if you know the value of the other variable.
+
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| out-width: 100%
+#| fig-alt: A series of plots which show no association, very weak association (cor = 0.2), weak association (cor = 0.4), moderate association (cor = 0.65), strong association (cor = 0.85), and very strong association (cor = 0.99)
+set.seed(20200403)
+dat <- tibble(Strength = c("No Assoc", "Very Weak", "Weak", "Moderate", "Strong", "Very Strong"), p = c(0, .2, .4, .65, .85, .99), 
+              dat = purrr::map(p, ~rmvnorm(75, c(0, 0), matrix(c(1, ., ., 1), nrow = 2)) %>% as.data.frame() %>% set_names(c("x", "y")))) %>%
+  mutate(Strength = factor(Strength, levels = Strength)) %>%
+  unnest("dat") %>%
+  group_by(Strength) %>%
+  mutate(x = scale(x), y = scale(y))
+
+ggplot(data = dat, aes(x = x, y = y)) + 
+  geom_point() + 
+  facet_wrap(~Strength, labeller = label_both, ncol = 3) + 
+  geom_smooth(method = "lm", se = F) + 
+  theme_bw() + 
+  theme(axis.title = element_blank(), 
+        axis.ticks = element_blank(), 
+        axis.text = element_blank()) 
+```
+
+
+We can describe the strength and direction of a *linear* relationship using the **correlation coefficient**
+
+## Correlation Coefficient
+
+::: columns
+::: column
+
+![](https://imgs.xkcd.com/comics/linear_regression.png){fig-alt="XKCD about weak correlations. It shows two panels - the first has a straight line, and the annotation in red of R^2 = 0.06. The second shows the same dots with some connected with red lines, constellation style, labeled Rexthor, the dog-bearer. Underneath, the text says 'I don't trust linear regressions when it's harder to guess the direction of the correlation from the scatter plot than to find new constellations on it.' The mouseover text says 'The 95% confidence interval suggests that Rexthor's dog could also be a cat, or possibly a teapot.'"}
+
+
+- Correlation only measures **linear** relationships
+
+- It is not an appropriate summary measure for non-linear relationships
+
+:::
+::: column
+
+```{r}
+#| fig.width: 6
+#| fig.height: 6
+#| out.width: "100%"
+#| ffmpeg.format: 'gif'
+#| fig.show: 'animate'
+#| dev: "png"
+#| dpi: 300
+#| interval: 1
+#| aniopts: "controls"
+
+dsd <- datasaurus_dozen
+
+plot_dsd <- function(name) {
+  df <- dsd %>% filter(dataset == name)
+  p <- ggplot(df, aes(x = x - 7, y = y)) + 
+    geom_point() + 
+    coord_cartesian(xlim = c(0, 100), ylim = c(0, 100)) +
+    ggtitle(sprintf("X: %.2f (SD = %.2f), Y: %.2f (SD = %.2f), r = %.2f", mean(df$x), sd(df$x), mean(df$y), sd(df$y), cor(df$x, df$y))) + 
+    theme_bw() + 
+    theme(axis.text = element_blank(), axis.title = element_blank())
+  print(p)
+}
+
+purrr::walk(unique(dsd$dataset), plot_dsd)
+```
+:::
+:::
+
+
+# Linear Regression, Explained Visually
+
+## Head-Brain Relationship
+
+[[R.J. Gladstone (1905). "A Study of the Relations of the Brain to the Size of the Head", Biometrika, Vol. 4, p 105-123. ](https://www.jstor.org/stable/pdf/2331533.pdf)]{.small}
+
+::: columns
+::: column
+
+- 237 autopsies at Middlesex Hospital, London
+
+> "No case has been included in which the brain showed a condition which would have obviously affected its weight, nor have individuals with foreign or Jewish names been included."
+
+[😱 This is not acceptable in 2026, yikes. But, in 1905, this was reasonable for science. 😬]{.fragment}
+
+::: {.fragment}
+Variables:
+
+- Gender
+- Age (20 - 45 or 46+)
+- Brain Weight (g)
+- Head Size (cubic cm)
+
+:::
+
+::: 
+::: column
+![Skull Measurement Diagram from the paper](images/brain-size-diagram.png){fig-alt="An illustration of how the dimensions of the brain were measured, showing the circumference and the cross-sectional measurements."}
+:::
+:::
+
+## Graphical Summary
+
+```{r}
+#| fig-width: 8
+#| fig-height: 5
+#| fig-alt: A scatterplot of Head Circumference (cm) on the x-axis and Brain Weight (g) on the y-axis. Points are colored by Gender, with orange points representing females and purple points representing males. There is a linear relationship between head circumference and brain weight, with orange (female) data points concentrated on the lower left 2/3 of the plot, and the purple points are concentrated on the upper right 2/3 of the plot. There is a fair amount of overlap between the two groups of points in the middle of the plot. As the head circumference increases, it appears that the variability in brain weight also increases, as the points lie on a fan-shaped wedge through the plot.  
+
+brain <- read_csv("head-brain.csv") |>
+  mutate(Gender = factor(Gender, labels = c("Male", "Female")))
+
+ggplot(brain, aes(x = Head, y = Brain, color = Gender)) + geom_point() + 
+  labs(x = "Head Circumference (cm)", y = "Brain Weight (g)") + 
+  scale_color_manual("Gender", values = c("Male" = "#472151", "Female" = "#ffa345")) + 
+  theme_bw() + 
+  theme(legend.position = "bottom")
+```
+
+- Brain weight is hard to measure (unless you're dead)
+
+- Head circumference is easy to measure
+
+Goal: Predict brain weight using head circumference
+
+
+## Fitting the Best Line
+
+```{r}
+brainsize <- lm(Brain ~ Head, data = brain)
+
+brain <- brain |>
+  mutate(resid = Brain - predict(brainsize),
+         pred = predict(brainsize))
+
+ggplot(brain, aes(x = Head, y = Brain)) + geom_point() + 
+  labs(x = "Head Circumference (cm)", y = "Brain Weight (g)") + 
+  # scale_color_manual("Gender", values = c("Male" = "#472151", "Female" = "#ffa345")) + 
+  geom_abline(slope = coef(brainsize)[2], intercept = coef(brainsize)[1]) +
+  geom_segment(aes(x = Head, xend = Head, y = Brain, yend = pred), color = "red") +  
+  theme_bw() + 
+  theme(legend.position = "bottom")
+```
+
+
+## Fitting the Best Line
+
+```{r}
+brainsize <- lm(Brain ~ Head, data = brain)
+
+brain <- brain |>
+  mutate(resid = Brain - predict(brainsize),
+         pred = predict(brainsize))
+
+ggplot(brain, aes(x = Head, y = Brain)) + geom_point() + 
+  labs(x = "Head Circumference (cm)", y = "Brain Weight (g)") + 
+  # scale_color_manual("Gender", values = c("Male" = "#472151", "Female" = "#ffa345")) + 
+  geom_abline(slope = coef(brainsize)[2], intercept = coef(brainsize)[1]) +
+  # geom_segment(aes(x = Head, xend = Head, y = Brain, yend = pred), color = "red") +  
+  theme_bw() + 
+  theme(legend.position = "bottom")
+```
+
+## Slope and Intercept are Random Variables
+
+
+```{r}
+#| echo: true
+library(infer)
+brain <- read_csv("head-brain.csv") |>
+  mutate(Gender = factor(Gender, labels = c("Male", "Female")))
+
+brain_samples <- brain |>
+  rep_slice_sample(n = 100, replace = F, reps = 50) |> # <1>
+  nest(data = -replicate) |> # <2>
+  mutate(reg = map(data, ~lm(Brain ~ Head, data = .)), # <3>
+         coefs = map(reg, coef)) |> # <4>
+  unnest_wider(coefs) # <5>
+
+```
+1. Sample 100 points from the dataset, and repeat 50 times. 
+2. Collapse all columns except for replicate into a data set. This makes it easier to fit a regression to each set of points separately. 
+3. Fit the regression to each unique dataset.
+4. Get the coefficients from each regression object -- they are in a vector, so this result will still be nested.
+5. Unnest the coefficients so that each coefficient has its own column.
+
+## Slope and Intercept are Random Variables
+The sampled points produce different regression lines:
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-alt: A plot of head size by brain weight, with 50 regression lines, each drawn from a sample of 100 data points. The slope and intercept are different for each sample, indicating that they are random variables. 
+
+ggplot(data = brain, aes(x = Head, y = Brain)) + 
+  geom_point() + 
+  geom_abline(data = brain_samples, aes(slope = Head, intercept = `(Intercept)`), inherit.aes = F, alpha = 0.25) + 
+  theme_bw()
+```
+
+## Slope and Intercept are Random Variables
+
+::: columns
+::: {.column width="60%"}
+```{r}
+#| echo: true
+reg <- lm(Brain ~ Head, 
+          data = brain)
+summary(reg)
+```
+
+:::
+::: {.column width="40%"}
+
+```{r}
+#| fig-width: 4
+#| fig-height: 3
+#| layout-ncol: 1
+#| fig-alt: ["Density plots for the slope and intercept of the regression lines. The plot on the left shows the slope, the plot on the right shows the intercept. "]
+
+ggplot(data = brain_samples, aes(x = `(Intercept)`)) + geom_density() + 
+  theme_bw() + 
+  geom_vline(xintercept = reg$coefficients[1], color = "red", linetype = "dashed")
+
+ggplot(data = brain_samples, aes(x = Head)) + geom_density() + 
+  theme_bw() + 
+  geom_vline(xintercept = reg$coefficients[2], color = "red", linetype = "dashed")
+```
+
+:::
+:::
+
+
+## Hypothesis Tests for Linear Regression
+
+$$y = \beta_0 + \beta_1 x + \epsilon$$
+$$\hat y = \beta_0 + \beta_1 x$$
+
+$H_0:$ There is no relationship between $x$ and $y$ (substitute variables), e.g.
+
+$H_0: \beta_1 = 0,$ [that is, there is no relationship between head circumference and brain weight.]{.emph .blue-dk}
+
+<br/>
+
+::: {.fragment}
+
+$H_A:$ There is a relationship between $x$ and $y$, e.g.,
+
+$H_A: \beta_1 \neq 0,$ [that is, there is a relationship between head circumference and brain weight.]{.emph .blue-dk}
+
+:::
+
+## Hypothesis Tests for Linear Regression
+
+```{r}
+#| echo: false
+summary(reg)
+options(digits = 3)
+ci <- reg$coefficients[2] + c(-1, 1)*qnorm(.975)*summary(reg)$coefficients[2,2]
+```
+
+
+We reject $H_0$ (t = `{r} summary(reg)$coefficients[2,3]`, p < 0.0001) and conclude that it is more likely that there is a relationship between head size and brain weight. As head size increases by 1 cm, there is a corresponding increase in estimated brain weight of `{r} reg$coefficients[2]` grams. 
+
+## Confidence Intervals for Linear Regression
+
+$$\text{Estimate} \pm \text{Multiplier}\cdot\text{Std. Error}$$
+
+```{r}
+#| echo: false
+summary(reg)
+```
+
+* Estimate: `{r} reg$coefficients[2]`
+* Multiplier: `{r} qnorm(.975)` (get with `qnorm`)
+* Std Error: `{r} summary(reg)$coefficients[2,2]`
+
+We are 95% confident that the average population increase in brain weight (g) when head size increases by 1 cm is between `{r} ci[1]` and `{r} ci[2]`. 
