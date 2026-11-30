@@ -1,5 +1,103 @@
 [
   {
+    "objectID": "slides/40-linear-models.html#direction",
+    "href": "slides/40-linear-models.html#direction",
+    "title": "1.40 Linear Regression",
+    "section": "Direction",
+    "text": "Direction\n\n\n\n\n\n\n\n\n\nPositive slope: as \\(x\\) increases, \\(y\\) increases too.\nNegative slope: as \\(x\\) increases, \\(y\\) decreases."
+  },
+  {
+    "objectID": "slides/40-linear-models.html#form",
+    "href": "slides/40-linear-models.html#form",
+    "title": "1.40 Linear Regression",
+    "section": "Form",
+    "text": "Form\nThe form of an association is whether it follows a linear pattern, or some sort of more complicated pattern - periodic, polynomial (quadratic, cubic, etc.)"
+  },
+  {
+    "objectID": "slides/40-linear-models.html#strength",
+    "href": "slides/40-linear-models.html#strength",
+    "title": "1.40 Linear Regression",
+    "section": "Strength",
+    "text": "Strength\nThe strength of an association indicates how well the value of one variable can be predicted if you know the value of the other variable.\n\n\n\n\n\n\n\n\n\nWe can describe the strength and direction of a linear relationship using the correlation coefficient"
+  },
+  {
+    "objectID": "slides/40-linear-models.html#correlation-coefficient",
+    "href": "slides/40-linear-models.html#correlation-coefficient",
+    "title": "1.40 Linear Regression",
+    "section": "Correlation Coefficient",
+    "text": "Correlation Coefficient\n\n\n\n\nCorrelation only measures linear relationships\nIt is not an appropriate summary measure for non-linear relationships"
+  },
+  {
+    "objectID": "slides/40-linear-models.html#head-brain-relationship",
+    "href": "slides/40-linear-models.html#head-brain-relationship",
+    "title": "1.40 Linear Regression",
+    "section": "Head-Brain Relationship",
+    "text": "Head-Brain Relationship\nR.J. Gladstone (1905). “A Study of the Relations of the Brain to the Size of the Head”, Biometrika, Vol. 4, p 105-123.\n\n\n\n237 autopsies at Middlesex Hospital, London\n\n\n“No case has been included in which the brain showed a condition which would have obviously affected its weight, nor have individuals with foreign or Jewish names been included.”\n\n😱 This is not acceptable in 2026, yikes. But, in 1905, this was reasonable for science. 😬\n\nVariables:\n\nGender\nAge (20 - 45 or 46+)\nBrain Weight (g)\nHead Size (cubic cm)\n\n\n\n\n\n\nSkull Measurement Diagram from the paper"
+  },
+  {
+    "objectID": "slides/40-linear-models.html#graphical-summary",
+    "href": "slides/40-linear-models.html#graphical-summary",
+    "title": "1.40 Linear Regression",
+    "section": "Graphical Summary",
+    "text": "Graphical Summary\n\n\n\n\n\n\n\n\n\n\nBrain weight is hard to measure (unless you’re dead)\nHead circumference is easy to measure\n\nGoal: Predict brain weight using head circumference"
+  },
+  {
+    "objectID": "slides/40-linear-models.html#fitting-the-best-line",
+    "href": "slides/40-linear-models.html#fitting-the-best-line",
+    "title": "1.40 Linear Regression",
+    "section": "Fitting the Best Line",
+    "text": "Fitting the Best Line"
+  },
+  {
+    "objectID": "slides/40-linear-models.html#fitting-the-best-line-1",
+    "href": "slides/40-linear-models.html#fitting-the-best-line-1",
+    "title": "1.40 Linear Regression",
+    "section": "Fitting the Best Line",
+    "text": "Fitting the Best Line"
+  },
+  {
+    "objectID": "slides/40-linear-models.html#slope-and-intercept-are-random-variables",
+    "href": "slides/40-linear-models.html#slope-and-intercept-are-random-variables",
+    "title": "1.40 Linear Regression",
+    "section": "Slope and Intercept are Random Variables",
+    "text": "Slope and Intercept are Random Variables\n\nlibrary(infer)\nbrain &lt;- read_csv(\"head-brain.csv\") |&gt;\n  mutate(Gender = factor(Gender, labels = c(\"Male\", \"Female\")))\n\nbrain_samples &lt;- brain |&gt;\n1  rep_slice_sample(n = 100, replace = F, reps = 50) |&gt;\n2  nest(data = -replicate) |&gt;\n3  mutate(reg = map(data, ~lm(Brain ~ Head, data = .)),\n4         coefs = map(reg, coef)) |&gt;\n5  unnest_wider(coefs)\n\n\n1\n\nSample 100 points from the dataset, and repeat 50 times.\n\n2\n\nCollapse all columns except for replicate into a data set. This makes it easier to fit a regression to each set of points separately.\n\n3\n\nFit the regression to each unique dataset.\n\n4\n\nGet the coefficients from each regression object – they are in a vector, so this result will still be nested.\n\n5\n\nUnnest the coefficients so that each coefficient has its own column."
+  },
+  {
+    "objectID": "slides/40-linear-models.html#slope-and-intercept-are-random-variables-1",
+    "href": "slides/40-linear-models.html#slope-and-intercept-are-random-variables-1",
+    "title": "1.40 Linear Regression",
+    "section": "Slope and Intercept are Random Variables",
+    "text": "Slope and Intercept are Random Variables\nThe sampled points produce different regression lines:"
+  },
+  {
+    "objectID": "slides/40-linear-models.html#slope-and-intercept-are-random-variables-2",
+    "href": "slides/40-linear-models.html#slope-and-intercept-are-random-variables-2",
+    "title": "1.40 Linear Regression",
+    "section": "Slope and Intercept are Random Variables",
+    "text": "Slope and Intercept are Random Variables\n\n\n\nreg &lt;- lm(Brain ~ Head, \n          data = brain)\nsummary(reg)\n\n\nCall:\nlm(formula = Brain ~ Head, data = brain)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-175.98  -49.76   -1.76   46.60  242.34 \n\nCoefficients:\n             Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 325.57342   47.14085   6.906 4.61e-11 ***\nHead          0.26343    0.01291  20.409  &lt; 2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 72.43 on 235 degrees of freedom\nMultiple R-squared:  0.6393,    Adjusted R-squared:  0.6378 \nF-statistic: 416.5 on 1 and 235 DF,  p-value: &lt; 2.2e-16"
+  },
+  {
+    "objectID": "slides/40-linear-models.html#hypothesis-tests-for-linear-regression",
+    "href": "slides/40-linear-models.html#hypothesis-tests-for-linear-regression",
+    "title": "1.40 Linear Regression",
+    "section": "Hypothesis Tests for Linear Regression",
+    "text": "Hypothesis Tests for Linear Regression\n\\[y = \\beta_0 + \\beta_1 x + \\epsilon\\] \\[\\hat y = \\beta_0 + \\beta_1 x\\]\n\\(H_0:\\) There is no relationship between \\(x\\) and \\(y\\) (substitute variables), e.g.\n\\(H_0: \\beta_1 = 0,\\) that is, there is no relationship between head circumference and brain weight.\n\n\n\\(H_A:\\) There is a relationship between \\(x\\) and \\(y\\), e.g.,\n\\(H_A: \\beta_1 \\neq 0,\\) that is, there is a relationship between head circumference and brain weight."
+  },
+  {
+    "objectID": "slides/40-linear-models.html#hypothesis-tests-for-linear-regression-1",
+    "href": "slides/40-linear-models.html#hypothesis-tests-for-linear-regression-1",
+    "title": "1.40 Linear Regression",
+    "section": "Hypothesis Tests for Linear Regression",
+    "text": "Hypothesis Tests for Linear Regression\n\n\n\nCall:\nlm(formula = Brain ~ Head, data = brain)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-175.98  -49.76   -1.76   46.60  242.34 \n\nCoefficients:\n             Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 325.57342   47.14085   6.906 4.61e-11 ***\nHead          0.26343    0.01291  20.409  &lt; 2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 72.43 on 235 degrees of freedom\nMultiple R-squared:  0.6393,    Adjusted R-squared:  0.6378 \nF-statistic: 416.5 on 1 and 235 DF,  p-value: &lt; 2.2e-16\n\n\nWe reject \\(H_0\\) (t = 20.409, p &lt; 0.0001) and conclude that it is more likely that there is a relationship between head size and brain weight. As head size increases by 1 cm, there is a corresponding increase in estimated brain weight of 0.263 grams."
+  },
+  {
+    "objectID": "slides/40-linear-models.html#confidence-intervals-for-linear-regression",
+    "href": "slides/40-linear-models.html#confidence-intervals-for-linear-regression",
+    "title": "1.40 Linear Regression",
+    "section": "Confidence Intervals for Linear Regression",
+    "text": "Confidence Intervals for Linear Regression\n\\[\\text{Estimate} \\pm \\text{Multiplier}\\cdot\\text{Std. Error}\\]\n\n\n\nCall:\nlm(formula = Brain ~ Head, data = brain)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-175.98  -49.76   -1.76   46.60  242.34 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 325.5734    47.1409    6.91  4.6e-11 ***\nHead          0.2634     0.0129   20.41  &lt; 2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 72.4 on 235 degrees of freedom\nMultiple R-squared:  0.639, Adjusted R-squared:  0.638 \nF-statistic:  417 on 1 and 235 DF,  p-value: &lt;2e-16\n\n\n\nEstimate: 0.263\nMultiplier: 1.96 (get with qnorm)\nStd Error: 0.013\n\nWe are 95% confident that the average population increase in brain weight (g) when head size increases by 1 cm is between 0.238 and 0.289."
+  },
+  {
     "objectID": "slides/32-clt.html#central-limit-theorem",
     "href": "slides/32-clt.html#central-limit-theorem",
     "title": "1.32 The Central Limit Theorem",
@@ -1600,7 +1698,7 @@
     "href": "homework/homework03-sol.html#part-b-3-points-1",
     "title": "Homework 3 Solutions",
     "section": "Part b (3 points)",
-    "text": "Part b (3 points)\nWhat is the expected value and standard error of this random variable? Write an equation using R code that correctly calculates the quantities provided in the all.equal statements below.\n\n\n# Use the round() function to round your answers to two decimal places.\ne_x &lt;- round(0.05 * 36.5 + 0.95 * -3.5, 2)\nse_x &lt;- round((36.5 + 3.5) * sqrt(0.05 * 0.95), 2)\n\nall.equal(e_x, -1.5)\n\n[1] TRUE\n\nall.equal(se_x, 8.72)\n\n[1] TRUE"
+    "text": "Part b (3 points)\nWhat is the expected value and standard error of this random variable? Write an equation using R code that correctly calculates the quantities provided in the all.equal statements below.\n\n\n# Use the round() function to round your answers to two decimal places.\ne_x &lt;- round(0.05 * 36.5 + 0.95 * -3.5, 2)\nse_x &lt;- round(sqrt(0.05*(36.5-e_x)^2+ 0.95*(-3.5-e_x)^2), 2)\n\nall.equal(e_x, -1.5)\n\n[1] TRUE\n\nall.equal(se_x, 8.72)\n\n[1] TRUE"
   },
   {
     "objectID": "homework/homework03-sol.html#part-c-3-points-1",
