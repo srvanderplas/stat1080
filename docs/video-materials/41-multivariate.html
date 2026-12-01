@@ -144,11 +144,10 @@ window.Quarto = {
 </script>
 
 <meta property="og:title" content="Multivariate Regression – STAT 1080 - Fall 2026">
-<meta property="og:description" content="Ruining the plot of ‘Moneyball’">
-<meta property="og:image" content="https://srvanderplas.github.io/stat1080/video-materials/41-multivariate_files/figure-html/unnamed-chunk-2-1.png">
+<meta property="og:description" content="Homepage for STAT 1080 - Data and the Stories They Tell.">
+<meta property="og:image" content="https://srvanderplas.github.io/stat1080/slides/images/Baseball_diamond.svg.webp">
 <meta property="og:site_name" content="STAT 1080 - Fall 2026">
-<meta property="og:image:height" content="960">
-<meta property="og:image:width" content="1344">
+<meta property="og:image:alt" content="A diagram of a baseball diamond. Starting in the bottom center, shows home plate with batter boxes on either side and the catcher's box behind. Proceeding right at a 45 degree angle, there is first base. From first base, proceeding toward the left at a 45 degree angle (e.g. at the opposite diagonal from home plate) is second base, and proceeding down at a 45 degree angle (at the opposite diagonal from first base) is third base. The diagram shows the foul lines extending from home plate past first and third bases, respectively, and shows the dirt infield and grassy outfield.">
 </head>
 
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -440,10 +439,14 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#home-runs-vs.-all-runs" id="toc-home-runs-vs.-all-runs" class="nav-link active" data-scroll-target="#home-runs-vs.-all-runs">Home Runs vs.&nbsp;All Runs</a></li>
+  <li><a href="#exploring-moneyball" id="toc-exploring-moneyball" class="nav-link active" data-scroll-target="#exploring-moneyball">Exploring “Moneyball”</a>
+  <ul class="collapse">
+  <li><a href="#home-runs-vs.-all-runs" id="toc-home-runs-vs.-all-runs" class="nav-link" data-scroll-target="#home-runs-vs.-all-runs">Home Runs vs.&nbsp;All Runs</a></li>
   <li><a href="#stolen-bases-vs.-all-runs" id="toc-stolen-bases-vs.-all-runs" class="nav-link" data-scroll-target="#stolen-bases-vs.-all-runs">Stolen Bases vs.&nbsp;All Runs</a></li>
   <li><a href="#base-on-balls-vs.-all-runs" id="toc-base-on-balls-vs.-all-runs" class="nav-link" data-scroll-target="#base-on-balls-vs.-all-runs">Base on Balls vs.&nbsp;All Runs</a></li>
-  <li><a href="#multiple-associations" id="toc-multiple-associations" class="nav-link" data-scroll-target="#multiple-associations">Multiple Associations</a></li>
+  </ul></li>
+  <li><a href="#multiple-regression" id="toc-multiple-regression" class="nav-link" data-scroll-target="#multiple-regression">Multiple Regression</a></li>
+  <li><a href="#moneyball-continued" id="toc-moneyball-continued" class="nav-link" data-scroll-target="#moneyball-continued">Moneyball, Continued</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://srvanderplas.github.io/stat1080/issues/new" class="toc-action"><i class="bi bi-git"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -454,7 +457,6 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Multivariate Regression</h1>
-<p class="subtitle lead">Ruining the plot of ‘Moneyball’</p>
 </div>
 
 
@@ -486,8 +488,28 @@ window.Quarto = {
 ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(Lahman)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GGally)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<section id="exploring-moneyball" class="level1">
+<h1>Exploring “Moneyball”</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../slides/images/Baseball_diamond.svg.webp" class="img-fluid figure-img" alt="A diagram of a baseball diamond. Starting in the bottom center, shows home plate with batter boxes on either side and the catcher's box behind. Proceeding right at a 45 degree angle, there is first base. From first base, proceeding toward the left at a 45 degree angle (e.g. at the opposite diagonal from home plate) is second base, and proceeding down at a 45 degree angle (at the opposite diagonal from first base) is third base. The diagram shows the foul lines extending from home plate past first and third bases, respectively, and shows the dirt infield and grassy outfield."></p>
+<figcaption>A baseball field layout. <a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/1493166">By Cburnett - Own work, CC BY-SA 3.0</a></figcaption>
+</figure>
+</div>
+<p>Ways to get on base:</p>
+<ul>
+<li>hit a single (run to 1st)</li>
+<li>hit a double (run to 2nd)</li>
+<li>hit a triple (run to 3rd)</li>
+<li>hit a home run (run around all 4 bases)</li>
+<li>“walk” – get 4 “balls”, which are bad pitches</li>
+</ul>
+<p>When a batter gets on base, everyone already on base advances.</p>
+<p>A batter who is already on base can “steal” the next base by running for it and tagging the base before they are tagged with the ball.</p>
 <section id="home-runs-vs.-all-runs" class="level2">
 <h2 class="anchored" data-anchor-id="home-runs-vs.-all-runs">Home Runs vs.&nbsp;All Runs</h2>
 <div class="cell">
@@ -535,8 +557,9 @@ window.Quarto = {
 </div>
 <p>Base on Balls (BB) is excluded from the batting average, but is still a success!</p>
 </section>
-<section id="multiple-associations" class="level2">
-<h2 class="anchored" data-anchor-id="multiple-associations">Multiple Associations</h2>
+</section>
+<section id="multiple-regression" class="level1">
+<h1>Multiple Regression</h1>
 <p>R is influenced by HR, but also by BB.</p>
 <p>HR and BB are also correlated (though the correlation is weaker)</p>
 <div class="cell">
@@ -551,13 +574,11 @@ window.Quarto = {
 </div>
 <p>We can create a <strong>scatterplot matrix</strong> that shows the pairwise correlations between variables as well as the scatterplots.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GGally)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggscatmat</span>(<span class="fu">select</span>(dat, HR, BB, R), <span class="at">alpha =</span> <span class="fl">0.25</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggscatmat</span>(<span class="fu">select</span>(dat, HR, BB, R), <span class="at">alpha =</span> <span class="fl">0.25</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="41-multivariate_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="41-multivariate_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" alt="A 3x3 scatterplot matrix of home runs, base-on-balls, and runs (rows left to right, cols top to bottom). Where a variable row intersects the same column, the density of the variable is shown; on the top right diagonal, the numerical correlation is shown (0.31 for BB vs HR, 0.71 for R vs HR, 0.53 for BB vs R). On the bottom left diagonal, a scatterplot of each set of variables is shown." width="672"></p>
 </figure>
 </div>
 </div>
@@ -588,7 +609,147 @@ Multiple R-squared:  0.6086,    Adjusted R-squared:  0.6082
 F-statistic:  1355 on 2 and 1743 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
-<p>When fitting a multiple regression,</p>
+<p>Here, we can see that both HR and BB are significant variables for predicting the overall number of runs.</p>
+<p>Our regression equation is <span class="math display">\[\hat{\text{R}} = 1.786695 + 1.2603197\cdot\text{HR} + 0.4413704\cdot\text{BB}\]</span></p>
+<p>When we interpret coefficients, we have to be careful and precise.</p>
+<p>The predicted population average number of runs per game increases by 1.26 for each home run, holding all other variables (that is, base on bats) equal.</p>
+<p>Similarly, the predicted population average number of runs per game increases by 0.44 for each base on bats, holding all other variables equal.</p>
+<p>When fitting a multiple regression, we have to be careful that we’re not including more variables than we need.</p>
+<p>It can be helpful to look at the <span class="math inline">\(R^2\)</span> value, which is .6086 here, and the Adjusted <span class="math inline">\(R^2\)</span> value, which is 0.6082 – not too different. <span class="math inline">\(R^2\)</span> is essentially the proportion of variability in <span class="math inline">\(y\)</span> explained by the <span class="math inline">\(x\)</span> variables. Adjusted <span class="math inline">\(R^2\)</span> accounts for the fact that with many different <span class="math inline">\(x\)</span> variables, the proportion of variability explained can never go down. So if Adjusted <span class="math inline">\(R^2\)</span> is close to the Multiple <span class="math inline">\(R^2\)</span> value, then we don’t have to be that concerned about HR and BB explaining the same things.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../slides/images/variability-no-intersection.svg" class="img-fluid figure-img" alt="A venn diagram showing variability in Runs, Home Runs, and Base on Bats. The circles for Home Runs and Base on Bats do not intersect, but each of the two circles significantly intersects with the circle representing variability in Runs."></p>
+<figcaption>When variables explain separate components of the dependent variable’s variability, multiple regression works well.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../slides/images/variability-intersection.svg" class="img-fluid figure-img" alt="A venn diagram showing variability in Runs, Home Runs, and Base on Bats. The circles for Home Runs and Base on Bats intersect significantly, and Base on Bats explains less of the variability than Home Runs."></p>
+<figcaption>When variables explain the same part of the dependent variable’s variability, multiple regression does not work as well, and it is better to remove the variable that explains less of the “extra” variability. In this case, it would be better to only include Home Runs and not Base on Bats.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="moneyball-continued" class="level1">
+<h1>Moneyball, Continued</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> Teams <span class="sc">|&gt;</span> </span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(yearID <span class="sc">%in%</span> <span class="dv">1962</span><span class="sc">:</span><span class="dv">2002</span> <span class="sc">&amp;</span> lgID <span class="sc">==</span> <span class="st">"AL"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">XB =</span> X2B <span class="sc">+</span> X3B, <span class="at">singles =</span> H <span class="sc">-</span> XB <span class="sc">-</span> HR, <span class="at">PA =</span> AB <span class="sc">+</span> BB) <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(yearID, teamID, R, BB, singles, XB, HR, PA) <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="sc">-</span><span class="fu">c</span>(yearID, teamID, PA), <span class="sc">~</span> .<span class="sc">/</span>PA)) </span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">filter</span>(dat, yearID <span class="sc">&lt;</span> <span class="dv">2002</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lm</span>(R <span class="sc">~</span> BB <span class="sc">+</span> singles <span class="sc">+</span> XB <span class="sc">+</span> HR, <span class="at">data =</span> _)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = R ~ BB + singles + XB + HR, data = filter(dat, yearID &lt; 
+    2002))
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-0.011011 -0.002633 -0.000013  0.002542  0.011527 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept) -0.09661    0.00417  -23.17   &lt;2e-16 ***
+BB           0.45360    0.01859   24.41   &lt;2e-16 ***
+singles      0.58636    0.02099   27.93   &lt;2e-16 ***
+XB           0.91441    0.02986   30.62   &lt;2e-16 ***
+HR           1.45223    0.03632   39.98   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.004059 on 511 degrees of freedom
+Multiple R-squared:  0.9224,    Adjusted R-squared:  0.9218 
+F-statistic:  1518 on 4 and 511 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>This code assembles the players for the years immediately before Moneyball (1999-2001) and the year that Moneyball is set in (2002).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>ourplayers <span class="ot">&lt;-</span> Batting <span class="sc">|&gt;</span> </span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(yearID <span class="sc">%in%</span> <span class="dv">1999</span><span class="sc">:</span><span class="dv">2001</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(playerID) <span class="sc">|&gt;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">PA =</span> <span class="fu">sum</span>(AB<span class="sc">+</span>BB), <span class="at">H =</span> <span class="fu">sum</span>(H), <span class="at">HR =</span> <span class="fu">sum</span>(HR),  </span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">XB =</span> <span class="fu">sum</span>(X2B <span class="sc">+</span> X3B),  <span class="at">singles =</span> H <span class="sc">-</span> XB <span class="sc">-</span> HR, <span class="at">BB =</span> <span class="fu">sum</span>(BB),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">AVG =</span> <span class="fu">sum</span>(H)<span class="sc">/</span><span class="fu">sum</span>(AB), <span class="at">R =</span> <span class="fu">sum</span>(R)) <span class="sc">|&gt;</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(PA <span class="sc">&gt;=</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="sc">-</span><span class="fu">c</span>(playerID, PA, AVG), <span class="sc">~</span> .<span class="sc">/</span>PA)) </span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>ourplayers <span class="ot">&lt;-</span>  Salaries <span class="sc">|&gt;</span> </span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(yearID <span class="sc">==</span> <span class="dv">2002</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(playerID, salary) <span class="sc">|&gt;</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">right_join</span>(ourplayers, <span class="at">by =</span> <span class="st">"playerID"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(salary))</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>ourplayers <span class="ot">&lt;-</span> Appearances <span class="sc">|&gt;</span> <span class="fu">filter</span>(yearID <span class="sc">==</span> <span class="dv">2002</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(playerID) <span class="sc">|&gt;</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">G_p =</span> <span class="fu">sum</span>(G_p)) <span class="sc">|&gt;</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">right_join</span>(ourplayers, <span class="at">by =</span> <span class="st">"playerID"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(G_p <span class="sc">==</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>G_p)</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>ourplayers <span class="ot">&lt;-</span> People <span class="sc">|&gt;</span> </span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(playerID, nameFirst, nameLast) <span class="sc">|&gt;</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">right_join</span>(ourplayers, <span class="at">by =</span> <span class="st">"playerID"</span>)</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a><span class="co"># 37.5 is the average number of plate appearances per game</span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>ourplayers<span class="sc">$</span>R_hat <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit, ourplayers)<span class="sc">*</span><span class="fl">37.5</span></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>ourplayers<span class="sc">$</span>R <span class="ot">&lt;-</span> ourplayers<span class="sc">$</span>R<span class="sc">*</span><span class="fl">37.5</span></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>ourplayers <span class="sc">|&gt;</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(R_hat)) <span class="sc">|&gt;</span> <span class="fu">select</span>(nameLast, salary, R_hat, R, BB, singles, XB, HR, PA) <span class="sc">|&gt;</span> <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  nameLast   salary    R_hat        R        BB    singles         XB
+1    Bonds 15000000 8.950488 7.799464 0.2187128 0.09058403 0.05244338
+2   Helton  5000000 8.192784 7.149950 0.1335650 0.15441907 0.07994042
+3  Ramirez 15462727 8.111582 6.759840 0.1500285 0.14774672 0.06160867
+4   Giambi 10428571 8.052907 6.300607 0.1877530 0.15131579 0.05870445
+5   Walker 12666667 7.998019 7.296025 0.1290098 0.17921897 0.06694561
+6     Sosa 15000000 7.965877 6.563845 0.1362984 0.13438546 0.04973697
+          HR   PA
+1 0.09296782 1678
+2 0.06256207 2014
+3 0.07016543 1753
+4 0.05769231 1976
+5 0.05857741 1434
+6 0.08464849 2091</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>ourplayers <span class="ot">&lt;-</span> ourplayers <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">status =</span> <span class="fu">if_else</span>(playerID <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"giambja01"</span>, <span class="st">"damonjo01"</span>, <span class="st">"menecfr01"</span>), <span class="st">"left/traded"</span>, </span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>                          <span class="fu">if_else</span>(playerID <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"justida01"</span>, <span class="st">"hattesc01"</span>, <span class="st">"durhara01"</span>), <span class="st">"acquired"</span>, <span class="cn">NA</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>league_avg <span class="ot">&lt;-</span> Teams <span class="sc">|&gt;</span> <span class="fu">filter</span>(yearID <span class="sc">==</span> <span class="dv">2002</span>) <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">a =</span> <span class="fu">sum</span>(R)<span class="sc">/</span><span class="fu">sum</span>(G)) <span class="sc">|&gt;</span> <span class="fu">pull</span>(a)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>ourplayers <span class="sc">|&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(R_hat) <span class="sc">&amp;</span> R_hat <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> salary<span class="sc">/</span><span class="fl">1e6</span>, <span class="at">y =</span>  R_hat)) <span class="sc">+</span> </span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> league_avg, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span> </span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">20</span>, <span class="at">y =</span> league_avg <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.375</span>, <span class="fl">0.375</span>), <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Below avg runs/game"</span>, <span class="st">"Above avg runs/game"</span>)) <span class="sc">+</span> </span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span> </span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> salary<span class="sc">/</span><span class="fl">1e6</span>, <span class="at">y =</span> R_hat , <span class="at">color =</span> status), <span class="at">data =</span> <span class="fu">filter</span>(ourplayers, <span class="sc">!</span><span class="fu">is.na</span>(status)), <span class="at">inherit.aes =</span> F) <span class="sc">+</span>  </span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_label_repel</span>(<span class="fu">aes</span>(<span class="at">x =</span> salary<span class="sc">/</span><span class="fl">1e6</span>, <span class="at">y =</span> R_hat , <span class="at">label =</span> nameLast, <span class="at">fill =</span> status), <span class="at">data =</span> <span class="fu">filter</span>(ourplayers, playerID <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"giambja01"</span>, <span class="st">"justida01"</span>, <span class="st">"hattesc01"</span>, <span class="st">"damonjo01"</span>, <span class="st">"durhara01"</span>, <span class="st">"menecfr01"</span>)), <span class="at">inherit.aes =</span> F, <span class="at">nudge_y =</span> .<span class="dv">0075</span>) <span class="sc">+</span> </span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"inside"</span>, <span class="at">legend.position.inside =</span> <span class="fu">c</span>(.<span class="dv">95</span>, .<span class="dv">05</span>), <span class="at">legend.direction =</span> <span class="st">"horizontal"</span>, <span class="at">legend.justification =</span> <span class="fu">c</span>(.<span class="dv">95</span>, .<span class="dv">05</span>)) <span class="sc">+</span> </span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Salary (100k)"</span>, <span class="at">y =</span> <span class="st">"Predicted Runs per Game"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="41-multivariate_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
 
 
 </section>

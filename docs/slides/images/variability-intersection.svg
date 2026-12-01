@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="302.7746mm"
+   height="195.00131mm"
+   viewBox="0 0 302.7746 195.00131"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="variability-no-intersection.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.87570847"
+     inkscape:cx="721.70136"
+     inkscape:cy="30.261212"
+     inkscape:window-width="1920"
+     inkscape:window-height="1212"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="302.7746"
+       height="195.00131"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(16.357711,8.2053776)">
+    <circle
+       style="fill:none;fill-rule:evenodd;stroke:#0b5cd5;stroke-width:1;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:0.96401"
+       id="path1"
+       cx="68.584953"
+       cy="71.002037"
+       r="56.197353" />
+    <circle
+       style="fill:none;fill-rule:evenodd;stroke:#d63384;stroke-width:1;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:0.96401"
+       id="path2"
+       cx="124.7823"
+       cy="109.82655"
+       r="38.824516" />
+    <circle
+       style="fill:none;fill-rule:evenodd;stroke:#28a745;stroke-width:1;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:0.96401"
+       id="path3"
+       cx="120.09919"
+       cy="120.65498"
+       r="43.507626" />
+    <text
+       xml:space="preserve"
+       style="font-size:22.5778px;line-height:1;font-family:'Twinkle Star';-inkscape-font-specification:'Twinkle Star';text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:none;fill-rule:evenodd;stroke:#28a745;stroke-width:1;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:0.96401"
+       x="72.452568"
+       y="8.727973"
+       id="text3"><tspan
+         sodipodi:role="line"
+         id="tspan3"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:handlee;-inkscape-font-specification:handlee;fill:#0d6efd;stroke:none;stroke-width:1"
+         x="72.452568"
+         y="8.727973">variability in Runs</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:22.5778px;line-height:1;font-family:'Twinkle Star';-inkscape-font-specification:'Twinkle Star';text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#28a745;fill-rule:evenodd;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:0.96401"
+       x="39.217571"
+       y="163.06305"
+       id="text4"><tspan
+         sodipodi:role="line"
+         id="tspan4"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:handlee;-inkscape-font-specification:handlee;fill:#28a745;stroke:none;stroke-width:1"
+         x="39.217571"
+         y="163.06305">variability in </tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:handlee;-inkscape-font-specification:handlee;fill:#28a745;stroke:none;stroke-width:1"
+         x="39.217571"
+         y="186.25412"
+         id="tspan5">Home Runs</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:22.5778px;line-height:1;font-family:'Twinkle Star';-inkscape-font-specification:'Twinkle Star';text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#28a745;fill-rule:evenodd;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:0.96401"
+       x="225.94228"
+       y="88.435379"
+       id="text7"><tspan
+         sodipodi:role="line"
+         id="tspan6"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:handlee;-inkscape-font-specification:handlee;fill:#d63384;stroke:none;stroke-width:1"
+         x="225.94228"
+         y="88.435379">variability in </tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:handlee;-inkscape-font-specification:handlee;fill:#d63384;stroke:none;stroke-width:1"
+         x="225.94228"
+         y="111.62644"
+         id="tspan7">Base on Bats</tspan></text>
+  </g>
+</svg>

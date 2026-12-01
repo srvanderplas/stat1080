@@ -1,14 +1,34 @@
 ---
 title: "Multivariate Regression"
-subtitle: "Ruining the plot of 'Moneyball'"
 ---
 
 ```{r}
+#| echo: true
+#| results: false
 library(tidyverse)
 library(Lahman)
+library(ggrepel)
+library(GGally)
 theme_set(theme_bw())
 ```
 
+
+# Exploring "Moneyball" 
+
+
+![A baseball field layout. [By Cburnett - Own work, CC BY-SA 3.0]( https://commons.wikimedia.org/wiki/Special:Redirect/page/1493166)](../slides/images/Baseball_diamond.svg.webp){fig-alt="A diagram of a baseball diamond. Starting in the bottom center, shows home plate with batter boxes on either side and the catcher's box behind. Proceeding right at a 45 degree angle, there is first base. From first base, proceeding toward the left at a 45 degree angle (e.g. at the opposite diagonal from home plate) is second base, and proceeding down at a 45 degree angle (at the opposite diagonal from first base) is third base. The diagram shows the foul lines extending from home plate past first and third bases, respectively, and shows the dirt infield and grassy outfield."}
+
+Ways to get on base:
+
+- hit a single (run to 1st)
+- hit a double (run to 2nd)
+- hit a triple (run to 3rd)
+- hit a home run (run around all 4 bases)
+- "walk" -- get 4 "balls", which are bad pitches
+
+When a batter gets on base, everyone already on base advances.
+
+A batter who is already on base can "steal" the next base by running for it and tagging the base before they are tagged with the ball. 
 
 ## Home Runs vs. All Runs
 
@@ -40,7 +60,7 @@ ggplot(dat, aes(x = BB, y = R)) + geom_point(alpha = 0.5)
 Base on Balls (BB) is excluded from the batting average, but is still a success!
 
 
-## Multiple Associations
+# Multiple Regression
 
 R is influenced by HR, but also by BB.
 
@@ -53,8 +73,8 @@ ggplot(dat, aes(x = HR, y = BB)) + geom_point(alpha = 0.5)
 We can create a **scatterplot matrix** that shows the pairwise correlations between variables as well as the scatterplots.
 
 ```{r}
-library(GGally)
-
+#| echo: true
+#| fig-alt: "A 3x3 scatterplot matrix of home runs, base-on-balls, and runs (rows left to right, cols top to bottom). Where a variable row intersects the same column, the density of the variable is shown; on the top right diagonal, the numerical correlation is shown (0.31 for BB vs HR, 0.71 for R vs HR, 0.53 for BB vs R). On the bottom left diagonal, a scatterplot of each set of variables is shown."
 ggscatmat(select(dat, HR, BB, R), alpha = 0.25)
 ```
 
@@ -62,9 +82,22 @@ ggscatmat(select(dat, HR, BB, R), alpha = 0.25)
 A regression model for this situation might be:
 $$\text{Runs} = \beta_0 + \beta_1\cdot\text{HR} + \beta_2\cdot\text{BB} + \epsilon$$
 ```{r}
+#| echo: true
 reg <- lm(R ~ HR + BB, data = dat)
 summary(reg)
 ```
+
+
+Here, we can see that both HR and BB are significant variables for predicting the overall number of runs. 
+
+Our regression equation is $$\hat{\text{R}} = `{r} coef(reg)[1]` + `{r} coef(reg)[2]`\cdot\text{HR} + `{r} coef(reg)[3]`\cdot\text{BB}$$
+
+When we interpret coefficients, we have to be careful and precise.
+
+The predicted population average number of runs per game increases by 1.26 for each home run, holding all other variables (that is, base on bats) equal. 
+
+Similarly, the predicted population average number of runs per game increases by 0.44 for each base on bats, holding all other variables equal. 
+
 
 When fitting a multiple regression, we have to be careful that we're not including more variables than we need.
 
@@ -76,3 +109,76 @@ It can be helpful to look at the $R^2$ value, which is .6086 here, and the Adjus
 ![When variables explain the same part of the dependent variable's variability, multiple regression does not work as well, and it is better to remove the variable that explains less of the "extra" variability. In this case, it would be better to only include Home Runs and not Base on Bats.](../slides/images/variability-intersection.svg){fig-alt="A venn diagram showing variability in Runs, Home Runs, and Base on Bats. The circles for Home Runs and Base on Bats intersect significantly, and Base on Bats explains less of the variability than Home Runs."}
 
 :::
+
+# Moneyball, Continued
+
+```{r}
+#| echo: true
+dat <- Teams |> 
+  filter(yearID %in% 1962:2002 & lgID == "AL") |>
+  mutate(XB = X2B + X3B, singles = H - XB - HR, PA = AB + BB) |>
+  select(yearID, teamID, R, BB, singles, XB, HR, PA) |>
+  mutate(across(-c(yearID, teamID, PA), ~ ./PA)) 
+
+fit <- filter(dat, yearID < 2002) |> 
+  lm(R ~ BB + singles + XB + HR, data = _)
+summary(fit)
+
+```
+
+This code assembles the players for the years immediately before Moneyball (1999-2001) and the year that Moneyball is set in (2002).
+
+```{r}
+#| echo: true
+ourplayers <- Batting |> 
+  filter(yearID %in% 1999:2001) |> 
+  group_by(playerID) |>
+  summarize(PA = sum(AB+BB), H = sum(H), HR = sum(HR),  
+            XB = sum(X2B + X3B),  singles = H - XB - HR, BB = sum(BB),
+            AVG = sum(H)/sum(AB), R = sum(R)) |>
+  filter(PA >= 100) |>
+  mutate(across(-c(playerID, PA, AVG), ~ ./PA)) 
+
+ourplayers <-  Salaries |> 
+  filter(yearID == 2002) |> 
+  select(playerID, salary) |>
+  right_join(ourplayers, by = "playerID") |>
+  filter(!is.na(salary))
+
+ourplayers <- Appearances |> filter(yearID == 2002) |> 
+  group_by(playerID) |>
+  summarize(G_p = sum(G_p)) |>
+  right_join(ourplayers, by = "playerID") |>
+  filter(G_p == 0) |> 
+  select(-G_p)
+
+ourplayers <- People |> 
+  select(playerID, nameFirst, nameLast) |>
+  right_join(ourplayers, by = "playerID")
+
+# 37.5 is the average number of plate appearances per game
+ourplayers$R_hat <- predict(fit, ourplayers)*37.5
+ourplayers$R <- ourplayers$R*37.5
+ourplayers |> arrange(desc(R_hat)) |> select(nameLast, salary, R_hat, R, BB, singles, XB, HR, PA) |> head()
+
+ourplayers <- ourplayers |>
+  mutate(status = if_else(playerID %in% c("giambja01", "damonjo01", "menecfr01"), "left/traded", 
+                          if_else(playerID %in% c("justida01", "hattesc01", "durhara01"), "acquired", NA)))
+```
+
+
+```{r}
+league_avg <- Teams |> filter(yearID == 2002) |> summarize(a = sum(R)/sum(G)) |> pull(a)
+ourplayers |>
+  filter(!is.na(R_hat) & R_hat > 0) |>
+ggplot(aes(x = salary/1e6, y =  R_hat)) + 
+  geom_hline(yintercept = league_avg, linetype = "dashed") + 
+  annotate("text", x = 20, y = league_avg + c(-0.375, 0.375), label = c("Below avg runs/game", "Above avg runs/game")) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  geom_point(aes(x = salary/1e6, y = R_hat , color = status), data = filter(ourplayers, !is.na(status)), inherit.aes = F) +  
+  geom_label_repel(aes(x = salary/1e6, y = R_hat , label = nameLast, fill = status), data = filter(ourplayers, playerID %in% c("giambja01", "justida01", "hattesc01", "damonjo01", "durhara01", "menecfr01")), inherit.aes = F, nudge_y = .0075) + 
+  theme(legend.position = "inside", legend.position.inside = c(.95, .05), legend.direction = "horizontal", legend.justification = c(.95, .05)) + 
+  labs(x = "Salary (100k)", y = "Predicted Runs per Game")
+```
+
