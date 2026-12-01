@@ -1,0 +1,78 @@
+---
+title: "Multivariate Regression"
+subtitle: "Ruining the plot of 'Moneyball'"
+---
+
+```{r}
+library(tidyverse)
+library(Lahman)
+theme_set(theme_bw())
+```
+
+
+## Home Runs vs. All Runs
+
+```{r}
+dat <- Teams |> 
+  filter(yearID >= 1961) |>
+  mutate(singles = H - X2B - X3B - HR) |>
+  select(teamID, yearID, G, R, SB, singles, BB, HR, SO) |>
+  mutate(across(-c(teamID, yearID), ~ ./G)) |> 
+  select(-G)
+
+ggplot(dat, aes(x = HR, y = R)) + geom_point(alpha = 0.5) 
+```
+
+
+## Stolen Bases vs. All Runs
+
+```{r}
+ggplot(dat, aes(x = SB, y = R)) + geom_point(alpha = 0.5) 
+```
+
+
+## Base on Balls vs. All Runs
+
+```{r}
+ggplot(dat, aes(x = BB, y = R)) + geom_point(alpha = 0.5) 
+```
+
+Base on Balls (BB) is excluded from the batting average, but is still a success!
+
+
+## Multiple Associations
+
+R is influenced by HR, but also by BB.
+
+HR and BB are also correlated (though the correlation is weaker)
+
+```{r}
+ggplot(dat, aes(x = HR, y = BB)) + geom_point(alpha = 0.5) 
+```
+
+We can create a **scatterplot matrix** that shows the pairwise correlations between variables as well as the scatterplots.
+
+```{r}
+library(GGally)
+
+ggscatmat(select(dat, HR, BB, R), alpha = 0.25)
+```
+
+
+A regression model for this situation might be:
+$$\text{Runs} = \beta_0 + \beta_1\cdot\text{HR} + \beta_2\cdot\text{BB} + \epsilon$$
+```{r}
+reg <- lm(R ~ HR + BB, data = dat)
+summary(reg)
+```
+
+When fitting a multiple regression, we have to be careful that we're not including more variables than we need.
+
+It can be helpful to look at the $R^2$ value, which is .6086 here, and the Adjusted $R^2$ value, which is 0.6082 -- not too different. $R^2$ is essentially the proportion of variability in $y$ explained by the $x$ variables. Adjusted $R^2$ accounts for the fact that with many different $x$ variables, the proportion of variability explained can never go down. So if Adjusted $R^2$ is close to the Multiple $R^2$ value, then we don't have to be that concerned about HR and BB explaining the same things. 
+
+::: {layout-ncol=2}
+![When variables explain separate components of the dependent variable's variability, multiple regression works well.](../slides/images/variability-no-intersection.svg){fig-alt="A venn diagram showing variability in Runs, Home Runs, and Base on Bats. The circles for Home Runs and Base on Bats do not intersect, but each of the two circles significantly intersects with the circle representing variability in Runs."}
+
+![When variables explain the same part of the dependent variable's variability, multiple regression does not work as well, and it is better to remove the variable that explains less of the "extra" variability. In this case, it would be better to only include Home Runs and not Base on Bats.](../slides/images/variability-intersection.svg){fig-alt="A venn diagram showing variability in Runs, Home Runs, and Base on Bats. The circles for Home Runs and Base on Bats intersect significantly, and Base on Bats explains less of the variability than Home Runs."}
+
+:::
