@@ -343,7 +343,7 @@ schedule:
     end: 2026-11-22
     class1: |
         - [Attendance Quiz 11/16](https://usu.instructure.com/courses/819584/assignments/5293129/){target="_blank"}
-        - [Hypothesis Testing](../slides/34-hypothesis.qmd){target="_blank"} (review slides) [Last week's slides](../slides/33-hypothesis.qmd){target="_blank"}
+        - [Last week's slides](../slides/33-hypothesis.qmd){target="_blank"}
         - [12.1.i Activity - Confidence Intervals and Hypothesis Testing](https://usu.instructure.com/courses/819584/quizzes/1507480){target="_blank"} [quarto template](../activity/_34-hypothesis-testing.qmd){target="_blank"}, [html](../activity/34-hypothesis-testing.qmd){target="_blank"}
     class2: |
         - [Attendance Quiz 11/18](https://usu.instructure.com/courses/819584/assignments/5293132/){target="_blank"}
