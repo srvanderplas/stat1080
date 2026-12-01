@@ -616,23 +616,34 @@ F-statistic:  1355 on 2 and 1743 DF,  p-value: &lt; 2.2e-16</code></pre>
 <p>Similarly, the predicted population average number of runs per game increases by 0.44 for each base on bats, holding all other variables equal.</p>
 <p>When fitting a multiple regression, we have to be careful that we’re not including more variables than we need.</p>
 <p>It can be helpful to look at the <span class="math inline">\(R^2\)</span> value, which is .6086 here, and the Adjusted <span class="math inline">\(R^2\)</span> value, which is 0.6082 – not too different. <span class="math inline">\(R^2\)</span> is essentially the proportion of variability in <span class="math inline">\(y\)</span> explained by the <span class="math inline">\(x\)</span> variables. Adjusted <span class="math inline">\(R^2\)</span> accounts for the fact that with many different <span class="math inline">\(x\)</span> variables, the proportion of variability explained can never go down. So if Adjusted <span class="math inline">\(R^2\)</span> is close to the Multiple <span class="math inline">\(R^2\)</span> value, then we don’t have to be that concerned about HR and BB explaining the same things.</p>
-<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-panel" data-layout="[5,-1,5]">
 <div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-layout-cell" style="flex-basis: 45.5%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../slides/images/variability-no-intersection.svg" class="img-fluid figure-img" alt="A venn diagram showing variability in Runs, Home Runs, and Base on Bats. The circles for Home Runs and Base on Bats do not intersect, but each of the two circles significantly intersects with the circle representing variability in Runs."></p>
-<figcaption>When variables explain separate components of the dependent variable’s variability, multiple regression works well.</figcaption>
+<figcaption>When variables explain separate components of the dependent variable’s variability, multiple regression works well. In this case, Adj <span class="math inline">\(R^2\)</span> and Multiple <span class="math inline">\(R^2\)</span> will be only slightly different.</figcaption>
 </figure>
 </div>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 9.1%;justify-content: flex-start;">
+<p>&nbsp;</p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 45.5%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../slides/images/variability-intersection.svg" class="img-fluid figure-img" alt="A venn diagram showing variability in Runs, Home Runs, and Base on Bats. The circles for Home Runs and Base on Bats intersect significantly, and Base on Bats explains less of the variability than Home Runs."></p>
 <figcaption>When variables explain the same part of the dependent variable’s variability, multiple regression does not work as well, and it is better to remove the variable that explains less of the “extra” variability. In this case, it would be better to only include Home Runs and not Base on Bats.</figcaption>
 </figure>
 </div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 45.5%;justify-content: flex-start;">
+<p>Two different possible situations to which might be encountered in multiple regression. In the first situation (on the left), the variability in Runs explained by home runs is completely separate from the variability in Runs explained by base on bats. In this situation, both variables can be included in the model easily. In the second situation, on the right, the variability in runs explained by each variable is almost the same. In this situation, it is better to include only one variable (Home Runs, as it explains more variance) and exclude Base on Bats. The actual data is more similar to the scenario on the left – home runs and base on bats do not explain much of the same variance.</p>
+</div>
+<div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 9.1%;justify-content: flex-start;">
+<p>&nbsp;</p>
 </div>
 </div>
 </div>

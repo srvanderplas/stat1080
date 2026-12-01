@@ -103,11 +103,12 @@ When fitting a multiple regression, we have to be careful that we're not includi
 
 It can be helpful to look at the $R^2$ value, which is .6086 here, and the Adjusted $R^2$ value, which is 0.6082 -- not too different. $R^2$ is essentially the proportion of variability in $y$ explained by the $x$ variables. Adjusted $R^2$ accounts for the fact that with many different $x$ variables, the proportion of variability explained can never go down. So if Adjusted $R^2$ is close to the Multiple $R^2$ value, then we don't have to be that concerned about HR and BB explaining the same things. 
 
-::: {layout-ncol=2}
-![When variables explain separate components of the dependent variable's variability, multiple regression works well.](../slides/images/variability-no-intersection.svg){fig-alt="A venn diagram showing variability in Runs, Home Runs, and Base on Bats. The circles for Home Runs and Base on Bats do not intersect, but each of the two circles significantly intersects with the circle representing variability in Runs."}
+::: {layout="[5,-1,5]"}
+![When variables explain separate components of the dependent variable's variability, multiple regression works well. In this case, Adj $R^2$ and Multiple $R^2$ will be only slightly different.](../slides/images/variability-no-intersection.svg){fig-alt="A venn diagram showing variability in Runs, Home Runs, and Base on Bats. The circles for Home Runs and Base on Bats do not intersect, but each of the two circles significantly intersects with the circle representing variability in Runs."}
 
 ![When variables explain the same part of the dependent variable's variability, multiple regression does not work as well, and it is better to remove the variable that explains less of the "extra" variability. In this case, it would be better to only include Home Runs and not Base on Bats.](../slides/images/variability-intersection.svg){fig-alt="A venn diagram showing variability in Runs, Home Runs, and Base on Bats. The circles for Home Runs and Base on Bats intersect significantly, and Base on Bats explains less of the variability than Home Runs."}
 
+Two different possible situations to which might be encountered in multiple regression. In the first situation (on the left), the variability in Runs explained by home runs is completely separate from the variability in Runs explained by base on bats. In this situation, both variables can be included in the model easily. In the second situation, on the right, the variability in runs explained by each variable is almost the same. In this situation, it is better to include only one variable (Home Runs, as it explains more variance) and exclude Base on Bats. The actual data is more similar to the scenario on the left -- home runs and base on bats do not explain much of the same variance. 
 :::
 
 # Moneyball, Continued
