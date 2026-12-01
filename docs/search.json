@@ -2160,21 +2160,21 @@
     "href": "video-materials/41-multivariate.html#home-runs-vs.-all-runs",
     "title": "Multivariate Regression",
     "section": "Home Runs vs. All Runs",
-    "text": "Home Runs vs. All Runs\n\ndat &lt;- Teams |&gt; \n  filter(yearID &gt;= 1961) |&gt;\n  mutate(singles = H - X2B - X3B - HR) |&gt;\n  select(teamID, yearID, G, R, SB, singles, BB, HR, SO) |&gt;\n  mutate(across(-c(teamID, yearID), ~ ./G)) |&gt; \n  select(-G)\n\nggplot(dat, aes(x = HR, y = R)) + geom_point(alpha = 0.5)"
+    "text": "Home Runs vs. All Runs\n\ndat &lt;- Teams |&gt; \n  filter(yearID &gt;= 1961) |&gt;\n  mutate(singles = H - X2B - X3B - HR) |&gt;\n  select(teamID, yearID, G, R, SB, singles, BB, HR, SO) |&gt;\n  mutate(across(-c(teamID, yearID), ~ ./G)) |&gt; \n  select(-G)\n\nggplot(dat, aes(x = HR, y = R)) + geom_point(alpha = 0.5) \n\n\n\n\n\n\n\nFigure 1"
   },
   {
     "objectID": "video-materials/41-multivariate.html#stolen-bases-vs.-all-runs",
     "href": "video-materials/41-multivariate.html#stolen-bases-vs.-all-runs",
     "title": "Multivariate Regression",
     "section": "Stolen Bases vs. All Runs",
-    "text": "Stolen Bases vs. All Runs\n\nggplot(dat, aes(x = SB, y = R)) + geom_point(alpha = 0.5)"
+    "text": "Stolen Bases vs. All Runs\n\nggplot(dat, aes(x = SB, y = R)) + geom_point(alpha = 0.5) \n\n\n\n\n\n\n\nFigure 2"
   },
   {
     "objectID": "video-materials/41-multivariate.html#base-on-balls-vs.-all-runs",
     "href": "video-materials/41-multivariate.html#base-on-balls-vs.-all-runs",
     "title": "Multivariate Regression",
     "section": "Base on Balls vs. All Runs",
-    "text": "Base on Balls vs. All Runs\n\nggplot(dat, aes(x = BB, y = R)) + geom_point(alpha = 0.5) \n\n\n\n\n\n\n\n\nBase on Balls (BB) is excluded from the batting average, but is still a success!"
+    "text": "Base on Balls vs. All Runs\n\nggplot(dat, aes(x = BB, y = R)) + geom_point(alpha = 0.5) \n\n\n\n\n\n\n\nFigure 3\n\n\n\n\n\nBase on Balls (BB) is excluded from the batting average, but is still a success!"
   },
   {
     "objectID": "video-materials/33-hypothesis-testing.html#margin-of-error",

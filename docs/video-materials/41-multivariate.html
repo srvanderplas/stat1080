@@ -522,9 +522,14 @@ window.Quarto = {
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dat, <span class="fu">aes</span>(<span class="at">x =</span> HR, <span class="at">y =</span> R)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="41-multivariate_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-hr-r" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatterplot of home runs (x) vs runs (y). There is a moderate positive linear correlation between the two variables." width="672">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hr-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="41-multivariate_files/figure-html/fig-hr-r-1.png" id="fig-hr-r" class="img-fluid figure-img" alt="A scatterplot of home runs (x) vs runs (y). There is a moderate positive linear correlation between the two variables." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-hr-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1
+</figcaption>
 </figure>
 </div>
 </div>
@@ -535,9 +540,14 @@ window.Quarto = {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dat, <span class="fu">aes</span>(<span class="at">x =</span> SB, <span class="at">y =</span> R)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="41-multivariate_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-sb-r" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatterplot of stolen bases (x) vs runs (y). There is no apparent correlation between the two variables." width="672">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sb-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="41-multivariate_files/figure-html/fig-sb-r-1.png" id="fig-sb-r" class="img-fluid figure-img" alt="A scatterplot of stolen bases (x) vs runs (y). There is no apparent correlation between the two variables." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-sb-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2
+</figcaption>
 </figure>
 </div>
 </div>
@@ -548,9 +558,14 @@ window.Quarto = {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dat, <span class="fu">aes</span>(<span class="at">x =</span> BB, <span class="at">y =</span> R)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="41-multivariate_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-bb-r" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatterplot of base on bats (x) vs runs (y). There is a moderate positive linear correlation between the two variables." width="672">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bb-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="41-multivariate_files/figure-html/fig-bb-r-1.png" id="fig-bb-r" class="img-fluid figure-img" alt="A scatterplot of base on bats (x) vs runs (y). There is a moderate positive linear correlation between the two variables." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-bb-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3
+</figcaption>
 </figure>
 </div>
 </div>
@@ -565,9 +580,14 @@ window.Quarto = {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dat, <span class="fu">aes</span>(<span class="at">x =</span> HR, <span class="at">y =</span> BB)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="41-multivariate_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-hr-bb" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatterplot of home runs (x) vs base on bats (y). There is a very weak positive linear correlation between the two variables." width="672">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hr-bb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="41-multivariate_files/figure-html/fig-hr-bb-1.png" id="fig-hr-bb" class="img-fluid figure-img" alt="A scatterplot of home runs (x) vs base on bats (y). There is a very weak positive linear correlation between the two variables." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-hr-bb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4
+</figcaption>
 </figure>
 </div>
 </div>
@@ -576,9 +596,14 @@ window.Quarto = {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggscatmat</span>(<span class="fu">select</span>(dat, HR, BB, R), <span class="at">alpha =</span> <span class="fl">0.25</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="41-multivariate_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" alt="A 3x3 scatterplot matrix of home runs, base-on-balls, and runs (rows left to right, cols top to bottom). Where a variable row intersects the same column, the density of the variable is shown; on the top right diagonal, the numerical correlation is shown (0.31 for BB vs HR, 0.71 for R vs HR, 0.53 for BB vs R). On the bottom left diagonal, a scatterplot of each set of variables is shown." width="672"></p>
+<div id="fig-scatterplot-hr-bb-r" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A 3x3 scatterplot matrix of home runs, base-on-balls, and runs (rows left to right, cols top to bottom). Where a variable row intersects the same column, the density of the variable is shown; on the top right diagonal, the numerical correlation is shown (0.31 for BB vs HR, 0.71 for R vs HR, 0.53 for BB vs R). On the bottom left diagonal, a scatterplot of each set of variables is shown." width="672">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scatterplot-hr-bb-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="41-multivariate_files/figure-html/fig-scatterplot-hr-bb-r-1.png" id="fig-scatterplot-hr-bb-r" class="img-fluid figure-img" alt="A 3x3 scatterplot matrix of home runs, base-on-balls, and runs (rows left to right, cols top to bottom). Where a variable row intersects the same column, the density of the variable is shown; on the top right diagonal, the numerical correlation is shown (0.31 for BB vs HR, 0.71 for R vs HR, 0.53 for BB vs R). On the bottom left diagonal, a scatterplot of each set of variables is shown." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-scatterplot-hr-bb-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5
+</figcaption>
 </figure>
 </div>
 </div>
@@ -616,7 +641,9 @@ F-statistic:  1355 on 2 and 1743 DF,  p-value: &lt; 2.2e-16</code></pre>
 <p>Similarly, the predicted population average number of runs per game increases by 0.44 for each base on bats, holding all other variables equal.</p>
 <p>When fitting a multiple regression, we have to be careful that we’re not including more variables than we need.</p>
 <p>It can be helpful to look at the <span class="math inline">\(R^2\)</span> value, which is .6086 here, and the Adjusted <span class="math inline">\(R^2\)</span> value, which is 0.6082 – not too different. <span class="math inline">\(R^2\)</span> is essentially the proportion of variability in <span class="math inline">\(y\)</span> explained by the <span class="math inline">\(x\)</span> variables. Adjusted <span class="math inline">\(R^2\)</span> accounts for the fact that with many different <span class="math inline">\(x\)</span> variables, the proportion of variability explained can never go down. So if Adjusted <span class="math inline">\(R^2\)</span> is close to the Multiple <span class="math inline">\(R^2\)</span> value, then we don’t have to be that concerned about HR and BB explaining the same things.</p>
-<div class="quarto-layout-panel" data-layout="[5,-1,5]">
+<div id="fig-variance-explainer" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-variance-explainer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 45.5%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
@@ -638,14 +665,11 @@ F-statistic:  1355 on 2 and 1743 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 </div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 45.5%;justify-content: flex-start;">
-<p>Two different possible situations to which might be encountered in multiple regression. In the first situation (on the left), the variability in Runs explained by home runs is completely separate from the variability in Runs explained by base on bats. In this situation, both variables can be included in the model easily. In the second situation, on the right, the variability in runs explained by each variable is almost the same. In this situation, it is better to include only one variable (Home Runs, as it explains more variance) and exclude Base on Bats. The actual data is more similar to the scenario on the left – home runs and base on bats do not explain much of the same variance. {#fig-variance-explainer}</p>
 </div>
-<div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 9.1%;justify-content: flex-start;">
-<p>&nbsp;</p>
-</div>
-</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-variance-explainer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Two different possible situations to which might be encountered in multiple regression. In the first situation (on the left), the variability in Runs explained by home runs is completely separate from the variability in Runs explained by base on bats. In this situation, both variables can be included in the model easily. In the second situation, on the right, the variability in runs explained by each variable is almost the same. In this situation, it is better to include only one variable (Home Runs, as it explains more variance) and exclude Base on Bats. The actual data is more similar to the scenario on the left – home runs and base on bats do not explain much of the same variance.
+</figcaption>
+</figure>
 </div>
 </section>
 <section id="moneyball-continued" class="level1">
@@ -754,9 +778,14 @@ F-statistic:  1518 on 4 and 511 DF,  p-value: &lt; 2.2e-16</code></pre>
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="41-multivariate_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-salary-r" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatterplot of salary in $100k (x) vs predicted runs (y). There is a positive linear correlation between the two variables." width="672">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-salary-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="41-multivariate_files/figure-html/fig-salary-r-1.png" id="fig-salary-r" class="img-fluid figure-img" alt="A scatterplot of salary in $100k (x) vs predicted runs (y). There is a positive linear correlation between the two variables." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-salary-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7
+</figcaption>
 </figure>
 </div>
 </div>

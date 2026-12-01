@@ -33,6 +33,8 @@ A batter who is already on base can "steal" the next base by running for it and 
 ## Home Runs vs. All Runs
 
 ```{r}
+#| label: fig-hr-r
+#| fig-alt: A scatterplot of home runs (x) vs runs (y). There is a moderate positive linear correlation between the two variables.
 dat <- Teams |> 
   filter(yearID >= 1961) |>
   mutate(singles = H - X2B - X3B - HR) |>
@@ -47,6 +49,8 @@ ggplot(dat, aes(x = HR, y = R)) + geom_point(alpha = 0.5)
 ## Stolen Bases vs. All Runs
 
 ```{r}
+#| label: fig-sb-r
+#| fig-alt: A scatterplot of stolen bases (x) vs runs (y). There is no apparent correlation between the two variables.
 ggplot(dat, aes(x = SB, y = R)) + geom_point(alpha = 0.5) 
 ```
 
@@ -54,6 +58,8 @@ ggplot(dat, aes(x = SB, y = R)) + geom_point(alpha = 0.5)
 ## Base on Balls vs. All Runs
 
 ```{r}
+#| label: fig-bb-r
+#| fig-alt: A scatterplot of base on bats (x) vs runs (y). There is a moderate positive linear correlation between the two variables.
 ggplot(dat, aes(x = BB, y = R)) + geom_point(alpha = 0.5) 
 ```
 
@@ -67,6 +73,8 @@ R is influenced by HR, but also by BB.
 HR and BB are also correlated (though the correlation is weaker)
 
 ```{r}
+#| label: fig-hr-bb
+#| fig-alt: A scatterplot of home runs (x) vs base on bats (y). There is a very weak positive linear correlation between the two variables.
 ggplot(dat, aes(x = HR, y = BB)) + geom_point(alpha = 0.5) 
 ```
 
@@ -74,6 +82,7 @@ We can create a **scatterplot matrix** that shows the pairwise correlations betw
 
 ```{r}
 #| echo: true
+#| label: fig-scatterplot-hr-bb-r
 #| fig-alt: "A 3x3 scatterplot matrix of home runs, base-on-balls, and runs (rows left to right, cols top to bottom). Where a variable row intersects the same column, the density of the variable is shown; on the top right diagonal, the numerical correlation is shown (0.31 for BB vs HR, 0.71 for R vs HR, 0.53 for BB vs R). On the bottom left diagonal, a scatterplot of each set of variables is shown."
 ggscatmat(select(dat, HR, BB, R), alpha = 0.25)
 ```
@@ -103,12 +112,13 @@ When fitting a multiple regression, we have to be careful that we're not includi
 
 It can be helpful to look at the $R^2$ value, which is .6086 here, and the Adjusted $R^2$ value, which is 0.6082 -- not too different. $R^2$ is essentially the proportion of variability in $y$ explained by the $x$ variables. Adjusted $R^2$ accounts for the fact that with many different $x$ variables, the proportion of variability explained can never go down. So if Adjusted $R^2$ is close to the Multiple $R^2$ value, then we don't have to be that concerned about HR and BB explaining the same things. 
 
-::: {layout="[5,-1,5]"}
+::: {#fig-variance-explainer layout="[5,-1,5]"}
 ![When variables explain separate components of the dependent variable's variability, multiple regression works well. In this case, Adj $R^2$ and Multiple $R^2$ will be only slightly different.](../slides/images/variability-no-intersection.svg){fig-alt="A venn diagram showing variability in Runs, Home Runs, and Base on Bats. The circles for Home Runs and Base on Bats do not intersect, but each of the two circles significantly intersects with the circle representing variability in Runs."}
 
 ![When variables explain the same part of the dependent variable's variability, multiple regression does not work as well, and it is better to remove the variable that explains less of the "extra" variability. In this case, it would be better to only include Home Runs and not Base on Bats.](../slides/images/variability-intersection.svg){fig-alt="A venn diagram showing variability in Runs, Home Runs, and Base on Bats. The circles for Home Runs and Base on Bats intersect significantly, and Base on Bats explains less of the variability than Home Runs."}
 
-Two different possible situations to which might be encountered in multiple regression. In the first situation (on the left), the variability in Runs explained by home runs is completely separate from the variability in Runs explained by base on bats. In this situation, both variables can be included in the model easily. In the second situation, on the right, the variability in runs explained by each variable is almost the same. In this situation, it is better to include only one variable (Home Runs, as it explains more variance) and exclude Base on Bats. The actual data is more similar to the scenario on the left -- home runs and base on bats do not explain much of the same variance. {#fig-variance-explainer}
+Two different possible situations to which might be encountered in multiple regression. In the first situation (on the left), the variability in Runs explained by home runs is completely separate from the variability in Runs explained by base on bats. In this situation, both variables can be included in the model easily. In the second situation, on the right, the variability in runs explained by each variable is almost the same. In this situation, it is better to include only one variable (Home Runs, as it explains more variance) and exclude Base on Bats. The actual data is more similar to the scenario on the left -- home runs and base on bats do not explain much of the same variance. 
+
 :::
 
 # Moneyball, Continued
@@ -169,6 +179,8 @@ ourplayers <- ourplayers |>
 
 
 ```{r}
+#| label: fig-salary-r
+#| fig-alt: A scatterplot of salary in $100k (x) vs predicted runs (y). There is a positive linear correlation between the two variables.
 league_avg <- Teams |> filter(yearID == 2002) |> summarize(a = sum(R)/sum(G)) |> pull(a)
 ourplayers |>
   filter(!is.na(R_hat) & R_hat > 0) |>
