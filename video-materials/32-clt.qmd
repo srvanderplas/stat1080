@@ -16,7 +16,6 @@ $$\overline X \sim \text{Normal}\left(E[X], \frac{SD[X]}{\sqrt{N}}\right)$$
 $$X = \begin{cases}0 & 1-p\\1 & p\end{cases}$$
 
 ```{r}
-#| output-location: slide
 library(tidyverse)
 library(ggplot2)
 library(patchwork)
@@ -90,7 +89,6 @@ n5
 $$X = \begin{cases}0 & 1-p\\1 & p\end{cases}$$
 
 ```{r}
-#| output-location: slide
 n15
 ```
 
@@ -99,7 +97,6 @@ n15
 $$X = \begin{cases}0 & 1-p\\1 & p\end{cases}$$
 
 ```{r}
-#| output-location: slide
 n30
 ```
 
@@ -109,7 +106,6 @@ n30
 $$X = \begin{cases}0 & 1-p\\1 & p\end{cases}$$
 
 ```{r}
-#| output-location: slide
 n100
 ```
 

@@ -126,11 +126,11 @@ for(i in unique(cltdemo$n)) {
     ggtitle(paste0(i, " samples")) + 
     scale_y_continuous(breaks = seq(0, max(cltdenslim$ylim), by = 2), limits = c(0, filter(cltdenslim, n==i)$ylim)) +
     scale_x_continuous("Sample Mean", limits = c(0,  filter(cltdenslim, n==i)$xlim))
-  ggsave(sprintf("images/clt-gif/%03d-exp.png", i), plot = plot,
+  ggsave(sprintf("images/clt-gif2/%03d-exp.png", i), plot = plot,
          width = 8, height = 4, units = "in", dpi = 300)
 }
 
-png_files <- list.files("images/clt-gif/", "*exp.png", full.names = T)
+png_files <- list.files("images/clt-gif2/", "*exp.png", full.names = T)
 png_filesrev <- c(png_files, rev(png_files)[-1])
 
 gifski(png_filesrev, "images/clt-exp.gif", delay = 0.5, loop = 1, width = 8*300, height = 4*300)
