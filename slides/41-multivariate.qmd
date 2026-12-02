@@ -269,10 +269,20 @@ summary(reg6)
 
 ```{r}
 #| echo: true
-reg7 <- lm(tchests ~ age + parrots, 
+reg7 <- lm(tchests ~ age + beard.length, 
            data = female_pirates)
 summary(reg7)
 ```
+
+## Female Pirate Success Factors
+
+```{r}
+#| echo: true
+
+female_pirates$resid <- resid(reg7)
+female_pirates$pred <- predict(reg7)
+```
+
 
 ```{r}
 #| layout-ncol: 3
@@ -280,7 +290,31 @@ summary(reg7)
 #| fig-height: 4
 #| fig-alt: Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape. 
 
-ggplot(male_pirates, aes(x = cut_number(pred, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
+ggplot(female_pirates, aes(x = cut_number(pred, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
 ggplot(male_pirates, aes(x = cut_number(age, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
 ggplot(male_pirates, aes(x = cut_number(beard.length, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
 ```
+
+
+## Diagnostics
+
+
+```{r}
+#| layout-ncol: 3
+#| fig-width: 4
+#| fig-height: 4
+#| fig-alt: Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape. 
+
+ggplot(female_pirates, aes(x = cut_number(pred, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
+ggplot(male_pirates, aes(x = cut_number(age, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
+ggplot(male_pirates, aes(x = cut_number(beard.length, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
+```
+
+Linear regression assumes
+
+- normally distributed residuals ❌  ( a bit of a lean 🎋)
+- identically distributed residuals
+    - similar variance predicted (maybe),  age❌ , beard length✅ 
+    - similar mean predicted ❌ , age ✅ (close enough), beard length✅ 
+- enough independence of predictors so that they aren't perfectly predicting the response ✅
+
