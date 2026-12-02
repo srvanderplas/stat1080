@@ -6276,6 +6276,20 @@
     "href": "slides/41-multivariate.html#female-pirate-success-factors-2",
     "title": "1.41 Multivariate Regression",
     "section": "Female Pirate Success Factors",
-    "text": "Female Pirate Success Factors\n\nreg7 &lt;- lm(tchests ~ age + parrots, \n           data = female_pirates)\nsummary(reg7)\n\n\nCall:\nlm(formula = tchests ~ age + parrots, data = female_pirates)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-34.69 -16.86  -7.53   9.26 121.95 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)    1.177      6.866    0.17  0.86395    \nage            0.767      0.231    3.32  0.00096 ***\nparrots        0.284      0.347    0.82  0.41329    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 25.5 on 461 degrees of freedom\nMultiple R-squared:  0.0284,    Adjusted R-squared:  0.0242 \nF-statistic: 6.74 on 2 and 461 DF,  p-value: 0.0013"
+    "text": "Female Pirate Success Factors\n\nreg7 &lt;- lm(tchests ~ age + beard.length, \n           data = female_pirates)\nsummary(reg7)\n\n\nCall:\nlm(formula = tchests ~ age + beard.length, data = female_pirates)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-30.95 -17.08  -8.04   9.14 120.33 \n\nCoefficients:\n             Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)     2.384      6.868    0.35  0.72863    \nage             0.809      0.225    3.60  0.00035 ***\nbeard.length   -4.032      1.955   -2.06  0.03970 *  \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 25.4 on 461 degrees of freedom\nMultiple R-squared:  0.0359,    Adjusted R-squared:  0.0317 \nF-statistic: 8.58 on 2 and 461 DF,  p-value: 0.000219"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#female-pirate-success-factors-3",
+    "href": "slides/41-multivariate.html#female-pirate-success-factors-3",
+    "title": "1.41 Multivariate Regression",
+    "section": "Female Pirate Success Factors",
+    "text": "Female Pirate Success Factors\n\nfemale_pirates$resid &lt;- resid(reg7)\nfemale_pirates$pred &lt;- predict(reg7)"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#diagnostics",
+    "href": "slides/41-multivariate.html#diagnostics",
+    "title": "1.41 Multivariate Regression",
+    "section": "Diagnostics",
+    "text": "Diagnostics\n\n\n\n\n\n\n\n\n\n\n\n\n\nLinear regression assumes\n\nnormally distributed residuals ❌ ( a bit of a lean 🎋)\nidentically distributed residuals\n\nsimilar variance predicted (maybe), age❌ , beard length✅\nsimilar mean predicted ❌ , age ✅ (close enough), beard length✅\n\nenough independence of predictors so that they aren’t perfectly predicting the response ✅"
   }
 ]

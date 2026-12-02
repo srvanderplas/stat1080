@@ -584,44 +584,77 @@ F-statistic: 6.74 on 2 and 461 DF,  p-value: 0.0013</code></pre>
 <section id="female-pirate-success-factors-2" class="slide level2">
 <h2>Female Pirate Success Factors</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>reg7 <span class="ot">&lt;-</span> <span class="fu">lm</span>(tchests <span class="sc">~</span> age <span class="sc">+</span> parrots, </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>reg7 <span class="ot">&lt;-</span> <span class="fu">lm</span>(tchests <span class="sc">~</span> age <span class="sc">+</span> beard.length, </span>
 <span id="cb17-2"><a aria-label="2"></a>           <span class="at">data =</span> female_pirates)</span>
 <span id="cb17-3"><a aria-label="3"></a><span class="fu">summary</span>(reg7)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
-lm(formula = tchests ~ age + parrots, data = female_pirates)
+lm(formula = tchests ~ age + beard.length, data = female_pirates)
 
 Residuals:
    Min     1Q Median     3Q    Max 
--34.69 -16.86  -7.53   9.26 121.95 
+-30.95 -17.08  -8.04   9.14 120.33 
 
 Coefficients:
-            Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)    1.177      6.866    0.17  0.86395    
-age            0.767      0.231    3.32  0.00096 ***
-parrots        0.284      0.347    0.82  0.41329    
+             Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)     2.384      6.868    0.35  0.72863    
+age             0.809      0.225    3.60  0.00035 ***
+beard.length   -4.032      1.955   -2.06  0.03970 *  
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 25.5 on 461 degrees of freedom
-Multiple R-squared:  0.0284,    Adjusted R-squared:  0.0242 
-F-statistic: 6.74 on 2 and 461 DF,  p-value: 0.0013</code></pre>
+Residual standard error: 25.4 on 461 degrees of freedom
+Multiple R-squared:  0.0359,    Adjusted R-squared:  0.0317 
+F-statistic: 8.58 on 2 and 461 DF,  p-value: 0.000219</code></pre>
 </div>
+</div>
+</section>
+<section id="female-pirate-success-factors-3" class="slide level2">
+<h2>Female Pirate Success Factors</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>female_pirates<span class="sc">$</span>resid <span class="ot">&lt;-</span> <span class="fu">resid</span>(reg7)</span>
+<span id="cb19-2"><a aria-label="2"></a>female_pirates<span class="sc">$</span>pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(reg7)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell quarto-layout-panel" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-17-1.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-18-1.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-17-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-17-2.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-18-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-18-2.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-17-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-17-3.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-18-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-18-3.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
 </div>
 </div>
 </div>
+</section>
+<section id="diagnostics" class="slide level2">
+<h2>Diagnostics</h2>
+<div class="cell quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-19-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-19-1.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-19-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-19-2.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-19-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-19-3.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+</div>
+</div>
+<p>Linear regression assumes</p>
+<ul>
+<li>normally distributed residuals ❌ ( a bit of a lean 🎋)</li>
+<li>identically distributed residuals
+<ul>
+<li>similar variance predicted (maybe), age❌ , beard length✅</li>
+<li>similar mean predicted ❌ , age ✅ (close enough), beard length✅</li>
+</ul></li>
+<li>enough independence of predictors so that they aren’t perfectly predicting the response ✅</li>
+</ul>
 
 
 </section>
