@@ -6178,7 +6178,7 @@
     "href": "slides/41-multivariate.html#relationships-between-variables",
     "title": "1.41 Multivariate Regression",
     "section": "Relationships between variables",
-    "text": "Relationships between variables\nThe GGally package lets us make scatterplot matrices."
+    "text": "Relationships between variables\nThe GGally package lets us make scatter plot matrices."
   },
   {
     "objectID": "slides/41-multivariate.html#pirate-swag",
