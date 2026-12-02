@@ -1,0 +1,286 @@
+---
+title: "1.41 Multivariate Regression"
+format: revealjs
+code-annotations: hover
+lightbox:  true
+bibliography: refs.bib
+csl: chicago-syllabus.csl
+---
+```{r}
+library(tidyverse)
+theme_set(theme_bw())
+options(digits=3)
+library(GGally)
+```
+
+
+## Pirates data
+
+::: columns
+::: {.column width="75%"}
+
+```{r}
+#| echo: true
+
+if(!"yarrr" %in% installed.packages()) 
+  install.packages("yarrr")
+data(pirates, package = "yarrr")
+
+head(pirates)[, c(1:5,8:10, 14:15)]
+```
+
+Question: 
+
+[What attributes are most related to the number of treasure chests a pirate has acquired over their lifetime?]{.emph .blue-dk .large}
+:::
+::: {.column width="25%"}
+![](images/pirate-clipart-xl.png){fig-alt="Pirate cartoon" width="75%"}
+
+Survey of 1000 pirates:
+
+- sex, age
+- height, weight
+- \# tattoos, treasure chests, parrots
+- time to draw sword, beard length
+- mugs of grogg/day (avg)
+:::
+:::
+
+## Relationships between variables
+The `GGally` package lets us make scatter plot matrices.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 7
+#| fig-alt: A scatterplot matrix showing the correlations between age, tattoos, treasure chests, parrots, sword draw time, and beard length among male pirates; sword draw time has been filtered to remove outliers with draw time higher than 5 seconds to facilitate visual display. 
+pirates |>
+  select(9, 2,3,8, 10, 14:15, 17) |>
+  filter(sword.time <= 5) |>
+  ggscatmat(color="sex", alpha = 0.1) + 
+  theme_bw() + 
+  scale_color_manual(values = c("female" = "red", "male" = "blue", "other" = "grey30"))
+```
+
+
+## Pirate Accessories
+
+::: columns
+::: column
+```{r}
+#| echo: false
+#| fig-alt: A scatterplot matrix showing treasure chests, parrots, tattoos, and sword.time, with scatterplots on the lower left side, density plots on the diagonal, and correlation values on the upper right side.
+#| fig-width: 6
+#| fig-height: 5
+pirates |>
+  filter(sword.time < 5) |>
+  select(sex, tchests, sword.time, parrots, tattoos) |>
+  ggscatmat(color = "sex", alpha = 0.1) + theme_bw() + scale_color_manual(values = c("female" = "red", "male" = "blue", "other" = "grey30"))
+```
+
+
+:::
+::: column
+
+```{r}
+#| echo: true
+pirate_sub <- filter(
+  pirates, 
+  sword.time < 5)
+reg1 <- lm(
+  tchests ~ sword.time + 
+    parrots + tattoos, 
+  data = pirate_sub)
+```
+
+:::
+:::
+
+## Pirate Accessories
+
+```{r}
+summary(reg1)
+```
+
+::: fragment
+
+**Conclusion**: each additional parrot owned over a lifetime increases the estimated number of treasure chests acquired by an average of `{r} coef(reg1)[3]`. This difference is statistically significant when controlling for the effect of sword draw time and tattoos. 
+
+:::
+
+## Let's go back a minute...
+
+```
+A data frame containing 1,000 rows and 14 columns
+
+id            An integer giving the pirate's id number
+sex           A string with the pirate's self reported sex
+age           An integer giving the age of the pirate in years
+tattoos       An integer indicating the number of tattoos the pirate has
+tchests       An integer indicating the number of treasure chests found by the pirate
+parrots       An integer indicating the number of parrots owned by the pirate in his/her lifetime
+sword.time    A number indicating how long it takes (in seconds) for the pirate to draw his/her sword. 
+beard.length  A number indicating length of the pirate's beard in centimeters
+grogg         How many mugs of grogg the pirate drinks a day on average.
+```
+
+Sex is related to 
+
+- beard length
+- age
+- parrots
+
+
+## Male Pirate Success Factors
+![](images/pirate-parrot.png){fig-alt="A parrot wearing a pirate hat, holding a telescope" style="position:absolute;right:20px;top:20px;"}
+
+```{r}
+#| echo: true
+male_pirates <- filter(pirates, sex=="male")
+reg2 <- lm(tchests ~ tattoos + parrots + beard.length + grogg, 
+           data = male_pirates)
+summary(reg2)
+```
+
+## Let's go back a minute...
+
+```
+A data frame containing 1,000 rows and 14 columns
+
+id            An integer giving the pirate's id number
+sex           A string with the pirate's self reported sex
+age           An integer giving the age of the pirate in years
+tattoos       An integer indicating the number of tattoos the pirate has
+tchests       An integer indicating the number of treasure chests found by the pirate
+parrots       An integer indicating the number of parrots owned by the pirate in his/her lifetime
+sword.time    A number indicating how long it takes (in seconds) for the pirate to draw his/her sword. 
+beard.length  A number indicating length of the pirate's beard in centimeters
+grogg         How many mugs of grogg the pirate drinks a day on average.
+```
+
+Age is related to:
+
+- Number of parrots owned in his/her lifetime
+- Number of tattoos (once added, they don't go away by themselves)
+- Number of treasure chests found
+
+## Male Pirate Success Factors
+
+```{r}
+#| echo: true
+
+reg3 <- lm(tchests ~ age + parrots + beard.length, 
+           data = male_pirates)
+summary(reg3)
+```
+
+Once we account for age, parrots is no longer that useful!
+
+## Male Pirate Success Factors
+
+```{r}
+reg4 <- lm(tchests ~ age + beard.length, 
+           data = male_pirates)
+summary(reg4)
+```
+
+## Male Pirate Success Factors
+```{r}
+#| echo: true
+
+male_pirates$resid <- resid(reg4)
+male_pirates$pred <- predict(reg4)
+```
+
+```{r}
+#| layout-ncol: 3
+#| fig-width: 4
+#| fig-height: 4
+#| fig-alt: Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape. 
+
+ggplot(male_pirates, aes(x = pred, y = resid)) + geom_point() + geom_smooth(method = "loess", se = F)
+ggplot(male_pirates, aes(x = age, y = resid)) + geom_point() + geom_smooth(method = "loess", se = F)
+ggplot(male_pirates, aes(x = beard.length, y = resid)) + geom_point() + geom_smooth(method = "loess", se = F)
+```
+
+## Male Pirate Success Factors
+
+```{r}
+#| layout-ncol: 3
+#| fig-width: 4
+#| fig-height: 4
+#| fig-alt: Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape. 
+
+ggplot(male_pirates, aes(x = pred, y = resid)) + geom_point() + geom_smooth(method = "loess", se = F)
+ggplot(male_pirates, aes(x = age, y = resid)) + geom_point() + geom_smooth(method = "loess", se = F)
+ggplot(male_pirates, aes(x = beard.length, y = resid)) + geom_point() + geom_smooth(method = "loess", se = F)
+```
+
+Linear regression assumes
+
+- normally distributed residuals
+- identically distributed residuals
+    - similar variance
+    - similar mean
+- enough independence of predictors so that they aren't perfectly predicting the response
+
+
+## Male Pirate Success Factors
+
+```{r}
+#| layout-ncol: 3
+#| fig-width: 4
+#| fig-height: 4
+#| fig-alt: Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape. 
+
+ggplot(male_pirates, aes(x = cut_number(pred, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
+ggplot(male_pirates, aes(x = cut_number(age, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
+ggplot(male_pirates, aes(x = cut_number(beard.length, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
+```
+Linear regression assumes
+
+- normally distributed residuals ❌  ( a bit of a lean 🎋)
+- identically distributed residuals
+    - similar variance predicted❌,  age❌ , beard length✅ 
+    - similar mean ✅ (close enough)
+- enough independence of predictors so that they aren't perfectly predicting the response ✅
+
+
+## Female Pirate Success Factors
+
+```{r}
+#| echo: true
+female_pirates <- filter(pirates, sex=="female")
+reg5 <- lm(tchests ~ age, 
+           data = female_pirates)
+summary(reg5)
+```
+
+## Female Pirate Success Factors
+
+```{r}
+#| echo: true
+reg6 <- lm(tchests ~ age + parrots, 
+           data = female_pirates)
+summary(reg6)
+```
+
+
+## Female Pirate Success Factors
+
+```{r}
+#| echo: true
+reg7 <- lm(tchests ~ age + parrots, 
+           data = female_pirates)
+summary(reg7)
+```
+
+```{r}
+#| layout-ncol: 3
+#| fig-width: 4
+#| fig-height: 4
+#| fig-alt: Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape. 
+
+ggplot(male_pirates, aes(x = cut_number(pred, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
+ggplot(male_pirates, aes(x = cut_number(age, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
+ggplot(male_pirates, aes(x = cut_number(beard.length, 5), y = resid)) + geom_jitter() + geom_boxplot(alpha = 0.5, outliers = F)
+```

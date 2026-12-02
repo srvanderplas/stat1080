@@ -6,10 +6,13 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.10.19">
 
-  <title>STAT 1080 - Fall 2026 – multivariate</title>
+  <title>STAT 1080 - Fall 2026 – 1.41 Multivariate Regression</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -33,6 +36,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-d2cfaf4017ec6d6e95d384acfb7920a7.css">
   <link rel="stylesheet" href="deps/styles.scss">
@@ -135,16 +204,424 @@
       margin-right: 0;
     }
   </style>
-<meta property="og:title" content="STAT 1080 - Fall 2026">
+<meta property="og:title" content="1.41 Multivariate Regression – STAT 1080 - Fall 2026">
 <meta property="og:site_name" content="STAT 1080 - Fall 2026">
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">1.41 Multivariate Regression</h1>
 
-<section class="slide level2">
+<div class="quarto-title-authors">
+</div>
 
+</section>
+<section id="pirates-data" class="slide level2">
+<h2>Pirates data</h2>
+<div class="columns">
+<div class="column" style="width:75%;">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="st">"yarrr"</span> <span class="sc">%in%</span> <span class="fu">installed.packages</span>()) </span>
+<span id="cb1-2"><a aria-label="2"></a>  <span class="fu">install.packages</span>(<span class="st">"yarrr"</span>)</span>
+<span id="cb1-3"><a aria-label="3"></a><span class="fu">data</span>(pirates, <span class="at">package =</span> <span class="st">"yarrr"</span>)</span>
+<span id="cb1-4"><a aria-label="4"></a></span>
+<span id="cb1-5"><a aria-label="5"></a><span class="fu">head</span>(pirates)[, <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,<span class="dv">8</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">14</span><span class="sc">:</span><span class="dv">15</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id    sex age height weight tattoos tchests parrots sword.time beard.length
+1  1   male  28    173   70.5       9       0       0       0.58           16
+2  2   male  31    209  105.6       9      11       0       1.11           21
+3  3   male  26    170   77.1      10      10       1       1.44           19
+4  4 female  31    144   58.5       2       0       2      36.11            2
+5  5 female  41    158   58.4       9       6       4       0.11            0
+6  6   male  26    190   85.4       7      19       0       0.59           17</code></pre>
+</div>
+</div>
+<p>Question:</p>
+<p><span class="emph blue-dk large">What attributes are most related to the number of treasure chests a pirate has acquired over their lifetime?</span></p>
+</div><div class="column" style="width:25%;">
+<p><a href="images/pirate-clipart-xl.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="images/pirate-clipart-xl.png" style="width:75.0%" alt="Pirate cartoon"></a></p>
+<p>Survey of 1000 pirates:</p>
+<ul>
+<li>sex, age</li>
+<li>height, weight</li>
+<li># tattoos, treasure chests, parrots</li>
+<li>time to draw sword, beard length</li>
+<li>mugs of grogg/day (avg)</li>
+</ul>
+</div></div>
+</section>
+<section id="relationships-between-variables" class="slide level2">
+<h2>Relationships between variables</h2>
+<p>The <code>GGally</code> package lets us make scatterplot matrices.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-3-1.png" alt="A scatterplot matrix showing the correlations between age, tattoos, treasure chests, parrots, sword draw time, and beard length among male pirates; sword draw time has been filtered to remove outliers with draw time higher than 5 seconds to facilitate visual display." width="768"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="pirate-accessories" class="slide level2">
+<h2>Pirate Accessories</h2>
+<div class="columns">
+<div class="column">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-4-1.png" alt="A scatterplot matrix showing treasure chests, parrots, tattoos, and sword.time, with scatterplots on the lower left side, density plots on the diagonal, and correlation values on the upper right side." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>pirate_sub <span class="ot">&lt;-</span> <span class="fu">filter</span>(</span>
+<span id="cb3-2"><a aria-label="2"></a>  pirates, </span>
+<span id="cb3-3"><a aria-label="3"></a>  sword.time <span class="sc">&lt;</span> <span class="dv">5</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a>reg1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb3-5"><a aria-label="5"></a>  tchests <span class="sc">~</span> sword.time <span class="sc">+</span> </span>
+<span id="cb3-6"><a aria-label="6"></a>    parrots <span class="sc">+</span> tattoos, </span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="at">data =</span> pirate_sub)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+</section>
+<section id="pirate-accessories-1" class="slide level2">
+<h2>Pirate Accessories</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = tchests ~ sword.time + parrots + tattoos, data = pirate_sub)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-38.04 -16.17  -7.69   7.64 123.02 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)   16.903      2.927    5.77  1.1e-08 ***
+sword.time     0.357      0.882    0.40   0.6861    
+parrots        0.658      0.247    2.66   0.0079 ** 
+tattoos        0.391      0.256    1.53   0.1264    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 24.4 on 917 degrees of freedom
+Multiple R-squared:  0.00977,   Adjusted R-squared:  0.00653 
+F-statistic: 3.02 on 3 and 917 DF,  p-value: 0.0292</code></pre>
+</div>
+</div>
+<div class="fragment">
+<p><strong>Conclusion</strong>: each additional parrot owned over a lifetime increases the estimated number of treasure chests acquired by an average of 0.658. This difference is statistically significant when controlling for the effect of sword draw time and tattoos.</p>
+</div>
+</section>
+<section id="lets-go-back-a-minute" class="slide level2">
+<h2>Let’s go back a minute…</h2>
+<pre><code>A data frame containing 1,000 rows and 14 columns
+
+id            An integer giving the pirate's id number
+sex           A string with the pirate's self reported sex
+age           An integer giving the age of the pirate in years
+tattoos       An integer indicating the number of tattoos the pirate has
+tchests       An integer indicating the number of treasure chests found by the pirate
+parrots       An integer indicating the number of parrots owned by the pirate in his/her lifetime
+sword.time    A number indicating how long it takes (in seconds) for the pirate to draw his/her sword. 
+beard.length  A number indicating length of the pirate's beard in centimeters
+grogg         How many mugs of grogg the pirate drinks a day on average.</code></pre>
+<p>Sex is related to</p>
+<ul>
+<li>beard length</li>
+<li>age</li>
+<li>parrots</li>
+</ul>
+</section>
+<section id="male-pirate-success-factors" class="slide level2">
+<h2>Male Pirate Success Factors</h2>
+<p><a href="images/pirate-parrot.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img data-src="images/pirate-parrot.png" style="position:absolute;right:20px;top:20px;" alt="A parrot wearing a pirate hat, holding a telescope"></a></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>male_pirates <span class="ot">&lt;-</span> <span class="fu">filter</span>(pirates, sex<span class="sc">==</span><span class="st">"male"</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>reg2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(tchests <span class="sc">~</span> tattoos <span class="sc">+</span> parrots <span class="sc">+</span> beard.length <span class="sc">+</span> grogg, </span>
+<span id="cb6-3"><a aria-label="3"></a>           <span class="at">data =</span> male_pirates)</span>
+<span id="cb6-4"><a aria-label="4"></a><span class="fu">summary</span>(reg2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = tchests ~ tattoos + parrots + beard.length + grogg, 
+    data = male_pirates)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-26.59 -14.22  -6.25   6.59 117.69 
+
+Coefficients:
+             Estimate Std. Error t value Pr(&gt;|t|)   
+(Intercept)   14.2673     4.9979    2.85   0.0045 **
+tattoos       -0.0961     0.3515   -0.27   0.7848   
+parrots        0.6865     0.3409    2.01   0.0446 * 
+beard.length   0.4109     0.2056    2.00   0.0462 * 
+grogg         -0.3035     0.3275   -0.93   0.3546   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 22.4 on 485 degrees of freedom
+Multiple R-squared:  0.0198,    Adjusted R-squared:  0.0117 
+F-statistic: 2.45 on 4 and 485 DF,  p-value: 0.0452</code></pre>
+</div>
+</div>
+</section>
+<section id="lets-go-back-a-minute-1" class="slide level2">
+<h2>Let’s go back a minute…</h2>
+<pre><code>A data frame containing 1,000 rows and 14 columns
+
+id            An integer giving the pirate's id number
+sex           A string with the pirate's self reported sex
+age           An integer giving the age of the pirate in years
+tattoos       An integer indicating the number of tattoos the pirate has
+tchests       An integer indicating the number of treasure chests found by the pirate
+parrots       An integer indicating the number of parrots owned by the pirate in his/her lifetime
+sword.time    A number indicating how long it takes (in seconds) for the pirate to draw his/her sword. 
+beard.length  A number indicating length of the pirate's beard in centimeters
+grogg         How many mugs of grogg the pirate drinks a day on average.</code></pre>
+<p>Age is related to:</p>
+<ul>
+<li>Number of parrots owned in his/her lifetime</li>
+<li>Number of tattoos (once added, they don’t go away by themselves)</li>
+<li>Number of treasure chests found</li>
+</ul>
+</section>
+<section id="male-pirate-success-factors-1" class="slide level2">
+<h2>Male Pirate Success Factors</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>reg3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(tchests <span class="sc">~</span> age <span class="sc">+</span> parrots <span class="sc">+</span> beard.length, </span>
+<span id="cb9-2"><a aria-label="2"></a>           <span class="at">data =</span> male_pirates)</span>
+<span id="cb9-3"><a aria-label="3"></a><span class="fu">summary</span>(reg3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = tchests ~ age + parrots + beard.length, data = male_pirates)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-27.96 -14.70  -6.04   6.43 118.71 
+
+Coefficients:
+             Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    -5.943      5.841   -1.02  0.30937    
+age             0.702      0.192    3.65  0.00029 ***
+parrots         0.504      0.340    1.48  0.13879    
+beard.length    0.372      0.169    2.20  0.02832 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 22.1 on 486 degrees of freedom
+Multiple R-squared:  0.0442,    Adjusted R-squared:  0.0383 
+F-statistic: 7.49 on 3 and 486 DF,  p-value: 6.56e-05</code></pre>
+</div>
+</div>
+<p>Once we account for age, parrots is no longer that useful!</p>
+</section>
+<section id="male-pirate-success-factors-2" class="slide level2">
+<h2>Male Pirate Success Factors</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = tchests ~ age + beard.length, data = male_pirates)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-27.84 -14.37  -6.10   7.01 117.89 
+
+Coefficients:
+             Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    -5.606      5.843   -0.96    0.338    
+age             0.747      0.190    3.94  9.4e-05 ***
+beard.length    0.365      0.169    2.16    0.032 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 22.1 on 487 degrees of freedom
+Multiple R-squared:  0.0399,    Adjusted R-squared:  0.0359 
+F-statistic: 10.1 on 2 and 487 DF,  p-value: 4.99e-05</code></pre>
+</div>
+</div>
+</section>
+<section id="male-pirate-success-factors-3" class="slide level2">
+<h2>Male Pirate Success Factors</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>male_pirates<span class="sc">$</span>resid <span class="ot">&lt;-</span> <span class="fu">resid</span>(reg4)</span>
+<span id="cb12-2"><a aria-label="2"></a>male_pirates<span class="sc">$</span>pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(reg4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-11-1.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-11-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-11-2.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-11-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-11-3.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+</div>
+</div>
+</section>
+<section id="male-pirate-success-factors-4" class="slide level2">
+<h2>Male Pirate Success Factors</h2>
+<div class="cell quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-12-1.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-12-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-12-2.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-12-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-12-3.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+</div>
+</div>
+<p>Linear regression assumes</p>
+<ul>
+<li>normally distributed residuals</li>
+<li>identically distributed residuals
+<ul>
+<li>similar variance</li>
+<li>similar mean</li>
+</ul></li>
+<li>enough independence of predictors so that they aren’t perfectly predicting the response</li>
+</ul>
+</section>
+<section id="male-pirate-success-factors-5" class="slide level2">
+<h2>Male Pirate Success Factors</h2>
+<div class="cell quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-13-1.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-13-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-13-2.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-13-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-13-3.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+</div>
+</div>
+<p>Linear regression assumes</p>
+<ul>
+<li>normally distributed residuals ❌ ( a bit of a lean 🎋)</li>
+<li>identically distributed residuals
+<ul>
+<li>similar variance predicted❌, age❌ , beard length✅</li>
+<li>similar mean ✅ (close enough)</li>
+</ul></li>
+<li>enough independence of predictors so that they aren’t perfectly predicting the response ✅</li>
+</ul>
+</section>
+<section id="female-pirate-success-factors" class="slide level2">
+<h2>Female Pirate Success Factors</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>female_pirates <span class="ot">&lt;-</span> <span class="fu">filter</span>(pirates, sex<span class="sc">==</span><span class="st">"female"</span>)</span>
+<span id="cb13-2"><a aria-label="2"></a>reg5 <span class="ot">&lt;-</span> <span class="fu">lm</span>(tchests <span class="sc">~</span> age, </span>
+<span id="cb13-3"><a aria-label="3"></a>           <span class="at">data =</span> female_pirates)</span>
+<span id="cb13-4"><a aria-label="4"></a><span class="fu">summary</span>(reg5)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = tchests ~ age, data = female_pirates)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-32.32 -16.79  -7.44   9.40 121.94 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    0.837      6.851    0.12  0.90287    
+age            0.807      0.226    3.58  0.00038 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 25.5 on 462 degrees of freedom
+Multiple R-squared:  0.027, Adjusted R-squared:  0.0249 
+F-statistic: 12.8 on 1 and 462 DF,  p-value: 0.000379</code></pre>
+</div>
+</div>
+</section>
+<section id="female-pirate-success-factors-1" class="slide level2">
+<h2>Female Pirate Success Factors</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>reg6 <span class="ot">&lt;-</span> <span class="fu">lm</span>(tchests <span class="sc">~</span> age <span class="sc">+</span> parrots, </span>
+<span id="cb15-2"><a aria-label="2"></a>           <span class="at">data =</span> female_pirates)</span>
+<span id="cb15-3"><a aria-label="3"></a><span class="fu">summary</span>(reg6)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = tchests ~ age + parrots, data = female_pirates)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-34.69 -16.86  -7.53   9.26 121.95 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    1.177      6.866    0.17  0.86395    
+age            0.767      0.231    3.32  0.00096 ***
+parrots        0.284      0.347    0.82  0.41329    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 25.5 on 461 degrees of freedom
+Multiple R-squared:  0.0284,    Adjusted R-squared:  0.0242 
+F-statistic: 6.74 on 2 and 461 DF,  p-value: 0.0013</code></pre>
+</div>
+</div>
+</section>
+<section id="female-pirate-success-factors-2" class="slide level2">
+<h2>Female Pirate Success Factors</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>reg7 <span class="ot">&lt;-</span> <span class="fu">lm</span>(tchests <span class="sc">~</span> age <span class="sc">+</span> parrots, </span>
+<span id="cb17-2"><a aria-label="2"></a>           <span class="at">data =</span> female_pirates)</span>
+<span id="cb17-3"><a aria-label="3"></a><span class="fu">summary</span>(reg7)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = tchests ~ age + parrots, data = female_pirates)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-34.69 -16.86  -7.53   9.26 121.95 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    1.177      6.866    0.17  0.86395    
+age            0.767      0.231    3.32  0.00096 ***
+parrots        0.284      0.347    0.82  0.41329    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 25.5 on 461 degrees of freedom
+Multiple R-squared:  0.0284,    Adjusted R-squared:  0.0242 
+F-statistic: 6.74 on 2 and 461 DF,  p-value: 0.0013</code></pre>
+</div>
+</div>
+<div class="cell quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-17-1.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-17-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-17-2.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><a href="41-multivariate_files/figure-revealjs/unnamed-chunk-17-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img data-src="41-multivariate_files/figure-revealjs/unnamed-chunk-17-3.png" alt="Residual plots. The first shows the residuals plotted against the predictions; it has a fan-shaped variance that is a violation of the assumption of equal variance. The second shows residuals plotted against age; a similar fan shape is found in this plot, and the residuals have a much longer tail on the positive side than the negative side. The third shows residuals plotted against beard length, and this plot has the same skewed behavior but does not have as much of a fan shape." width="384"></a></p>
+</div>
+</div>
+</div>
 
 
 </section>
@@ -366,6 +843,44 @@
         ]
       });
     </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
@@ -686,6 +1201,38 @@
         }
       });
       </script>
+    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
     
 
 </body></html>

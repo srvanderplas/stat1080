@@ -6165,5 +6165,117 @@
     "title": "33. Hypothesis Testing",
     "section": "Example: Smoking Cessation",
     "text": "Example: Smoking Cessation\nOnly about 20% of people who try to quit smoking succeed.\nA motivational audiobook claims that listening to the book can help people quit. After surveying people who have attempted quitting using the audiobook, 62 out of 250 people were successful at quitting.\n\n\n\n\n\n\nHypothesis Test Interpretation\n\n\n\n\nStatistics terminology and contextual information are both important here!\n\nWe fail to reject \\(H_0:\\) \\(\\pi=0.2\\) (\\(p=0.0578\\)). It is plausible that we could observe the sample statistic under \\(H_0\\). There is no evidence that there is a significant difference between the success rate of people who try the motivational audiobook and people who try to quit smoking more generally."
+  },
+  {
+    "objectID": "slides/41-multivariate.html#pirates-data",
+    "href": "slides/41-multivariate.html#pirates-data",
+    "title": "1.41 Multivariate Regression",
+    "section": "Pirates data",
+    "text": "Pirates data\n\n\n\nif(!\"yarrr\" %in% installed.packages()) \n  install.packages(\"yarrr\")\ndata(pirates, package = \"yarrr\")\n\nhead(pirates)[, c(1:5,8:10, 14:15)]\n\n  id    sex age height weight tattoos tchests parrots sword.time beard.length\n1  1   male  28    173   70.5       9       0       0       0.58           16\n2  2   male  31    209  105.6       9      11       0       1.11           21\n3  3   male  26    170   77.1      10      10       1       1.44           19\n4  4 female  31    144   58.5       2       0       2      36.11            2\n5  5 female  41    158   58.4       9       6       4       0.11            0\n6  6   male  26    190   85.4       7      19       0       0.59           17\n\n\nQuestion:\nWhat attributes are most related to the number of treasure chests a pirate has acquired over their lifetime?\n\n\nSurvey of 1000 pirates:\n\nsex, age\nheight, weight\n# tattoos, treasure chests, parrots\ntime to draw sword, beard length\nmugs of grogg/day (avg)"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#relationships-between-variables",
+    "href": "slides/41-multivariate.html#relationships-between-variables",
+    "title": "1.41 Multivariate Regression",
+    "section": "Relationships between variables",
+    "text": "Relationships between variables\nThe GGally package lets us make scatterplot matrices."
+  },
+  {
+    "objectID": "slides/41-multivariate.html#pirate-swag",
+    "href": "slides/41-multivariate.html#pirate-swag",
+    "title": "1.41 Multivariate Regression",
+    "section": "Pirate Swag",
+    "text": "Pirate Swag\n\n\n\n\n\n\n\n\n\n\n\n\n\npirate_sub &lt;- filter(\n  pirates, \n  sword.time &lt; 5)\nreg1 &lt;- lm(\n  tchests ~ sword.time + \n    parrots + tattoos, \n  data = pirate_sub)\nsummary(reg1)\n\n\nCall:\nlm(formula = tchests ~ sword.time + parrots + tattoos, data = pirate_sub)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-38.04 -16.17  -7.69   7.64 123.02 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)   16.903      2.927    5.77  1.1e-08 ***\nsword.time     0.357      0.882    0.40   0.6861    \nparrots        0.658      0.247    2.66   0.0079 ** \ntattoos        0.391      0.256    1.53   0.1264    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.4 on 917 degrees of freedom\nMultiple R-squared:  0.00977,   Adjusted R-squared:  0.00653 \nF-statistic: 3.02 on 3 and 917 DF,  p-value: 0.0292\n\n\n\nConclusion: each additional parrot owned over a lifetime increases the estimated number of treasure chests acquired by an average of 0.658. This difference is statistically significant when controlling for the effect of sword draw time and tattoos."
+  },
+  {
+    "objectID": "slides/41-multivariate.html#lets-go-back-a-minute",
+    "href": "slides/41-multivariate.html#lets-go-back-a-minute",
+    "title": "1.41 Multivariate Regression",
+    "section": "Let’s go back a minute…",
+    "text": "Let’s go back a minute…\nA data frame containing 1,000 rows and 14 columns\n\nid            An integer giving the pirate's id number\nsex           A string with the pirate's self reported sex\nage           An integer giving the age of the pirate in years\ntattoos       An integer indicating the number of tattoos the pirate has\ntchests       An integer indicating the number of treasure chests found by the pirate\nparrots       An integer indicating the number of parrots owned by the pirate in his/her lifetime\nsword.time    A number indicating how long it takes (in seconds) for the pirate to draw his/her sword. \nbeard.length  A number indicating length of the pirate's beard in centimeters\ngrogg         How many mugs of grogg the pirate drinks a day on average.\nSex is related to\n\nbeard length\nage\nparrots"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#pirate-accessories",
+    "href": "slides/41-multivariate.html#pirate-accessories",
+    "title": "1.41 Multivariate Regression",
+    "section": "Pirate Accessories",
+    "text": "Pirate Accessories\n\n\n\n\n\n\n\n\n\n\n\n\n\npirate_sub &lt;- filter(\n  pirates, \n  sword.time &lt; 5)\nreg1 &lt;- lm(\n  tchests ~ sword.time + \n    parrots + tattoos, \n  data = pirate_sub)"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#male-pirate-success-factors",
+    "href": "slides/41-multivariate.html#male-pirate-success-factors",
+    "title": "1.41 Multivariate Regression",
+    "section": "Male Pirate Success Factors",
+    "text": "Male Pirate Success Factors\n\n\nmale_pirates &lt;- filter(pirates, sex==\"male\")\nreg2 &lt;- lm(tchests ~ tattoos + parrots + beard.length + grogg, \n           data = male_pirates)\nsummary(reg2)\n\n\nCall:\nlm(formula = tchests ~ tattoos + parrots + beard.length + grogg, \n    data = male_pirates)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-26.59 -14.22  -6.25   6.59 117.69 \n\nCoefficients:\n             Estimate Std. Error t value Pr(&gt;|t|)   \n(Intercept)   14.2673     4.9979    2.85   0.0045 **\ntattoos       -0.0961     0.3515   -0.27   0.7848   \nparrots        0.6865     0.3409    2.01   0.0446 * \nbeard.length   0.4109     0.2056    2.00   0.0462 * \ngrogg         -0.3035     0.3275   -0.93   0.3546   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 22.4 on 485 degrees of freedom\nMultiple R-squared:  0.0198,    Adjusted R-squared:  0.0117 \nF-statistic: 2.45 on 4 and 485 DF,  p-value: 0.0452"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#male-pirate-success-factors-1",
+    "href": "slides/41-multivariate.html#male-pirate-success-factors-1",
+    "title": "1.41 Multivariate Regression",
+    "section": "Male Pirate Success Factors",
+    "text": "Male Pirate Success Factors\n\nreg3 &lt;- lm(tchests ~ age + parrots + beard.length, \n           data = male_pirates)\nsummary(reg3)\n\n\nCall:\nlm(formula = tchests ~ age + parrots + beard.length, data = male_pirates)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-27.96 -14.70  -6.04   6.43 118.71 \n\nCoefficients:\n             Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)    -5.943      5.841   -1.02  0.30937    \nage             0.702      0.192    3.65  0.00029 ***\nparrots         0.504      0.340    1.48  0.13879    \nbeard.length    0.372      0.169    2.20  0.02832 *  \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 22.1 on 486 degrees of freedom\nMultiple R-squared:  0.0442,    Adjusted R-squared:  0.0383 \nF-statistic: 7.49 on 3 and 486 DF,  p-value: 6.56e-05\n\n\nOnce we account for age, parrots is no longer that useful!"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#male-pirate-success-factors-2",
+    "href": "slides/41-multivariate.html#male-pirate-success-factors-2",
+    "title": "1.41 Multivariate Regression",
+    "section": "Male Pirate Success Factors",
+    "text": "Male Pirate Success Factors\n\n\n\nCall:\nlm(formula = tchests ~ age + beard.length, data = male_pirates)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-27.84 -14.37  -6.10   7.01 117.89 \n\nCoefficients:\n             Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)    -5.606      5.843   -0.96    0.338    \nage             0.747      0.190    3.94  9.4e-05 ***\nbeard.length    0.365      0.169    2.16    0.032 *  \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 22.1 on 487 degrees of freedom\nMultiple R-squared:  0.0399,    Adjusted R-squared:  0.0359 \nF-statistic: 10.1 on 2 and 487 DF,  p-value: 4.99e-05"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#pirate-accessories-1",
+    "href": "slides/41-multivariate.html#pirate-accessories-1",
+    "title": "1.41 Multivariate Regression",
+    "section": "Pirate Accessories",
+    "text": "Pirate Accessories\n\n\n\nCall:\nlm(formula = tchests ~ sword.time + parrots + tattoos, data = pirate_sub)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-38.04 -16.17  -7.69   7.64 123.02 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)   16.903      2.927    5.77  1.1e-08 ***\nsword.time     0.357      0.882    0.40   0.6861    \nparrots        0.658      0.247    2.66   0.0079 ** \ntattoos        0.391      0.256    1.53   0.1264    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.4 on 917 degrees of freedom\nMultiple R-squared:  0.00977,   Adjusted R-squared:  0.00653 \nF-statistic: 3.02 on 3 and 917 DF,  p-value: 0.0292\n\n\n\nConclusion: each additional parrot owned over a lifetime increases the estimated number of treasure chests acquired by an average of 0.658. This difference is statistically significant when controlling for the effect of sword draw time and tattoos."
+  },
+  {
+    "objectID": "slides/41-multivariate.html#lets-go-back-a-minute-1",
+    "href": "slides/41-multivariate.html#lets-go-back-a-minute-1",
+    "title": "1.41 Multivariate Regression",
+    "section": "Let’s go back a minute…",
+    "text": "Let’s go back a minute…\nA data frame containing 1,000 rows and 14 columns\n\nid            An integer giving the pirate's id number\nsex           A string with the pirate's self reported sex\nage           An integer giving the age of the pirate in years\ntattoos       An integer indicating the number of tattoos the pirate has\ntchests       An integer indicating the number of treasure chests found by the pirate\nparrots       An integer indicating the number of parrots owned by the pirate in his/her lifetime\nsword.time    A number indicating how long it takes (in seconds) for the pirate to draw his/her sword. \nbeard.length  A number indicating length of the pirate's beard in centimeters\ngrogg         How many mugs of grogg the pirate drinks a day on average.\nAge is related to:\n\nNumber of parrots owned in his/her lifetime\nNumber of tattoos (once added, they don’t go away by themselves)\nNumber of treasure chests found"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#male-pirate-success-factors-3",
+    "href": "slides/41-multivariate.html#male-pirate-success-factors-3",
+    "title": "1.41 Multivariate Regression",
+    "section": "Male Pirate Success Factors",
+    "text": "Male Pirate Success Factors\n\nmale_pirates$resid &lt;- resid(reg4)\nmale_pirates$pred &lt;- predict(reg4)"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#male-pirate-success-factors-4",
+    "href": "slides/41-multivariate.html#male-pirate-success-factors-4",
+    "title": "1.41 Multivariate Regression",
+    "section": "Male Pirate Success Factors",
+    "text": "Male Pirate Success Factors\n\n\n\n\n\n\n\n\n\n\n\n\n\nLinear regression assumes\n\nnormally distributed residuals\nidentically distributed residuals\n\nsimilar variance\nsimilar mean\n\nenough independence of predictors so that they aren’t perfectly predicting the response"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#male-pirate-success-factors-5",
+    "href": "slides/41-multivariate.html#male-pirate-success-factors-5",
+    "title": "1.41 Multivariate Regression",
+    "section": "Male Pirate Success Factors",
+    "text": "Male Pirate Success Factors\n\n\n\n\n\n\n\n\n\n\n\n\n\nLinear regression assumes\n\nnormally distributed residuals ❌ ( a bit of a lean 🎋)\nidentically distributed residuals\n\nsimilar variance predicted❌, age❌ , beard length✅\nsimilar mean ✅ (close enough)\n\nenough independence of predictors so that they aren’t perfectly predicting the response ✅"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#female-pirate-success-factors",
+    "href": "slides/41-multivariate.html#female-pirate-success-factors",
+    "title": "1.41 Multivariate Regression",
+    "section": "Female Pirate Success Factors",
+    "text": "Female Pirate Success Factors\n\nfemale_pirates &lt;- filter(pirates, sex==\"female\")\nreg5 &lt;- lm(tchests ~ age, \n           data = female_pirates)\nsummary(reg5)\n\n\nCall:\nlm(formula = tchests ~ age, data = female_pirates)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-32.32 -16.79  -7.44   9.40 121.94 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)    0.837      6.851    0.12  0.90287    \nage            0.807      0.226    3.58  0.00038 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 25.5 on 462 degrees of freedom\nMultiple R-squared:  0.027, Adjusted R-squared:  0.0249 \nF-statistic: 12.8 on 1 and 462 DF,  p-value: 0.000379"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#female-pirate-success-factors-1",
+    "href": "slides/41-multivariate.html#female-pirate-success-factors-1",
+    "title": "1.41 Multivariate Regression",
+    "section": "Female Pirate Success Factors",
+    "text": "Female Pirate Success Factors\n\nreg6 &lt;- lm(tchests ~ age + parrots, \n           data = female_pirates)\nsummary(reg6)\n\n\nCall:\nlm(formula = tchests ~ age + parrots, data = female_pirates)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-34.69 -16.86  -7.53   9.26 121.95 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)    1.177      6.866    0.17  0.86395    \nage            0.767      0.231    3.32  0.00096 ***\nparrots        0.284      0.347    0.82  0.41329    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 25.5 on 461 degrees of freedom\nMultiple R-squared:  0.0284,    Adjusted R-squared:  0.0242 \nF-statistic: 6.74 on 2 and 461 DF,  p-value: 0.0013"
+  },
+  {
+    "objectID": "slides/41-multivariate.html#female-pirate-success-factors-2",
+    "href": "slides/41-multivariate.html#female-pirate-success-factors-2",
+    "title": "1.41 Multivariate Regression",
+    "section": "Female Pirate Success Factors",
+    "text": "Female Pirate Success Factors\n\nreg7 &lt;- lm(tchests ~ age + parrots, \n           data = female_pirates)\nsummary(reg7)\n\n\nCall:\nlm(formula = tchests ~ age + parrots, data = female_pirates)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-34.69 -16.86  -7.53   9.26 121.95 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)    1.177      6.866    0.17  0.86395    \nage            0.767      0.231    3.32  0.00096 ***\nparrots        0.284      0.347    0.82  0.41329    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 25.5 on 461 degrees of freedom\nMultiple R-squared:  0.0284,    Adjusted R-squared:  0.0242 \nF-statistic: 6.74 on 2 and 461 DF,  p-value: 0.0013"
   }
 ]
