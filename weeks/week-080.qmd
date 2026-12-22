@@ -2,7 +2,7 @@
 
 
 
-October 19-25, 2026
+March 01-07, 2027
 
 ## 📖 Reading
 
@@ -14,30 +14,34 @@ October 19-25, 2026
 
 ## 📐 Prepare for class
 
-- [ ] (for Mon) [Reading Check 8.1](https://usu.instructure.com/courses/819584/quizzes/1502607){target="_blank"}
-- [ ] [Project Visualizations](https://usu.instructure.com/courses/819584/assignments/5290607){target="_blank"}. Follow the [Project Setup instructions](../homework/project-setup.qmd) first.
-- [ ] (for Fri) [Reading Check 8.3](https://usu.instructure.com/courses/819584/quizzes/1502608){target="_blank"}
-- Start looking at [Homework 2](https://usu.instructure.com/courses/819584/assignments/5290612){target="_blank"}, [qmd template](../homework/_homework02.qmd), [html](../homework/homework02.qmd), [visual solutions](../homework/homework02-visual-sol.qmd)
+- [ ] (for Mon) [8.1.p - Reading Check: Numerical Summaries and Group Comparisons](https://usu.instructure.com/courses/830547/quizzes/1524413){target="_blank"}
+- [ ] [PDC Project - Check In (2)](https://usu.instructure.com/courses/830547/quizzes/1524463){target="_blank"}
+- [ ] (for Fri) [8.3.p - Reading Check: Discrete Probability](https://usu.instructure.com/courses/830547/quizzes/1524445){target="_blank"}
+- Start looking at [Homework 2](https://usu.instructure.com/courses/830547/assignments/5290612){target="_blank"}, [qmd template](../homework/_homework02.qmd), [html](../homework/homework02.qmd), [visual solutions](../homework/homework02-visual-sol.qmd)
+- [ ] (During March) [Get what you pay for!](https://usu.instructure.com/courses/830547/assignments/5290610/){target="_blank"} [qmd template](../demos/_get_what_you_pay_for_template.qmd)
 
 
 ## 🥱 Monday 🌛
 
-- [Attendance Quiz 10/19](https://usu.instructure.com/courses/819584/assignments/5292963){target="_blank"}
-- [Summary Statistics](../slides/22-summary-stats.qmd){target="_blank"}
-- [Activity 8.1.i - Summary Statistics](https://usu.instructure.com/courses/819584/quizzes/1462889){target="_blank"}, [quarto](../activity/_22-summary-stats.qmd){target="_blank"}, [html](../activity/22-summary-stats.qmd){target="_blank"}
+- [8.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524387){target="_blank"}
+- Slides: [Summary Statistics](../slides/22-summary-stats.qmd){target="_blank"}
+- [8.1.i - Activity: Summary Statistics](https://usu.instructure.com/courses/830547/quizzes/1524477){target="_blank"}, [quarto](../activity/_22-summary-stats.qmd){target="_blank"}, [html](../activity/22-summary-stats.qmd){target="_blank"}
 
 
 ## 🐪️ Wednesday 🐦‍⬛ 
 
-- [Attendance Quiz 10/21](https://usu.instructure.com/courses/819584/assignments/5293065){target="_blank"}
-- [Visualizing Personal Data](../slides/23-vis-personal-data.qmd){target="_blank"}
+- [8.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524408){target="_blank"}
+- [8.2.i - In-Class Mid-semester Course Evaluation](https://usu.instructure.com/courses/830547/quizzes/1524440)        
+- Slides: [Visualizing Personal Data](../slides/23-vis-personal-data.qmd){target="_blank"}
 
 
 ## 🎉 Friday 🥳
 
-- [Attendance Quiz 10/23](https://usu.instructure.com/courses/819584/assignments/5293066){target="_blank"}
-- [Discrete Probability](../slides/24-discrete-prob.qmd){target="_blank"}
-- [Activity 8.3.i - Discrete Probability](https://usu.instructure.com/courses/819584/quizzes/1462850){targert="_blank"}, [quarto](../activity/_24-discrete-probability.qmd){target="_blank"}, [html](../activity/24-discrete-probability.qmd){target="_blank"}, [visual solutions](../activity/24-discrete-probability-sol.qmd){target="_blank"}
+- [8.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524447){target="_blank"}
+- Slides: [Discrete Probability](../slides/24-discrete-prob.qmd){target="_blank"}
+- [8.3.i - Activity: Discrete Probability](https://usu.instructure.com/courses/830547/quizzes/1524429){targert="_blank"}, [quarto](../activity/_24-discrete-probability.qmd){target="_blank"}, [html](../activity/24-discrete-probability.qmd){target="_blank"}, [visual solutions](../activity/24-discrete-probability-sol.qmd){target="_blank"}
+
+
 
 
 

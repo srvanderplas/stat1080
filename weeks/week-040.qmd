@@ -2,7 +2,7 @@
 
 
 
-September 21-27, 2026
+February 01-07, 2027
 
 ## 📖 Reading
 
@@ -12,26 +12,28 @@ September 21-27, 2026
 
 ## 📐 Prepare for class
 
-- [ ] (for Mon) [Reading Check 4.1 - Data Structures](https://usu.instructure.com/courses/819584/quizzes/1498243){target="_blank"}
-- [ ] (for Wed) [Reading Check 4.2 - R programming and Control Structures](https://usu.instructure.com/courses/819584/modules/items/7928110){target="_blank"}
+- [ ] (for Mon) [4.1.p - Reading Check: Data Structures](https://usu.instructure.com/courses/830547/quizzes/1524386){target="_blank"}
+- [ ] (for Wed) [4.2.p - Reading Check: R Programming and Control Structures](https://usu.instructure.com/courses/830547/quizzes/1524395){target="_blank"}
 
 
 ## 🥱 Monday 🌛
 
-- [Attendance Quiz 09/21](https://usu.instructure.com/courses/819584/assignments/5292851){target="_blank"}
-- [R programming basics](../slides/10-r-prog.qmd)
+- [4.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524419){target="_blank"}
+- Slides: [R programming basics](../slides/10-r-prog.qmd){target="_blank"}
 
 
 ## 🐪️ Wednesday 🐦‍⬛ 
 
-- [Attendance Quiz 09/23](https://usu.instructure.com/courses/819584/assignments/5292935){target="_blank"}
-- [Lab 4.3.L - R Programming Puzzles](https://usu.instructure.com/courses/819584/modules/items/7928132) (Canvas) [HTML version](../lab/11-r-prog.qmd){target="_blank"} [quarto template](../lab/_11-r-prog.qmd){target="_blank"}
+- [4.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524453){target="_blank"}
+- [4.2.L - Lab: R Programming Puzzles](https://usu.instructure.com/courses/830547/assignments/5532641){target="_blank"} (Canvas) [HTML version](../lab/11-r-prog.qmd){target="_blank"} [quarto template](../lab/_11-r-prog.qmd){target="_blank"}
 
 
 ## 🎉 Friday 🥳
 
-- [Attendance Quiz 09/25](https://usu.instructure.com/courses/819584/assignments/5292940){target="_blank"}
-- [Lab 4.3.L - R Programming Puzzles](https://usu.instructure.com/courses/819584/modules/items/7928132) (Canvas) [HTML version](../lab/11-r-prog.qmd){target="_blank"} [quarto template](../lab/_11-r-prog.qmd){target="_blank"}
+- [4.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524423){target="_blank"}
+- [4.2.L - Lab: R Programming Puzzles](https://usu.instructure.com/courses/830547/assignments/5532641){target="_blank"} (Canvas) [HTML version](../lab/11-r-prog.qmd){target="_blank"} [quarto template](../lab/_11-r-prog.qmd){target="_blank"}
+
+
 
 
 ## Extra Resources/Reading

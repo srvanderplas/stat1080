@@ -2,7 +2,7 @@
 
 
 
-September 28-04, 2026
+February 08-14, 2027
 
 ## 📖 Reading
 
@@ -14,31 +14,33 @@ September 28-04, 2026
 
 ## 📐 Prepare for class
 
-- [ ] (for Mon) [Reading Check 5.1 - The Tidyverse, Pipes, and dplyr](https://usu.instructure.com/courses/819584/quizzes/1499842){target="_blank"}
-- [ ] (for Wed) [Reading Check 5.2 - Wide, Long, and Tidy data with tidyr](https://usu.instructure.com/courses/819584/quizzes/1499858){target="_blank"}
-- [ ] (for Fri) ["Reading" Check 5.3 - Dates and Times](https://usu.instructure.com/courses/819584/quizzes/1499859){target="_blank"}
-- [ ] (During October) [Get what you pay for!](https://usu.instructure.com/courses/819584/assignments/5290610/){target="_blank"} [qmd template](../demos/_get_what_you_pay_for_template.qmd)
+- [ ] (for Mon) [5.1.p - Reading Check: The Tidyverse: Pipes and dplyr](https://usu.instructure.com/courses/830547/quizzes/1524389){target="_blank"}
+- [ ] (for Wed) [5.2.p - Reading Check: Wide, Long, and Tidy data with tidyr](https://usu.instructure.com/courses/830547/quizzes/1524432){target="_blank"}
+- [ ] (Thurs) [PDC Project - Check In (1)](https://usu.instructure.com/courses/830547/assignments/5532584){target="_blank"}
+- [ ] (for Fri) [5.3.p - "Reading" Check: Dates, Times, and Timezones](https://usu.instructure.com/courses/830547/quizzes/1524398){target="_blank"}
 
 
 ## 🥱 Monday 🌛
 
-- [Attendance Quiz 09/28](https://usu.instructure.com/courses/819584/assignments/5292941){target="_blank"}
-- [Tidyverse Programming Basics: Tibbles and `dplyr`](../slides/13-tidyverse-dplyr.qmd){target="_blank"}
-- [Activity 5.1.i Covid Case Exploration](https://usu.instructure.com/courses/819584/quizzes/1462923){target="_blank"} (Canvas) [qmd template](../activity/_13-covid-tidyverse.qmd) [html file](../activity/13-covid-tidyverse.qmd)
+- [5.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524435){target="_blank"}
+- Slides: [Tidyverse Programming Basics: Tibbles and `dplyr`](../slides/13-tidyverse-dplyr.qmd){target="_blank"}
+- [5.1.i - Activity: Covid Case Exploration](https://usu.instructure.com/courses/830547/quizzes/1524459){target="_blank"} (Canvas) [qmd template](../activity/_13-covid-tidyverse.qmd) [html file](../activity/13-covid-tidyverse.qmd)
 - Extra Practice: `dplyr` verbs. [qmd template](../activity/_13-dplyr-practice.qmd) [html version](../activity/13-dplyr-practice.qmd) [solutions](../activity/13-dplyr-solutions.qmd)
 
 
 ## 🐪️ Wednesday 🐦‍⬛ 
 
-- [Attendance Quiz 09/30](https://usu.instructure.com/courses/819584/assignments/5292942){target="_blank"}
-- [Tidyverse Programming Basics: Reshaping Data](../slides/14-tidyverse-tidyr.qmd){target="_blank"}
-- [Activity 5.2.i - Tidyverse Practice II - Covid](../activity/14-covid-tidyverse2.qmd) [qmd template](../activity/_14-covid-tidyverse2.qmd) [solutions](../activity/14-covid-tidyverse2-solutions.qmd)
+- [5.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524417){target="_blank"}
+- Slides: [Tidyverse Programming Basics: Reshaping Data](../slides/14-tidyverse-tidyr.qmd){target="_blank"}
+- [5.2.i - Activity: Covid Explorations II](https://usu.instructure.com/courses/830547/quizzes/1524436) [html](../activity/14-covid-tidyverse2.qmd) [qmd template](../activity/_14-covid-tidyverse2.qmd) [solutions](../activity/14-covid-tidyverse2-solutions.qmd)
 
 
 ## 🎉 Friday 🥳
 
-- [Attendance Quiz 10/02](https://usu.instructure.com/courses/819584/assignments/5292943){target="_blank"}
-- [Lab 5.3.L - Tidyverse Programming](https://usu.instructure.com/courses/819584/modules/items/7928133){target="_blank"} (Canvas) [html file](../lab/15-tidyverse.qmd){target="_blank"} [qmd template](../lab/_15-tidyverse.qmd){target="_blank"}
+- [5.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524426){target="_blank"}
+- [5.3.L - Lab: Exploring Colleges with the Tidyverse](https://usu.instructure.com/courses/830547/assignments/5532642){target="_blank"} (Canvas) [html file](../lab/15-tidyverse.qmd){target="_blank"} [qmd template](../lab/_15-tidyverse.qmd){target="_blank"}
+
+
 
 
 ## Extra Resources/Reading

@@ -2,11 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-10-22T10:19:30-0600">
+<meta name="dcterms.date" content="2026-12-21T20:56:54-0700">
 
 <title>Stat 1080 Syllabus – STAT 1080 - Fall 2026</title>
 <style>
@@ -39,18 +39,19 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-74f0a790cb6ca9f458796382956add4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5e6c8ecfe5d646293262b0facdddf63c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-74f0a790cb6ca9f458796382956add4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1ac43807839a7ec541cc09c2dd14d97b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5a93a18eea3fbef2b23b4edbd25b6b6b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-1ac43807839a7ec541cc09c2dd14d97b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -91,7 +92,7 @@ ul.task-list li input[type="checkbox"] {
 <meta property="og:image:width" content="1920">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -114,6 +115,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -143,13 +145,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -243,6 +251,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -257,14 +266,14 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">STAT 1080 - Fall 2026</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -366,7 +375,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -376,7 +385,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -428,7 +437,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="toc-actions"><ul><li><a href="https://srvanderplas.github.io/stat1080/issues/new" class="toc-action"><i class="bi bi-git"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="syllabus.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Stat 1080 Syllabus</h1></header>
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Stat 1080 Syllabus</h1></header>
 
 
 <header id="title-block-header">
@@ -488,8 +497,9 @@ TBD
 <li><strong>Prepare</strong>: Reading (and reading quiz) must be done <strong>before</strong> class. (<a href="#sec-reading-quiz" class="quarto-xref">Section&nbsp;3.7</a>)</li>
 <li>Keep up with the work as assigned (<a href="#sec-homework" class="quarto-xref">Section&nbsp;3.8</a>).</li>
 <li><strong>Communicate</strong> early and often (<a href="#sec-expectations" class="quarto-xref">Section&nbsp;3.2</a>), especially if you’re having trouble.</li>
-<li>Include the right details (<a href="#sec-tech-issues" class="quarto-xref">Section&nbsp;3.2.2</a>) when asking for help. <!-- -   **Do not plan to travel during Finals Week** - you have project presentations (@sec-project). --></li>
-<li><strong>AI use must be disclosed</strong> and the full transcript (prompts and responses) provided with your submission. Be prepared to explain your thought process via oral exam (<a href="#sec-ai" class="quarto-xref">Section&nbsp;3.13</a>).</li>
+<li>Include the right details (<a href="#sec-tech-issues" class="quarto-xref">Section&nbsp;3.2.2</a>) when asking for help.</li>
+<li><strong>Do not plan to travel during Finals Week</strong> - you have project presentations (<a href="#sec-project" class="quarto-xref">Section&nbsp;3.10</a>).</li>
+<li><strong>AI use must be disclosed and the full transcript (prompts and responses) provided with your submission</strong>. Be prepared to explain your thought process via oral exam (<a href="#sec-ai" class="quarto-xref">Section&nbsp;3.13</a>).</li>
 </ul>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -515,7 +525,7 @@ TBD
 <li>Understand the concepts of randomness and statistical significance, and demonstrate both via computer simulation.</li>
 <li>Use computer programming to develop data models that can predict quantities of interest.</li>
 </ol>
-<p>Whether you see yourself as a future statistician, programmer, or simply want to make sense of the data-driven world around you, this course will give you tools to ask better questions, make informed decisions, and see the world in a new way.</p>
+<p>Whether you see yourself as a future statistician or simply want to make sense of the data-driven world around you, this course will give you tools to ask better questions, make informed decisions, and see the world in a new way.</p>
 </section>
 <section id="idea-objectives" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="idea-objectives"><span class="header-section-number">1.2</span> IDEA Objectives</h2>
@@ -540,15 +550,16 @@ TBD
 <ol type="a">
 <li>A laptop with:
 <ul>
-<li>a <a href="https://cloud.r-project.org">current version of R</a> (4.5.0 or later) installed</li>
-<li><a href="https://docs.posit.co/ide/user/2026.08.0/#open-source">RStudio</a> (2026.1.0 or later) installed</li>
+<li>a <a href="https://cloud.r-project.org">current version of R</a> (4.6.0 or later) installed</li>
+<li><a href="https://docs.posit.co/ide/user/2026.08.0/#open-source">RStudio</a> (2026.11.0 or later) installed</li>
 <li><a href="https://quarto.org/docs/get-started/">Quarto</a> (1.10.0 or later) installed</li>
 <li>Updated versions of all software packages (as of the first week of class)</li>
 </ul></li>
-<li>A chromebook or large tablet with a keyboard that can access the browser-based version of RStudio provided by USU. Access is free for the first 25 compute hours. However, if your compute hours exceed the free allotment, you may need to upgrade to a student account for $5/month. I recommend waiting to upgrade your account until you absolutely have to.</li>
+<li>A chromebook or large tablet with a keyboard that can access the browser-based version of RStudio. Access is free for the first 25 compute hours. However, if your compute hours exceed the free allotment, you may need to upgrade to a student account for $5/month. I recommend waiting to upgrade your account until you absolutely have to.</li>
 </ol>
 <p><strong>It will not be feasible to complete the programming assignments in this class on your phone.</strong></p>
 <p>If your equipment breaks unexpectedly during the semester, contact the <a href="https://it.usu.edu/service-desk">IT service desk</a> for help. <a href="https://asklibrary.usu.edu/faq/382124">Loaner laptops</a> may be available for short or long term use; you can then use the chromebook/tablet instructions to access RStudio in a browser until your device is fixed.</p>
+<p><strong>Please contact me if you have computer issues that affect your ability to submit assignments on time.</strong></p>
 </section>
 </section>
 <section id="tentative-schedule" class="level1" data-number="2">
@@ -573,7 +584,7 @@ TBD
 <tr class="even">
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Programming and RStudio</td>
-<td style="text-align: left;">Project Proposal (09-12)</td>
+<td style="text-align: left;">Project Proposal (01-21)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
@@ -588,7 +599,7 @@ TBD
 <tr class="odd">
 <td style="text-align: right;">5</td>
 <td style="text-align: left;">The Tidyverse</td>
-<td style="text-align: left;">Project Check-In 1 (10-03)</td>
+<td style="text-align: left;">Project Check-In 1 (02-11)</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">6</td>
@@ -598,77 +609,82 @@ TBD
 <tr class="odd">
 <td style="text-align: right;">7</td>
 <td style="text-align: left;">Data Visualization</td>
-<td style="text-align: left;">Homework 1 due (10-15)</td>
+<td style="text-align: left;">Homework 1 due (02-25)</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">8</td>
 <td style="text-align: left;">Statistics and Probability</td>
-<td style="text-align: left;"></td>
+<td style="text-align: left;">Project Check-In 2 (03-04)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">9</td>
+<td style="text-align: right;"></td>
+<td style="text-align: left;">Spring Break</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
 <td style="text-align: left;">Data and Probability</td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">10</td>
-<td style="text-align: left;">Random Variables</td>
-<td style="text-align: left;">Homework 2 due (11-05)</td>
+<td style="text-align: left;">Project Visualizations (03-18)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">10</td>
-<td style="text-align: left;">Random Variables</td>
-<td style="text-align: left;">Project Check-In 2 (11-07)</td>
-</tr>
-<tr class="even">
 <td style="text-align: right;">11</td>
-<td style="text-align: left;">Parameters and Estimates</td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">12</td>
-<td style="text-align: left;">Statistical Inference</td>
-<td style="text-align: left;"></td>
+<td style="text-align: left;">Random Variables</td>
+<td style="text-align: left;">Homework 2 due (03-25)</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">13</td>
-<td style="text-align: left;">Regression</td>
-<td style="text-align: left;">Homework 3 due (11-26)</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: left;">Parameters and Estimates</td>
+<td style="text-align: left;">Project Spreadsheet (04-01)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">13</td>
-<td style="text-align: left;">Regression</td>
-<td style="text-align: left;">Project Spreadsheet (11-24)</td>
+<td style="text-align: left;">Statistical Inference</td>
+<td style="text-align: left;">Project Statistical Tests (04-08)</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">14</td>
 <td style="text-align: left;">Regression</td>
+<td style="text-align: left;">Homework 3 due (04-15)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">14</td>
+<td style="text-align: left;">Regression</td>
+<td style="text-align: left;">Project Submission 1 (04-15)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">15</td>
+<td style="text-align: left;">Regression &amp; Project Peer Review</td>
+<td style="text-align: left;">Project Code Review (04-21, 04-23)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">Wrapping Up</td>
+<td style="text-align: left;">Homework 4 due (04-27)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">Wrapping Up</td>
+<td style="text-align: left;">Project Code Review (04-26)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">Wrapping Up</td>
+<td style="text-align: left;">Project Submission 2 (04-26)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">Wrapping Up</td>
+<td style="text-align: left;">Project Presentation Slide Due (04-27)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td style="text-align: left;">Finals Week</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">15</td>
-<td style="text-align: left;">Project Meetings</td>
-<td style="text-align: left;">Project Submission 1 (12-06)</td>
-</tr>
 <tr class="even">
-<td style="text-align: right;">15</td>
-<td style="text-align: left;">Project Meetings</td>
-<td style="text-align: left;">Project Code Review (12-07)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">16</td>
-<td style="text-align: left;">Finals Week</td>
-<td style="text-align: left;">Homework 4 due (12-16)</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">16</td>
-<td style="text-align: left;">Finals Week</td>
-<td style="text-align: left;">Project Submission 2 (12-14)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">16</td>
-<td style="text-align: left;">Finals Week</td>
-<td style="text-align: left;">Project Presentations (12-16)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Project Presentations (05-03)</td>
 </tr>
 </tbody>
 </table>
@@ -806,7 +822,7 @@ Even if you’re just preparing a list of “stump the prof” questions!</li>
 </section>
 <section id="free-tutoring" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="free-tutoring"><span class="header-section-number">3.4</span> Free Tutoring</h2>
-<p>The Aggie Math Learning Center offers tutoring for Mathematics (0950-2280) and Statistics (1040-3000). Drop-in tutoring services are available online and face-to-face in LIB 411. The Aggie Math Learning Center will open Wednesday September 2 for the fall semester. For hours, visit: <a href="https://usu.edu/math/amlc/tutoring">usu.edu/math/amlc/tutoring</a></p>
+<p>The Aggie Math Learning Center offers tutoring for Mathematics (0950-2280) and Statistics (1040-3000). Drop-in tutoring services are available online and face-to-face in LIB 411. The Aggie Math Learning Center will open Wednesday January 13 for the spring semester. For hours, visit: <a href="https://usu.edu/math/amlc/tutoring">usu.edu/math/amlc/tutoring</a></p>
 </section>
 <section id="preparation-participation" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="preparation-participation"><span class="header-section-number">3.5</span> Preparation &amp; Participation</h2>
@@ -823,7 +839,7 @@ These assignments will typically be due at the end of the day and will close 24 
 <section id="sec-illness" class="level3" data-number="3.6.1">
 <h3 data-number="3.6.1" class="anchored" data-anchor-id="sec-illness"><span class="header-section-number">3.6.1</span> Illness</h3>
 <p>If you are feeling ill, please <strong>do not come to class</strong>. Instead, review the material and work on the homework assignment, and then schedule an appointment with me to meet virtually. In the appointment reason field on Calendly, indicate that this appointment is to substitute for your in-class participation on the date you missed.</p>
-<p>If you need to miss more than 3 classes for illness after your 3 excuse free absences, I will ask you to work with the Disability Resource Center in order to continue using this substitute for attendance.</p>
+<p>If you need to miss more than 3 classes for illness (after your 3 excuse free absences), I will ask you to work with the Disability Resource Center in order to continue using this substitute for attendance.</p>
 </section>
 <section id="extenuating-circumstances" class="level3" data-number="3.6.2">
 <h3 data-number="3.6.2" class="anchored" data-anchor-id="extenuating-circumstances"><span class="header-section-number">3.6.2</span> Extenuating Circumstances</h3>
@@ -833,13 +849,13 @@ These assignments will typically be due at the end of the day and will close 24 
 <ul>
 <li>Your dog had a seizure 20 minutes before an exam, and you were late because you had to get the dog to the vet.
 <ul>
-<li>Action: When getting the test, ask to talk for a minute. Explain the situation. Offer to provide vet records, if available.</li>
-<li>Flexibility: Take a make-up exam, or start the exam immediately but get a few extra minutes to finish it.</li>
+<li>Action: Email me ASAP (in the vet waiting room) to explain the situation. Offer to provide vet records, if available.</li>
+<li>Flexibility: Take a make-up exam.</li>
 </ul></li>
 <li>You have chronic migraines and have missed 8 classes this semester.
 <ul>
 <li>Action: Go to the DRC and get an accommodation for flexible attendance requirements.</li>
-<li>Flexibility: Additional appointments to substitute for attendance beyond the 3 provided to all students.</li>
+<li>Flexibility: Additional appointments to substitute for attendance beyond the 3 provided to all students. Note: DRC accommodations are <em>not</em> retroactive, so take care of this as soon as you realize you have an issue.</li>
 </ul></li>
 <li>A train derailed, blocking your access to campus. You missed your scheduled presentation time.
 <ul>
@@ -858,21 +874,20 @@ These assignments will typically be due at the end of the day and will close 24 
 </section>
 <section id="sec-homework" class="level2" data-number="3.8">
 <h2 data-number="3.8" class="anchored" data-anchor-id="sec-homework"><span class="header-section-number">3.8</span> Homework</h2>
-<p>Several formative assignments (assignments meant to help you practice skills) will be given throughout the semester.</p>
+<p>Four formative assignments (assignments meant to help you practice skills) will be given throughout the semester.</p>
 <ul>
 <li><p>Assignments must be submitted in the file format specified, and should run or compile as submitted. Code should be formatted using the style guidelines provided in class and demonstrated in videos posted to Canvas. See the homework <a href="./homework/submission-checklist.html">submission checklist</a> for more details.</p></li>
-<li><p>I will aim to grade assignments within a week of the specified due date.</p></li>
+<li><p>I will aim to grade assignments within a week of the “close” date on Canvas.</p></li>
 </ul>
 </section>
 <section id="labs" class="level2" data-number="3.9">
 <h2 data-number="3.9" class="anchored" data-anchor-id="labs"><span class="header-section-number">3.9</span> Labs</h2>
 <p>Labs are class sessions that are dedicated to working interactively on an assignment. A lab assignment may need to be finished at home before it is submitted. Lab assignments should be checked using the <a href="./homework/submission-checklist.html">submission checklist</a> before they are submitted, as the same formatting standards will apply.</p>
-<!-- stopped here, XXX edit -->
 </section>
 <section id="sec-project" class="level2" data-number="3.10">
 <h2 data-number="3.10" class="anchored" data-anchor-id="sec-project"><span class="header-section-number">3.10</span> Project</h2>
 <p>You will complete a personal data collection project in this course. The project will be scaffolded - you will need to submit a proposal, as well as several intermediate assignments throughout the course of the semester, applying information we are covering in class to your own data. These intermediate submissions will contribute to your overall project grade.</p>
-<p><strong>DO NOT</strong> make travel plans that assume you will not have to attend the final exam period. Personal data collection project speed presentations will take place during the final exam period.</p>
+<p><strong>DO NOT</strong> make travel plans that assume you will not have to attend the final exam period, even though there is no final in this class. Personal data collection project speed presentations will take place during the final exam period.</p>
 </section>
 <section id="sec-late" class="level2" data-number="3.11">
 <h2 data-number="3.11" class="anchored" data-anchor-id="sec-late"><span class="header-section-number">3.11</span> Work Submission Policies</h2>
@@ -881,7 +896,7 @@ These assignments will typically be due at the end of the day and will close 24 
 <li><p>Assignments submitted by email or through a means other than Canvas will receive a 0.</p></li>
 <li><p>Late assignments will be accepted only under extenuating circumstances, and only if you have contacted me <strong>prior</strong> to the assignment due date and received permission to hand the assignment in late.<br>
 <strong>DO NOT</strong> email me after the assignment close date or due date asking for permission to submit assignments late. Permission to turn an assignment in late must be obtained <strong>before</strong> the due date.</p></li>
-<li><p><strong>Logistics</strong>: Assignments are due at 12:59 pm on Fridays. There is a grace period in Canvas between the due date and the assignment close date. After the close date, you will not be able to submit your assignment in Canvas.</p></li>
+<li><p><strong>Logistics</strong>: Assignments are due at 12:59 pm. There is a grace period in Canvas between the due date and the assignment close date. After the close date, you will not be able to submit your assignment in Canvas.</p></li>
 <li><p>I reserve the right not to grade (or to assign a 0 to) any assignments received after the assignment due date. However, in practice, assignments received before the assignment close date will typically be graded.</p></li>
 </ul>
 </section>
@@ -896,7 +911,7 @@ These assignments will typically be due at the end of the day and will close 24 
 <p><strong>Summary</strong>: I may, at my discretion, give students an oral exam on their submitted assignment to replace the graded assignment itself. That is, if you submitted it, you should be able to defend, discuss, and justify your work.</p>
 <section id="evaluation-criteria" class="level3" data-number="3.13.1">
 <h3 data-number="3.13.1" class="anchored" data-anchor-id="evaluation-criteria"><span class="header-section-number">3.13.1</span> Evaluation Criteria</h3>
-<p>In every assignment, discussion, and written component of this class, you are expected to <strong>demonstrate that you are intellectually engaging with the material</strong>. I will evaluate you based on this engagement, which means that technically correct but low effort answers which do not demonstrate engagement or understanding will receive no credit.</p>
+<p>In every assignment, discussion, and written component of this class, you are expected to <strong>demonstrate that you are intellectually engaging with the material</strong>. I will evaluate you based on this engagement, which means that technically correct but low effort answers which do not demonstrate engagement or understanding will receive no credit. Similarly, answers which do not sound like an undergraduate student taking an introductory statistics class will receive additional scrutiny and may be selected for an oral exam over the assignment.</p>
 <p>When you answer questions in this class, your goal is to show that you either understand the material or are actively engaging with it. If you did not achieve this goal, then your answer is incomplete, regardless of whether or not it is technically correct. This is not to encourage you to add unnecessary complexity to your answer - simple, elegant solutions are always preferable to unwieldy, complex solutions that accomplish the same task.</p>
 <p>Grammar and spelling are important, as is your ability to communicate technical information clearly in a written format; both of these criteria will be used <strong>in addition to assignment-specific rubrics</strong> to evaluate your work.</p>
 </section>
@@ -912,9 +927,9 @@ These assignments will typically be due at the end of the day and will close 24 
 <section id="generative-ai" class="level3" data-number="3.13.4">
 <h3 data-number="3.13.4" class="anchored" data-anchor-id="generative-ai"><span class="header-section-number">3.13.4</span> Generative AI</h3>
 <p>It may be useful to leverage AI tools to ensure that your work conforms to grammar and style guidelines, but I very highly discourage the use of generative AI to actually write content or to execute a data analysis. I highly prefer <em>your</em> writing and thought process, even with some mistakes, to the bland content generated by most LLMs.</p>
-<p><strong>Any use of generative AI must be disclosed</strong> in an appendix to your submission - this includes brainstorming, editing, using AI as spell-check/grammar-check, and so on. You must document the following:</p>
+<p><strong>Any use of generative AI must be disclosed</strong> in an appendix to your submission (or section at the end of the document). This includes brainstorming, editing, writing code, determining which test to use, using AI as spell-check/grammar-check, and so on. You must document the following:</p>
 <ul>
-<li>the version of the generative AI used (e.g.&nbsp;Claude Sonnet 4.5, GPT 5.2)</li>
+<li>the version of the generative AI used (e.g.&nbsp;Claude Sonnet 4.5, GPT 5.2), or in the case of browser-based AI summaries, the date of the query and the search string.</li>
 <li>the full sequence of prompts and responses (a transcript)</li>
 <li>any additional inputs you provided to the AI system (documents, images, etc.)</li>
 <li>a description of the differences between the AI responses and your submission, explaining what was generated by AI and what you changed.<br>
@@ -948,15 +963,50 @@ These assignments will typically be due at the end of the day and will close 24 
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1035,7 +1085,8 @@ These assignments will typically be due at the end of the day and will close 24 
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1044,8 +1095,69 @@ These assignments will typically be due at the end of the day and will close 24 
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1059,6 +1171,7 @@ These assignments will typically be due at the end of the day and will close 24 
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1221,44 +1334,54 @@ These assignments will typically be due at the end of the day and will close 24 
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1356,6 +1479,9 @@ These assignments will typically be due at the end of the day and will close 24 
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

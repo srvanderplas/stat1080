@@ -2,7 +2,7 @@
 
 
 
-November 09-15, 2026
+March 29-04, 2027
 
 ## 📖 Reading
 
@@ -13,36 +13,38 @@ November 09-15, 2026
 
 ## 📐 Prepare for class
 
-- [ ] (for Mon) [Reading Check 11.1 - Parameters and Estimates](https://usu.instructure.com/courses/819584/quizzes/1506119){target="_blank"}
-- [ ] (for Wed) [Reading Check 11.2 - Central Limit Theorem](https://usu.instructure.com/courses/819584/modules/items/7666842){target="_blank"}
-- [ ] (for Fri) [Reading Check 11.3 - Hypothesis Testing](https://usu.instructure.com/courses/819584/modules/items/7666847){target="_blank"}
-- Start Looking At [Homework 3](https://usu.instructure.com/courses/819584/assignments/5290613){target="_blank"}, [qmd template](../homework/_homework03.qmd), [html](../homework/homework03.qmd), [visual solutions](../homework/homework03-visual-sol.qmd)
+- [ ] (for Mon) [11.1.p - Reading Check: Estimates and Confidence Intervals](https://usu.instructure.com/courses/830547/quizzes/1524421){target="_blank"}
+- [ ] (for Wed) [11.2.p - Reading Check: Central Limit Theorem](https://usu.instructure.com/courses/830547/quizzes/1524388){target="_blank"}
+- [ ] (Thurs) [PDC Project Spreadsheet Draft](https://usu.instructure.com/courses/830547/assignments/5532662){target="_blank"}
+- [ ] (for Fri) [11.3.p - Reading Check: Confidence Intervals and Hypothesis Testing](https://usu.instructure.com/courses/830547/quizzes/1524418){target="_blank"}
+- Start Looking At [Homework 3](https://usu.instructure.com/courses/830547/assignments/5532651){target="_blank"}, [qmd template](../homework/_homework03.qmd), [html](../homework/homework03.qmd), [visual solutions](../homework/homework03-visual-sol.qmd)
 
 
 ## 🥱 Monday 🌛
 
-- [Attendance Quiz 11/09](https://usu.instructure.com/courses/819584/assignments/5293126/){target="_blank"}
+- [11.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532623/){target="_blank"}
 - [Parameters and Estimates](../slides/31-param-est.qmd){target="_blank"}
-- [11.1.i Activity - Parameters and Estimates](https://usu.instructure.com/courses/819584/quizzes/1462862){target="_blank"} [quarto template](../activity/_31-parameters-estimates.qmd){target="_blank"}, [html](../activity/31-parameters-estimates.qmd){target="_blank"}
+- [11.1.i - Activity: Parameters and Estimates](https://usu.instructure.com/courses/830547/quizzes/1524411){target="_blank"} [quarto template](../activity/_31-parameters-estimates.qmd){target="_blank"}, [html](../activity/31-parameters-estimates.qmd){target="_blank"}
 
 
 ## 🐪️ Wednesday 🐦‍⬛ 
 
-- [Attendance Quiz 11/11](https://usu.instructure.com/courses/819584/assignments/5293127/){target="_blank"}
+- [11.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532624/){target="_blank"}
 - [Central Limit Theorem](../slides/32-clt.qmd){target="_blank"}
-- [11.2.i Activity - Central Limit Theorem](https://usu.instructure.com/courses/819584/modules/items/7666844){target="_blank"} [quarto template](../activity/_32-clt.qmd){target="_blank"}, [html](../activity/32-clt.qmd)
+- [11.2.i - Activity: Central Limit Theorem](https://usu.instructure.com/courses/830547/quizzes/1524448){target="_blank"} [quarto template](../activity/_32-clt.qmd){target="_blank"}, [html](../activity/32-clt.qmd)
 
 
 ## 🎉 Friday 🥳
 
-- [Attendance Quiz 11/13](https://usu.instructure.com/courses/819584/assignments/5293128/){target="_blank"}
+- [11.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532625/){target="_blank"}
 - [Hypothesis Testing](../slides/33-hypothesis.qmd)
-- [11.3.i Activity - Confidence Intervals](https://usu.instructure.com/courses/819584/quizzes/1462839){target="_blank"} [quarto template](../activity/_33-confidence-intervals.qmd){target="_blank"}, [html](../activity/33-confidence-intervals.qmd){target="_blank"}
+- [11.3.i - Activity: Confidence Intervals](https://usu.instructure.com/courses/830547/quizzes/1524393){target="_blank"} [quarto template](../activity/_33-confidence-intervals.qmd){target="_blank"}, [html](../activity/33-confidence-intervals.qmd){target="_blank"}
+
+
 
 
 ## Extra Resources/Reading
 
-- Start Looking at [Homework 3](https://usu.instructure.com/courses/819584/assignments/5290613){target="_blank"}, [qmd template](../homework/_homework03.qmd){target="_blank"}, [html](../homework/homework03.qmd){target="_blank"}, [visual solutions](../homework/homework03-visual-sol.qmd){target="_blank"}
 - [Population and Estimated Parameters, Clearly Explained](https://www.youtube.com/watch?v=vikkiwjQqfU){target="_blank"} - Josh Starmer
 - [Parameter Estimation and Fitting Distributions](https://www.youtube.com/watch?v=7XVA2JRzYoE){target="_blank"} - Steve Brunton
 - [Confidence Interval and Hypothesis Testing](https://youtu.be/QD6CZBFEog0){target="_blank"} - Simplilearn Statistics Tutorial for Beginners

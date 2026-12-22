@@ -2,7 +2,7 @@
 
 
 
-November 02-08, 2026
+March 22-28, 2027
 
 ## 📖 Reading
 
@@ -12,28 +12,30 @@ November 02-08, 2026
 
 ## 📐 Prepare for class
 
-- [ ] (for Mon) [Reading Check 10.1](https://usu.instructure.com/courses/819584/quizzes/1505508){target="_blank"}
-- [ ] (for Fri) [Reading Check 10.3](https://usu.instructure.com/courses/819584/quizzes/1505546){target="_blank"}
-- [ ] [Homework 2](https://usu.instructure.com/courses/819584/assignments/5290612){target="_blank"}, [qmd template](../homework/_homework02.qmd), [html](../homework/homework02.qmd), [visual solutions](../homework/homework02-visual-sol.qmd)
+- [ ] (for Mon) [10.1.p - Reading Check: Random Variables](https://usu.instructure.com/courses/830547/quizzes/1524430){target="_blank"}
+- [ ] (for Fri) [10.3.p - Reading Check: Statistical Inference](https://usu.instructure.com/courses/830547/quizzes/1524422){target="_blank"}
+- [ ] [Homework 2](https://usu.instructure.com/courses/830547/assignments/5532650){target="_blank"}, [qmd template](../homework/_homework02.qmd), [html](../homework/homework02.qmd), [visual solutions](../homework/homework02-visual-sol.qmd)
 
 
 ## 🥱 Monday 🌛
 
-- [Attendance Quiz 11/02](https://usu.instructure.com/courses/819584/assignments/5293103){target="_blank"}
+- [10.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524424){target="_blank"}
 - [Random Variables](../slides/28-rv.qmd){target="_blank"}
 
 
 ## 🐪️ Wednesday 🐦‍⬛ 
 
-- [Attendance Quiz 11/04](https://usu.instructure.com/courses/819584/assignments/5293124/){target="_blank"}
+- [10.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532621/){target="_blank"}
 - [Random Variables](../slides/28-rv.qmd){target="_blank"}
-- [Activity 10.2.i Random Variables](https://usu.instructure.com/courses/819584/quizzes/1462908){target="_blank"} [quarto template](../activity/_29-rv.qmd){target="_blank"}, [html](../activity/29-rv.qmd){target="_blank"}
+- [10.2.i - Activity: Random Variables](https://usu.instructure.com/courses/830547/quizzes/1524399){target="_blank"} [quarto template](../activity/_29-rv.qmd){target="_blank"}, [html](../activity/29-rv.qmd){target="_blank"}
 
 
 ## 🎉 Friday 🥳
 
-- [Attendance Quiz 11/06](https://usu.instructure.com/courses/819584/assignments/5293125/){target="_blank"}
-- [Lab 10.3.L: Random Variables](https://usu.instructure.com/courses/819584/quizzes/1505545) [quarto template](../lab/_30-rv.qmd){target="_blank"}, [HTML](../lab/30-rv.qmd){target="_blank"}
+- [10.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532622/){target="_blank"}
+- [10.3.L - Lab: Random Variables](https://usu.instructure.com/courses/830547/quizzes/1524425) [quarto template](../lab/_30-rv.qmd){target="_blank"}, [HTML](../lab/30-rv.qmd){target="_blank"}
+
+
 
 
 

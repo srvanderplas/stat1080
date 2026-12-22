@@ -20,7 +20,7 @@ fog	| Average fog density index (0-10)
 day	| Day of voyage
 
 ```{r}
-observations <- read.csv("https://srvanderplas.github.io/stat1080/lab/regression_ahab.csv")
+voyage <- read.csv("https://srvanderplas.github.io/stat1080/lab/regression_ahab.csv")
 ```
 
 # Simple Linear Regression

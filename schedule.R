@@ -166,7 +166,8 @@ cal_dates <- Cal |>
 duedates <- due_dates |>
   left_join(select(Cal, date, sem_week), by = "date") |>
   mutate(important = name) |>
-  select(sem_week, date, important)
+  select(sem_week, date, important) |>
+  mutate(sem_week = if_else(is.na(sem_week), 16, sem_week))
 
 scheduletbl <- topics |>
   left_join(cal_dates) |>
@@ -195,12 +196,14 @@ scheduletbl <- topics |>
   select(-start_date, -important) |>
   rename("Week" = sem_week, "Topic" = name, "Important Dates" = text) |>
   mutate(weeksort = Week) |>
-  mutate(weeksort = if_else(Topic == "Spring Break", 9.5, weeksort)) |>
-  # mutate(
-  #   Week = if_else(weeksort > 9.5, Week - 1, Week),
-  #   weeksort = if_else(weeksort > 9.5, weeksort - 1, weeksort)
-  # ) |>
+  mutate(weeksort = if_else(Topic == "Spring Break", 8.5, weeksort)) |>
+  mutate(
+    Week = if_else(weeksort > 8.5, Week - 1, Week),
+    weeksort = if_else(weeksort > 8.5, weeksort - 1, weeksort)
+  ) |>
   arrange(weeksort) |>
-  mutate(Week = if_else(Topic == "Spring Break", NA, Week))
+  mutate(Week = if_else(Topic == "Spring Break", NA, Week),
+         WeekShow = if_else(Week == "15", "15+", as.character(Week))) |>
+  filter(!is.na(`Week Start`))
 
 # schedule

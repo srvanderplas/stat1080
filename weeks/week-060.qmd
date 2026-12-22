@@ -2,41 +2,43 @@
 
 
 
-October 05-11, 2026
+February 15-21, 2027
 
 ## 📖 Reading
 
-- [ ] (for Mon) [IDS I Ch 13 - Dates and Times](https://rafalab.dfci.harvard.edu/dsbook-part-1/wrangling/dates-and-times.html){target="_blank"}
-- [ ] (for Wed) [IDS I Ch 7 - Visualizing Data Distributions](https://rafalab.dfci.harvard.edu/dsbook-part-1/dataviz/distributions.html){target="_blank"}
+- [ ] (for Wed) [IDS I Ch 13 - Dates and Times](https://rafalab.dfci.harvard.edu/dsbook-part-1/wrangling/dates-and-times.html){target="_blank"}
+- [ ] (for Fri) [IDS I Ch 7 - Visualizing Data Distributions](https://rafalab.dfci.harvard.edu/dsbook-part-1/dataviz/distributions.html){target="_blank"}
 
 
 ## 📐 Prepare for class
 
-- [ ] (for Mon) [Reading Check 6.1.p - Dates and Times](https://usu.instructure.com/courses/819584/modules/items/7946533){target="_blank"}  
-- [ ] (for Wed) [Reading Check 6.2.p - Visualizing Distributions](https://usu.instructure.com/courses/819584/modules/items/7666801){target="_blank"}
-- [ ] [Homework 1](https://usu.instructure.com/courses/819584/assignments/5290611){target="_blank"} [qmd template](../homework/_homework01.qmd){target="_blank"} [html](../homework/homework01.qmd){target="_blank"}
+- [ ] (for Wed) [6.2.p - Reading Check: Dates and Times](https://usu.instructure.com/courses/830547/assignments/5532644/){target="_blank"}  
+- [ ] (for Fri) [6.3.p - Reading Check: Visualizing Data Distributions](https://usu.instructure.com/courses/830547/quizzes/1524431){target="_blank"}
+- [ ] [Homework 1](https://usu.instructure.com/courses/830547/assignments/5532649){target="_blank"} [qmd template](../homework/_homework01.qmd){target="_blank"} [html](../homework/homework01.qmd){target="_blank"}
 
 
 ## 🥱 Monday 🌛
 
-- [Attendance Quiz 10/05](https://usu.instructure.com/courses/819584/assignments/5292944){target="_blank"}
-- [Dates and Times](../slides/16-dates-times.qmd){target="_blank"}
-- [Activity 6.1.i - Dates and Times](https://usu.instructure.com/courses/819584/quizzes/1502123){target="_blank"} [quarto](../activity/_16-lubridate.qmd) [html](../activity/16-lubridate.qmd){target="_blank"}
-- Extra Practice: Covid Time Series [quarto](../activity/_16-covid-time-series.qmd){target="_blank"} [html](../activity/16-covid-time-series.qmd) [solutions](../activity/16-covid-time-series-sol.qmd){target="_blank"}
+- President's Day
 
 
 ## 🐪️ Wednesday 🐦‍⬛ 
 
-- [Attendance Quiz 10/07](https://usu.instructure.com/courses/819584/assignments/5292945){target="_blank"}
-- [Visualizing Data Distributions](../slides/17-vis-dist.qmd){target="_blank"}
-- [Demo: Visualizing Data Distributions](../video-materials/17-visualizing-distributions.qmd){target="_blank"}
-- [Additional Distribution Visualizations: World Cappuccino Index](../slides/17-vis-dist-ex.qmd){target="_blank"}
-- [Activity 6.2.i - Datasaurus](https://usu.instructure.com/courses/819584/quizzes/1462899){target="_blank"} [html](../activity/17-datasaurus.qmd){target="_blank"} [quarto template](../activity/_17-datasaurus.qmd){target="_blank"}
+- [6.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524472){target="_blank"}
+- Slides: [Dates and Times](../slides/16-dates-times.qmd){target="_blank"}
+- [6.2.i - Activity: Solving the Zodiac Murders](https://usu.instructure.com/courses/830547/quizzes/1524415){target="_blank"} [quarto](../activity/_16-lubridate.qmd) [html](../activity/16-lubridate.qmd){target="_blank"}
+- Extra Practice: Covid Time Series [quarto](../activity/_16-covid-time-series.qmd){target="_blank"} [html](../activity/16-covid-time-series.qmd) [solutions](../activity/16-covid-time-series-sol.qmd){target="_blank"}
 
 
 ## 🎉 Friday 🥳
 
-- Fall Break
+- [6.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524442){target="_blank"}
+- Slides: [Visualizing Data Distributions](../slides/17-vis-dist.qmd){target="_blank"}
+- Demo: [Visualizing Data Distributions](../video-materials/17-visualizing-distributions.qmd){target="_blank"}
+- Additional Distribution Visualizations: [World Cappuccino Index](../slides/17-vis-dist-ex.qmd){target="_blank"}
+- [6.3.i - Activity: "Datasaurus"](https://usu.instructure.com/courses/830547/quizzes/1524457){target="_blank"} [html](../activity/17-datasaurus.qmd){target="_blank"} [quarto template](../activity/_17-datasaurus.qmd){target="_blank"}
+
+
 
 
 ## Extra Resources/Reading

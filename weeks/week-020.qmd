@@ -2,11 +2,11 @@
 
 
 
-September 07-13, 2026
+January 18-24, 2027
 
 ## 📖 Reading
 
-- [ ] (for Wed) Read [Proposal: Data Collection](https://usu.instructure.com/courses/819584/assignments/5290622){target="_blank"}
+- [ ] (for Wed) Read [Personal Data Collection Project Proposal](https://usu.instructure.com/courses/830547/assignments/5532658){target="_blank"}
 - [ ] (for Wed) Skim [IDS 1 Ch 3 - Programming Basics](https://rafalab.dfci.harvard.edu/dsbook-part-1/R/programming-basics.html){target="_blank"} so that you know where to look up different programming concepts
 - [ ] (for Fri) Read [SC Ch 3 - RStudio](https://srvanderplas.github.io/stat-computing-r-python/part-tools/03-Rstudio-interface.html){target="_blank"}
 - [ ] (for Fri) [Project Proposal Template](https://raw.githubusercontent.com/srvanderplas/stat1080/refs/heads/main/homework/_proposal_template.qmd){target="_blank"}
@@ -26,28 +26,30 @@ For reference/clarification, here are the chapters in SC that correspond to Chap
 
 ## 📐 Prepare for class
 
-- [ ] (for Wed) [2.2.p Reading Check: Proposal: Data Collection](https://usu.instructure.com/courses/819584/quizzes/1489310){target="_blank"}
-- [ ] (for Fri) [2.3.p Reading Check: Introduction to R and RStudio](https://usu.instructure.com/courses/819584/quizzes/1462871){target="_blank"}
+- [ ] (for Wed) [2.2.p - Reading Check: Personal Data Collection Project Proposal](https://usu.instructure.com/courses/830547/quizzes/1524409){target="_blank"}
+- [ ] (for Fri) [2.3.p - Reading Check: Introduction to R and RStudio](https://usu.instructure.com/courses/830547/quizzes/1524392){target="_blank"}
 
 
 ## 🥱 Monday 🌛
 
-- Labor Day
+- MLK Day
 
 
 ## 🐪️ Wednesday 🐦‍⬛ 
 
-- [Attendance Quiz 09/09](https://usu.instructure.com/courses/819584/quizzes/1463710){target="_blank"}
-- [Intro to Programming](../slides/05-prog-intro.qmd){target="_blank"}
-- [Activity 2.2.i - Swirl Tutorial](https://usu.instructure.com/courses/819584/quizzes/1462913){target="_blank"}
+- [2.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524441){target="_blank"}
+- Slides: [Intro to Programming](../slides/05-prog-intro.qmd){target="_blank"}
+- [2.2.i - Activity: Swirl Tutorial I](https://usu.instructure.com/courses/830547/quizzes/1524451){target="_blank"}
 
 
 ## 🎉 Friday 🥳
 
-- [Attendance Quiz 09/11](https://usu.instructure.com/courses/819584/quizzes/1463721){target="_blank"}
+- [2.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524437){target="_blank"}
 - [Intro to RStudio](../slides/06-rstudio.qmd){target="_blank"}
-- [Activity 2.3.i - Swirl Tutorial II](https://usu.instructure.com/courses/819584/quizzes/1462915){target="_blank"}
-- [ ] Submit [Project Proposal](https://usu.instructure.com/courses/819584/assignments/5290622){target="_blank"}
+- [2.3.i - Activity:- Swirl Tutorial II](https://usu.instructure.com/courses/830547/quizzes/1524410){target="_blank"}
+- [ ] Submit [Project Proposal](https://usu.instructure.com/courses/830547/assignments/5290622){target="_blank"}
+
+
 
 
 ## Extra Resources/Reading

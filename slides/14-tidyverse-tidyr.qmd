@@ -191,6 +191,7 @@ knitr::kable(table5, caption = "Table 5")
 
 ```{r}
 #| echo: true
+#| error: true
 library(rvest) # <1> scrape data from the web
 library(xml2) # <2> parse xml data
 library(tidyr) # <3>
@@ -210,6 +211,12 @@ head(gas_prices_html, 10)
 
 
 
+```{r}
+#| include: false
+#| eval: true
+# saveRDS(gas_prices_html, file = "gasprices.RDS")
+gas_prices_html <- readRDS("gasprices.RDS")
+```
 
 ## Sketch
 

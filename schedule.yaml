@@ -414,7 +414,7 @@ schedule:
   - week: 15
     name: Wrapping Up
     start: 2027-04-26
-    end: 2027-04-27
+    end: 2027-05-04
     prepare: |
         - [ ] (Tues) [Homework 4](https://usu.instructure.com/courses/830547/assignments/5532652){target="_blank"}
         - [ ] (Tues) [PDC Project Report (Final Draft)](https://usu.instructure.com/courses/830547/assignments/5532647){target="_blank"}
@@ -422,12 +422,7 @@ schedule:
     class1: |
         - [15.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532638/){target="_blank"}
         - [PDC Project Peer Review (CLASS ATTENDANCE REQUIRED)](https://usu.instructure.com/courses/830547/assignments/5532620){target="_blank"}
-
-  - week: 16
-    name: Finals Week
-    start: 2027-04-28
-    end: 2027-05-04
-    class1: |
+    class4: |
         - Final Project Presentations during Exam Period (Monday, May 3, 7:30-9:20 AM)
 
 

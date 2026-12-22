@@ -29,6 +29,7 @@ glue_df <- tibble(
   class1 = glue_na(plandf, class1, "## 🥱 Monday 🌛\n\n{class1}"),
   class2 = glue_na(plandf, class2, "## 🐪️ Wednesday 🐦‍⬛ \n\n{class2}"),
   class3 = glue_na(plandf, class3, "## 🎉 Friday 🥳\n\n{class3}"),
+  class4 = glue_na(plandf, class4, "## Final Exam Period\n\n{class4}"),
   # assignments = glue_na(plandf, assignments, "##  🏋 Practice Your Skills\n\n{assignments}"),
   extra = glue_na(plandf, extra, "## Extra Resources/Reading\n\n{extra}")
 )
