@@ -113,8 +113,8 @@ Policy Summary (@sec-policies):
 -   Keep up with the work as assigned (@sec-homework).
 -   **Communicate** early and often (@sec-expectations), especially if you're having trouble.
 -   Include the right details (@sec-tech-issues) when asking for help.
-<!-- -   **Do not plan to travel during Finals Week** - you have project presentations (@sec-project). -->
--   **AI use must be disclosed** and the full transcript (prompts and responses) provided with your submission. Be prepared to explain your thought process via oral exam (@sec-ai). 
+-   **Do not plan to travel during Finals Week** - you have project presentations (@sec-project).
+-   **AI use must be disclosed and the full transcript (prompts and responses) provided with your submission**. Be prepared to explain your thought process via oral exam (@sec-ai). 
 
 ```{r calendar}
 #| echo: false
@@ -151,7 +151,7 @@ After taking this class, students should be able to:
 4. Use computer programming to develop data models that can predict quantities of interest.
 
 
-Whether you see yourself as a future statistician, programmer, or simply want to make sense of the data-driven world around you, this course will give you tools to ask better questions, make informed decisions, and see the world in a new way.
+Whether you see yourself as a future statistician or simply want to make sense of the data-driven world around you, this course will give you tools to ask better questions, make informed decisions, and see the world in a new way.
 
 ## IDEA Objectives 
 The university uses IDEA learning objectives to measure course effectiveness. The most relevant for this course are:
@@ -173,12 +173,12 @@ Of course, R is not the only option -- others, like Python, Tableau, SAS, and Ju
 You must have a computing device with a large (> 1000x1000 pixel) screen and a separate keyboard (e.g. not an on-screen keyboard). Your device should either be 
 
 a. A laptop with:
-    - a [current version of R](https://cloud.r-project.org) (4.5.0 or later) installed
-    - [RStudio](https://docs.posit.co/ide/user/2026.08.0/#open-source) (2026.1.0 or later) installed
+    - a [current version of R](https://cloud.r-project.org) (4.6.0 or later) installed
+    - [RStudio](https://docs.posit.co/ide/user/2026.08.0/#open-source) (2026.11.0 or later) installed
     - [Quarto](https://quarto.org/docs/get-started/) (1.10.0 or later) installed
     - Updated versions of all software packages (as of the first week of class)
     
-b. A chromebook or large tablet with a keyboard that can access the browser-based version of RStudio provided by USU. 
+b. A chromebook or large tablet with a keyboard that can access the browser-based version of RStudio. 
 Access is free for the first 25 compute hours.
 However, if your compute hours exceed the free allotment, you may need to upgrade to a student account for $5/month.
 I recommend waiting to upgrade your account until you absolutely have to. 
@@ -186,6 +186,8 @@ I recommend waiting to upgrade your account until you absolutely have to.
 **It will not be feasible to complete the programming assignments in this class on your phone.**
 
 If your equipment breaks unexpectedly during the semester, contact the [IT service desk](https://it.usu.edu/service-desk) for help. [Loaner laptops](https://asklibrary.usu.edu/faq/382124) may be available for short or long term use; you can then use the chromebook/tablet instructions to access RStudio in a browser until your device is fixed. 
+
+**Please contact me if you have computer issues that affect your ability to submit assignments on time.**
 
 # Tentative Schedule
 
@@ -316,13 +318,15 @@ If your computer is misbehaving in ways that are not specific to this class, ple
 
 ## Course Fee {#sec-course-fee} 
 
-A $30 course fee is assessed to each student to help pay the costs of teaching assistants and staffing of the Aggie Math Learning Center (AMLC) in LIB 411. The teaching assistants attend class and assist with the administration and grading of projects , quizzes, and homework. The AMLC provides a shared area and resource for students to get help from all teaching assistants assigned to STAT 1080, regardless the section for which students are registered. All of these supports are provided to help ensure your success in Foundations of Data Science.
+A $30 course fee is assessed to each student to help pay the costs of teaching assistants and staffing of the Aggie Math Learning Center (AMLC) in LIB 411. 
+The teaching assistants attend class and assist with the administration and grading of projects , quizzes, and homework. 
+The AMLC provides a shared area and resource for students to get help from all teaching assistants assigned to STAT 1080, regardless the section for which students are registered.
+All of these supports are provided to help ensure your success in Foundations of Data Science.
 
 ## Free Tutoring
-
 The Aggie Math Learning Center offers tutoring for Mathematics (0950-2280) and Statistics (1040-3000). 
 Drop-in tutoring services are available online and face-to-face in LIB 411. 
-The Aggie Math Learning Center will open Wednesday September 2 for the fall semester. 
+The Aggie Math Learning Center will open Wednesday January 13 for the spring semester. 
 For hours, visit: [usu.edu/math/amlc/tutoring](https://usu.edu/math/amlc/tutoring)
 
 ## Preparation & Participation
@@ -354,7 +358,7 @@ If you are feeling ill, please **do not come to class**.
 Instead, review the material and work on the homework assignment, and then schedule an appointment with me to meet virtually.
 In the appointment reason field on Calendly, indicate that this appointment is to substitute for your in-class participation on the date you missed.
 
-If you need to miss more than 3 classes for illness after your 3 excuse free absences, I will ask you to work with the Disability Resource Center in order to continue using this substitute for attendance.
+If you need to miss more than 3 classes for illness (after your 3 excuse free absences), I will ask you to work with the Disability Resource Center in order to continue using this substitute for attendance.
 
 ### Extenuating Circumstances
 
@@ -370,12 +374,12 @@ In some situations, you may get accommodations only after working with the Disab
 Examples: 
 
 - Your dog had a seizure 20 minutes before an exam, and you were late because you had to get the dog to the vet. 
-    - Action: When getting the test, ask to talk for a minute. Explain the situation. Offer to provide vet records, if available. 
-    - Flexibility: Take a make-up exam, or start the exam immediately but get a few extra minutes to finish it.
+    - Action: Email me ASAP (in the vet waiting room) to explain the situation. Offer to provide vet records, if available. 
+    - Flexibility: Take a make-up exam.
 
 - You have chronic migraines and have missed 8 classes this semester.
     - Action: Go to the DRC and get an accommodation for flexible attendance requirements. 
-    - Flexibility: Additional appointments to substitute for attendance beyond the 3 provided to all students. 
+    - Flexibility: Additional appointments to substitute for attendance beyond the 3 provided to all students. Note: DRC accommodations are *not* retroactive, so take care of this as soon as you realize you have an issue.
 
 - A train derailed, blocking your access to campus. You missed your scheduled presentation time.
     - Action: Email as soon as you know there is going to be a delay to explain the situation. If you are able, take pictures to document and attach to the email. (Note: only for situations, not illness or injury, please!) Attempt to find an alternate route to campus.
@@ -399,11 +403,11 @@ The lowest three reading checks will be dropped.
 
 ## Homework {#sec-homework}
 
-Several formative assignments (assignments meant to help you practice skills) will be given throughout the semester. 
+Four formative assignments (assignments meant to help you practice skills) will be given throughout the semester. 
 
 -   Assignments must be submitted in the file format specified, and should run or compile as submitted. Code should be formatted using the style guidelines provided in class and demonstrated in videos posted to Canvas. See the homework [submission checklist](homework/submission-checklist.qmd) for more details. 
 
--   I will aim to grade assignments within a week of the specified due date.
+-   I will aim to grade assignments within a week of the "close" date on Canvas.
 
 ## Labs 
 
@@ -412,16 +416,13 @@ A lab assignment may need to be finished at home before it is submitted.
 Lab assignments should be checked using the [submission checklist](homework/submission-checklist.qmd) before they are submitted, as the same formatting standards will apply. 
 
 
-
-<!-- stopped here, XXX edit -->
-
 ## Project {#sec-project}
 
 You will complete a personal data collection project in this course. 
 The project will be scaffolded - you will need to submit a proposal, as well as several intermediate assignments throughout the course of the semester, applying information we are covering in class to your own data. 
 These intermediate submissions will contribute to your overall project grade. 
 
-**DO NOT** make travel plans that assume you will not have to attend the final exam period. 
+**DO NOT** make travel plans that assume you will not have to attend the final exam period, even though there is no final in this class. 
 Personal data collection project speed presentations will take place during the final exam period. 
 
 
@@ -433,9 +434,7 @@ These policies apply to labs, homework assignments, and project components.
 
 - Late assignments will be accepted only under extenuating circumstances, and only if you have contacted me **prior** to the assignment due date and received permission to hand the assignment in late.    
 **DO NOT** email me after the assignment close date or due date asking for permission to submit assignments late. Permission to turn an assignment in late must be obtained **before** the due date. 
-
-
-- **Logistics**: Assignments are due at 12:59 pm on Fridays. There is a grace period in Canvas between the due date and the assignment close date. After the close date, you will not be able to submit your assignment in Canvas. 
+- **Logistics**: Assignments are due at 12:59 pm. There is a grace period in Canvas between the due date and the assignment close date. After the close date, you will not be able to submit your assignment in Canvas. 
 
 - I reserve the right not to grade (or to assign a 0 to) any assignments received after the assignment due date. However, in practice, assignments received before the assignment close date will typically be graded. 
 
@@ -457,6 +456,7 @@ That is, if you submitted it, you should be able to defend, discuss, and justify
 
 In every assignment, discussion, and written component of this class, you are expected to **demonstrate that you are intellectually engaging with the material**.
 I will evaluate you based on this engagement, which means that technically correct but low effort answers which do not demonstrate engagement or understanding will receive no credit.
+Similarly, answers which do not sound like an undergraduate student taking an introductory statistics class will receive additional scrutiny and may be selected for an oral exam over the assignment. 
 
 When you answer questions in this class, your goal is to show that you either understand the material or are actively engaging with it.
 If you did not achieve this goal, then your answer is incomplete, regardless of whether or not it is technically correct.
@@ -486,10 +486,11 @@ Fundamentally, you need to understand concepts and apply methodology in order to
 It may be useful to leverage AI tools to ensure that your work conforms to grammar and style guidelines, but I very highly discourage the use of generative AI to actually write content or to execute a data analysis.
 I highly prefer *your* writing and thought process, even with some mistakes, to the bland content generated by most LLMs.
 
-**Any use of generative AI must be disclosed** in an appendix to your submission - this includes brainstorming, editing, using AI as spell-check/grammar-check, and so on.
+**Any use of generative AI must be disclosed** in an appendix to your submission (or section at the end of the document). 
+This includes brainstorming, editing, writing code, determining which test to use, using AI as spell-check/grammar-check, and so on.
 You must document the following:
 
--   the version of the generative AI used (e.g. Claude Sonnet 4.5, GPT 5.2)
+-   the version of the generative AI used (e.g. Claude Sonnet 4.5, GPT 5.2), or in the case of browser-based AI summaries, the date of the query and the search string. 
 -   the full sequence of prompts and responses (a transcript)
 -   any additional inputs you provided to the AI system (documents, images, etc.)
 -   a description of the differences between the AI responses and your submission, explaining what was generated by AI and what you changed.  
@@ -518,7 +519,6 @@ USU welcomes students with disabilities. If you have, or suspect you may have, a
 The University prohibits discrimination based on sex, as mandated by Title IX of the Education Amendments of 1972. Consistent with University policy and applicable law, the University will not exclude a student from participating in any part of an educational program based on the student’s pregnancy or pregnancy related conditions. In meeting these obligations, the University will provide reasonable accommodations to USU students, faculty, and staff for pregnancy and pregnancy related conditions. Please see [https://www.usu.edu/equity/pregnancy-accommodations](https://www.usu.edu/equity/pregnancy-accommodations) for more information.
 
 ## Students Who are Pregnant or Have a Pregnancy-Related Condition
-
 If you need academic accommodations related to pregnancy, childbirth, false pregnancy, termination of pregnancy, recovery, or other pregnancy related conditions, please contact the Civil Rights & Title IX Office as early as possible. All accommodations related to pregnancy must be approved by the Civil Rights & Title IX Office. The Civil Rights & Title IX Office will then coordinate with instructors to provide accommodations. The University will not exclude a student from participating in any part of an educational program based on the student’s pregnancy or pregnancy related conditions. 
 
 Civil Rights & Title IX Office: Distance Education, Room 400, Logan Campus, 435-797-1266, [Civil Rights & Title IX Office: Pregnancy and Pregnancy Related Conditions.](https://www.usu.edu/civilrights-titleix/pregnancy-accommodations)
