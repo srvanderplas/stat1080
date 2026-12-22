@@ -20,24 +20,24 @@ schedule:
         - Additional reading: [SC Ch 7 - Introduction to Programming](https://srvanderplas.github.io/stat-computing-r-python/part-gen-prog/00-intro.html){target="_blank"} (this is just designed to help you get into the mindset)
     prepare: |
         - Print out and bring [cheat sheets](../files/cheat-sheets-combined.pdf){target="_blank"} for R
-        - [ ] (for Mon) [1.1.p Syllabus Overview](https://usu.instructure.com/courses/819584/assignments/5290598){target="_blank"}
-        - [ ] (for Wed) [1.2.p Reading Check: Importing Data (IDS Ch 6)](https://usu.instructure.com/courses/819584/assignments/5290579){target="_blank"}
-        - [ ] (for Wed) [1.2.p Install R](https://usu.instructure.com/courses/819584/assignments/5290555){target="_blank"}
-        - [ ] (for Fri) [1.3.p Reading Check: R Basics (IDS Ch 2)](https://usu.instructure.com/courses/819584/quizzes/1489305){target="_blank"}
+        - [ ] (for Mon) [1.1.p - Syllabus Overview](https://usu.instructure.com/courses/830547/quizzes/1524446){target="_blank"}
+        - [ ] (for Wed) [1.2.p - Reading Check: Importing Data (IDS Ch 6)](https://usu.instructure.com/courses/830547/quizzes/1524467){target="_blank"}
+        - [ ] (for Wed) [1.2.p - Install R](https://usu.instructure.com/courses/830547/quizzes/1524427){target="_blank"}
+        - [ ] (for Fri) [1.3.p - Reading Check: R Basics (IDS Ch 2)](https://usu.instructure.com/courses/830547/quizzes/1524407){target="_blank"}
     class1: |
-        - [1.1.a - Attendence Quiz](https://usu.instructure.com/courses/819584/quizzes/1463212){target="_blank"}
+        - [1.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524478){target="_blank"}
         - [Discussion: Syllabus](../slides/01-syllabus.qmd){target="_blank"}
         - Slides: [Course Introduction and Motivation](../slides/01-intro.qmd){target="_blank"}
-        - [Syllabus Quiz](https://usu.instructure.com/courses/819584/assignments/5290551){target="_blank"}
     class2: |
-        - [1.2.a - Attendence Quiz](https://usu.instructure.com/courses/819584/quizzes/1463708){target="_blank"}
+        - [1.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524474){target="_blank"}
         - Slides: [Organizing Data](../slides/02-data.qmd)
-        - [Activity 1.2.i Introduction to Data Science](https://usu.instructure.com/courses/819584/assignments/5290558){target="_blank"} (Individual + In Class)
+        - [1.2.i - Activity: Install R](https://usu.instructure.com/courses/830547/quizzes/1524427){target="_blank"} (Individual + In Class)
     class3: |
-        - [1.3.a - Attendence Quiz](https://usu.instructure.com/courses/819584/quizzes/1463709){target="_blank"}
+        - [1.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524397)
         - [Intro to Programming](../slides/03-prog-intro.qmd){target="_blank"}
-        - [Lab 1.3.L - Programming a Sandwich](https://usu.instructure.com/courses/819584/modules/items/7666764){target="_blank"} [qmd template](../lab/_03-programming-sandwich.qmd){target="_blank"}, [html](../lab/03-programming-sandwich.qmd){target="_blank"}
-        - [Getting to Know You Assignment](https://usu.instructure.com/courses/819584/quizzes/1462883){target="_blank"}
+        - [1.3.L - Lab: Programming a Sandwich](https://usu.instructure.com/courses/830547/quizzes/1524470){target="_blank"}, [html](../lab/03-programming-sandwich.qmd){target="_blank"}, [qmd](../lab/_03-programming-sandwich.qmd){target="_blank"}
+        - [1.3.p - Getting to Know You](https://usu.instructure.com/courses/830547/quizzes/1524404){target="_blank"}
+        - [1.3.p - Syllabus Quiz](https://usu.instructure.com/courses/830547/quizzes/1524396){target="_blank"}
     extra: |
         - [R cheat sheets](../demos/r-cheat-sheets.pdf){target="_blank"} - handout from class, but you can reprint them if you lose yours, or keep a digital copy on a tablet if you prefer.
         - [Hadley Wickham: Spreadsheets, bikes, and the accidental empire of R packages](https://www.youtube.com/watch?v=KxRnZTl2HVY){target="_blank"} (YouTube, The Test Set) - Hadley Wickham developed many of the R packages we'll use in this course. Hear the back-story as to how he got started!
@@ -48,7 +48,7 @@ schedule:
     start: 2027-01-18
     end: 2027-01-24
     reading: |
-        - [ ] (for Wed) Read [Proposal: Data Collection](https://usu.instructure.com/courses/819584/assignments/5290622){target="_blank"}
+        - [ ] (for Wed) Read [Personal Data Collection Project Proposal](https://usu.instructure.com/courses/830547/assignments/5532658){target="_blank"}
         - [ ] (for Wed) Skim [IDS 1 Ch 3 - Programming Basics](https://rafalab.dfci.harvard.edu/dsbook-part-1/R/programming-basics.html){target="_blank"} so that you know where to look up different programming concepts
         - [ ] (for Fri) Read [SC Ch 3 - RStudio](https://srvanderplas.github.io/stat-computing-r-python/part-tools/03-Rstudio-interface.html){target="_blank"}
         - [ ] (for Fri) [Project Proposal Template](https://raw.githubusercontent.com/srvanderplas/stat1080/refs/heads/main/homework/_proposal_template.qmd){target="_blank"}
@@ -65,19 +65,19 @@ schedule:
           - [SC Ch 13 - Control Structures](https://srvanderplas.github.io/stat-computing-r-python/part-gen-prog/04-control-struct.html){target="_blank"}
         :::
     prepare: |
-        - [ ] (for Wed) [2.2.p Reading Check: Proposal: Data Collection](https://usu.instructure.com/courses/819584/quizzes/1489310){target="_blank"}
-        - [ ] (for Fri) [2.3.p Reading Check: Introduction to R and RStudio](https://usu.instructure.com/courses/819584/quizzes/1462871){target="_blank"}
+        - [ ] (for Wed) [2.2.p - Reading Check: Personal Data Collection Project Proposal](https://usu.instructure.com/courses/830547/quizzes/1524409){target="_blank"}
+        - [ ] (for Fri) [2.3.p - Reading Check: Introduction to R and RStudio](https://usu.instructure.com/courses/830547/quizzes/1524392){target="_blank"}
     class1: |
         - MLK Day
     class2: |
-        - [2.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/quizzes/1463710){target="_blank"}
+        - [2.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524441){target="_blank"}
         - Slides: [Intro to Programming](../slides/05-prog-intro.qmd){target="_blank"}
-        - [2.2.i - Activity: Swirl Tutorial](https://usu.instructure.com/courses/819584/quizzes/1462913){target="_blank"}
+        - [2.2.i - Activity: Swirl Tutorial I](https://usu.instructure.com/courses/830547/quizzes/1524451){target="_blank"}
     class3: |
-        - [2.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/quizzes/1463721){target="_blank"}
+        - [2.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524437){target="_blank"}
         - [Intro to RStudio](../slides/06-rstudio.qmd){target="_blank"}
-        - [2.3.i - Activity: Swirl Tutorial II](https://usu.instructure.com/courses/819584/quizzes/1462915){target="_blank"}
-        - [ ] Submit [Project Proposal](https://usu.instructure.com/courses/819584/assignments/5290622){target="_blank"}
+        - [2.3.i - Activity:- Swirl Tutorial II](https://usu.instructure.com/courses/830547/quizzes/1524410){target="_blank"}
+        - [ ] Submit [Project Proposal](https://usu.instructure.com/courses/830547/assignments/5290622){target="_blank"}
     extra: |
       - [How to Name Files](https://www.youtube.com/watch?v=ES1LTlnpLMk&pp=ygUYamVubnkgYnJ5YW4gc3ByZWFkc2hlZXRz){target="_blank"} (YouTube, Jenny Bryan, NormConf) - How to name things so that they are machine readable, human readable, and sorted usefully.
       - [Teach Me How to Google: Debugging in R](https://www.youtube.com/watch?v=BoquVknEfoM){target="_blank"} (YouTube, Jasmine Lai, R-Ladies Vancouver)
@@ -90,23 +90,23 @@ schedule:
     end: 2027-01-31
     reading: |
         - [ ] (for Mon) [IDS 2 Ch 19 - Association is Not Causation](https://rafalab.dfci.harvard.edu/dsbook-part-2/linear-models/association-not-causation.html){target="_blank"}
-        - [ ] (for Wed) [Bias and Ethics Readings](https://usu.instructure.com/courses/819584/assignments/5290530){target="_blank"}
+        - [ ] (for Wed) [Bias and Ethics Readings](https://usu.instructure.com/courses/830547/assignments/5290530){target="_blank"}
         - [ ] (for Fri) Watch [How Ice Cream Kills](https://www.youtube.com/watch?v=VMUQSMFGBDo&t=4s){target="_blank"} (<6 mins) and [Calling BS 3.3: Spurious Correlations](https://youtu.be/WNsLcg2GQMY){target="_blank"} (<8 mins, UW Information School course on calling BS)
     prepare: |
-        - [ ] (for Mon) [3.1.p Reading Check: Association is Not Causation (IDS Ch 19)](https://usu.instructure.com/courses/819584/quizzes/1462848){target="_blank"}
-        - [ ] (for Wed) [3.2.p Bias and Ethics](https://usu.instructure.com/courses/819584/assignments/5290530){target="_blank"}
-        - [ ] (for Fri) [3.3.p "Reading" Check: How Ice Cream Kills and Calling BS: Spurious Correlations](https://usu.instructure.com/courses/819584/quizzes/1498138){target="_blank"}
-        - [ ] (for Fri) 3.3.p Presidency Associations [Canvas](https://usu.instructure.com/courses/819584/assignments/5290617){target="_blank"} [Example (html)](../activity/presidency_template.qmd){target="_blank"} [Template (qmd)](../activity/_presidency_template.qmd){target="_blank"}
+        - [ ] (for Mon) [3.1.p - Reading Check: Correlation and Causation (IDS1 Ch 19)](https://usu.instructure.com/courses/830547/quizzes/1524438){target="_blank"}
+        - [ ] (for Wed) [3.2.p - Bias and Ethics Readings](https://usu.instructure.com/courses/830547/quizzes/1524468){target="_blank"}
+        - [ ] (for Fri) [3.3.p - "Reading" Check: How Ice Cream Kills and Calling BS: Spurious Correlations](https://usu.instructure.com/courses/830547/assignments/5532542){target="_blank"}
+        - [ ] (for Fri) [3.3.p - Activity: Presidency Associations](https://usu.instructure.com/courses/830547/assignments/5532639){target="_blank"} [Example](../activity/presidency_template.qmd){target="_blank"} [qmd template](../activity/_presidency_template.qmd){target="_blank"}
     class1: |
-        - [3.1.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292838){target="_blank"}
+        - [3.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524452){target="_blank"}
         - Slides: [Correlation and Causation](../slides/07-correlation.qmd)
-        - [3.1.i - Activity: Spurious Correlation Activity](https://usu.instructure.com/courses/819584/quizzes/1462920){target="_blank"} (Canvas)
+        - [3.1.i - Activity: Spurious Correlation](https://usu.instructure.com/courses/830547/quizzes/1524405){target="_blank"} (Canvas)
     class2: |
-        - [3.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292841){target="_blank"}        
+        - [3.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524434){target="_blank"}        
         - Slides: [Bias and Ethics](../slides/08-bias-ethics.qmd){target="_blank"}
     class3: |
-        - [3.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292843){target="_blank"}
-        - [3.3.i - Activity: Bias and Ethics](https://usu.instructure.com/courses/819584/quizzes/1462857){target="_blank"} (submit in Canvas). [qmd template](../activity/_08-bias-and-ethics.qmd){target="_blank"}, [html file](../activity/08-bias-and-ethics.qmd){target="_blank"}
+        - [3.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524460){target="_blank"}
+        - [3.3.i - Activity: Bias and Ethics](https://usu.instructure.com/courses/830547/quizzes/1524454){target="_blank"} (submit in Canvas). [qmd template](../activity/_08-bias-and-ethics.qmd){target="_blank"}, [html file](../activity/08-bias-and-ethics.qmd){target="_blank"}
     extra: |
         - [It's Not About the Bias per se - Kaiser Fung](https://www.junkcharts.com/its-not-about-the-bias-per-se/){target="_blank"}
         - [Causal Inference](https://www.youtube.com/watch?v=gRkUhg9Wb-I){target="_blank"} (YouTube, Dr. David Sontag, MIT OpenCourseWare) - The alternative to correlation -- how to show causality
@@ -120,17 +120,17 @@ schedule:
         - [ ] (for Mon) [SC Ch 11 - Data Structures - Sections 11.1, 11.2, 11.6](https://srvanderplas.github.io/stat-computing-r-python/part-gen-prog/03-data-struct.html){target="_blank"} - Ignore the python parts, focus on understanding how you access pieces of data in a vector and a data frame, and how to differentiate between the two. 
         - [ ] (for Wed) [SC Ch 13 - Control Structures](https://srvanderplas.github.io/stat-computing-r-python/part-gen-prog/04-control-struct.html){target="_blank"}
     prepare: |
-        - [ ] (for Mon) [Reading Check 4.1 - Data Structures](https://usu.instructure.com/courses/819584/quizzes/1498243){target="_blank"}
-        - [ ] (for Wed) [Reading Check 4.2 - R programming and Control Structures](https://usu.instructure.com/courses/819584/modules/items/7928110){target="_blank"}
+        - [ ] (for Mon) [4.1.p - Reading Check: Data Structures](https://usu.instructure.com/courses/830547/quizzes/1524386){target="_blank"}
+        - [ ] (for Wed) [4.2.p - Reading Check: R Programming and Control Structures](https://usu.instructure.com/courses/830547/quizzes/1524395){target="_blank"}
     class1: |
-        - [4.1.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292851){target="_blank"}
-        - Slides: [R programming basics](../slides/10-r-prog.qmd)
+        - [4.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524419){target="_blank"}
+        - Slides: [R programming basics](../slides/10-r-prog.qmd){target="_blank"}
     class2: |
-        - [4.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292935){target="_blank"}
-        - [4.3.L - Lab: R Programming Puzzles](https://usu.instructure.com/courses/819584/modules/items/7928132) (Canvas) [HTML version](../lab/11-r-prog.qmd){target="_blank"} [quarto template](../lab/_11-r-prog.qmd){target="_blank"}
+        - [4.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524453){target="_blank"}
+        - [4.2.L - Lab: R Programming Puzzles](https://usu.instructure.com/courses/830547/assignments/5532641){target="_blank"} (Canvas) [HTML version](../lab/11-r-prog.qmd){target="_blank"} [quarto template](../lab/_11-r-prog.qmd){target="_blank"}
     class3: | 
-        - [4.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292940){target="_blank"}
-        - [4.3.L - Lab: R Programming Puzzles](https://usu.instructure.com/courses/819584/modules/items/7928132) (Canvas) [HTML version](../lab/11-r-prog.qmd){target="_blank"} [quarto template](../lab/_11-r-prog.qmd){target="_blank"}
+        - [4.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524423){target="_blank"}
+        - [4.2.L - Lab: R Programming Puzzles](https://usu.instructure.com/courses/830547/assignments/5532641){target="_blank"} (Canvas) [HTML version](../lab/11-r-prog.qmd){target="_blank"} [quarto template](../lab/_11-r-prog.qmd){target="_blank"}
     extra: |
         - [Tidyverse vs. Base R](https://www.youtube.com/watch?v=cYu-JKP6fhA){target="_blank"} (YouTube, Susan B.)
         - [Data Rectangling](https://www.youtube.com/watch?v=4MfUCX_KpdE){target="_blank"} (YouTube, Jenny Bryan, Plotcon 2016) - The importance of getting data into the right format.
@@ -146,22 +146,22 @@ schedule:
         - [ ] (for Wed) [SC Ch 24 - Reshaping Data](https://srvanderplas.github.io/stat-computing-r-python/part-wrangling/05-data-reshape.html){target="_blank"} - Be able to identify wide and long data.
         - [ ] (for Fri) Watch [I Found the Dumbest Time Zone (\@vlogbrothers)](https://www.youtube.com/watch?v=Lz3jAEdzbbA) and [The Problem with Time & Timezones (\@computerphile)](https://www.youtube.com/watch?v=-5wpm-gesOY) to get ready for next week.
     prepare: |
-        - [ ] (for Mon) [Reading Check 5.1 - The Tidyverse, Pipes, and dplyr](https://usu.instructure.com/courses/819584/quizzes/1499842){target="_blank"}
-        - [ ] (for Wed) [Reading Check 5.2 - Wide, Long, and Tidy data with tidyr](https://usu.instructure.com/courses/819584/quizzes/1499858){target="_blank"}
-        - [ ] (for Fri) ["Reading" Check 5.3 - Dates and Times](https://usu.instructure.com/courses/819584/quizzes/1499859){target="_blank"}
-        - [ ] (During October) [Get what you pay for!](https://usu.instructure.com/courses/819584/assignments/5290610/){target="_blank"} [qmd template](../demos/_get_what_you_pay_for_template.qmd)
+        - [ ] (for Mon) [5.1.p - Reading Check: The Tidyverse: Pipes and dplyr](https://usu.instructure.com/courses/830547/quizzes/1524389){target="_blank"}
+        - [ ] (for Wed) [5.2.p - Reading Check: Wide, Long, and Tidy data with tidyr](https://usu.instructure.com/courses/830547/quizzes/1524432){target="_blank"}
+        - [ ] (Thurs) [PDC Project - Check In (1)](https://usu.instructure.com/courses/830547/assignments/5532584){target="_blank"}
+        - [ ] (for Fri) [5.3.p - "Reading" Check: Dates, Times, and Timezones](https://usu.instructure.com/courses/830547/quizzes/1524398){target="_blank"}
     class1: |
-        - [5.1.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292941){target="_blank"}
+        - [5.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524435){target="_blank"}
         - Slides: [Tidyverse Programming Basics: Tibbles and `dplyr`](../slides/13-tidyverse-dplyr.qmd){target="_blank"}
-        - [Activity 5.1.i Covid Case Exploration](https://usu.instructure.com/courses/819584/quizzes/1462923){target="_blank"} (Canvas) [qmd template](../activity/_13-covid-tidyverse.qmd) [html file](../activity/13-covid-tidyverse.qmd)
+        - [5.1.i - Activity: Covid Case Exploration](https://usu.instructure.com/courses/830547/quizzes/1524459){target="_blank"} (Canvas) [qmd template](../activity/_13-covid-tidyverse.qmd) [html file](../activity/13-covid-tidyverse.qmd)
         - Extra Practice: `dplyr` verbs. [qmd template](../activity/_13-dplyr-practice.qmd) [html version](../activity/13-dplyr-practice.qmd) [solutions](../activity/13-dplyr-solutions.qmd)
     class2: |
-        - [5.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292942){target="_blank"}
+        - [5.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524417){target="_blank"}
         - Slides: [Tidyverse Programming Basics: Reshaping Data](../slides/14-tidyverse-tidyr.qmd){target="_blank"}
-        - [5.2.i - Activity: Tidyverse Practice II - Covid](../activity/14-covid-tidyverse2.qmd) [qmd template](../activity/_14-covid-tidyverse2.qmd) [solutions](../activity/14-covid-tidyverse2-solutions.qmd)
+        - [5.2.i - Activity: Covid Explorations II](https://usu.instructure.com/courses/830547/quizzes/1524436) [html](../activity/14-covid-tidyverse2.qmd) [qmd template](../activity/_14-covid-tidyverse2.qmd) [solutions](../activity/14-covid-tidyverse2-solutions.qmd)
     class3: |
-        - [5.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292943){target="_blank"}
-        - [5.3.L - Lab: Tidyverse Programming](https://usu.instructure.com/courses/819584/modules/items/7928133){target="_blank"} (Canvas) [html file](../lab/15-tidyverse.qmd){target="_blank"} [qmd template](../lab/_15-tidyverse.qmd){target="_blank"}
+        - [5.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524426){target="_blank"}
+        - [5.3.L - Lab: Exploring Colleges with the Tidyverse](https://usu.instructure.com/courses/830547/assignments/5532642){target="_blank"} (Canvas) [html file](../lab/15-tidyverse.qmd){target="_blank"} [qmd template](../lab/_15-tidyverse.qmd){target="_blank"}
     extra: |
         - [SC Ch 10 - Functions, section 4: Pipes](https://srvanderplas.github.io/stat-computing-r-python/part-gen-prog/02-prog-functions.html#pipes){target="_blank"}
         - [SC Ch 16 - Programming with Data](https://srvanderplas.github.io/stat-computing-r-python/part-gen-prog/07-prog-data.html){target="_blank"} - data explorations worked out with R/tidyverse code. You don't know how to do graphics yet, but hopefully the data operations make sense.
@@ -177,22 +177,22 @@ schedule:
         - [ ] (for Wed) [IDS I Ch 13 - Dates and Times](https://rafalab.dfci.harvard.edu/dsbook-part-1/wrangling/dates-and-times.html){target="_blank"}
         - [ ] (for Fri) [IDS I Ch 7 - Visualizing Data Distributions](https://rafalab.dfci.harvard.edu/dsbook-part-1/dataviz/distributions.html){target="_blank"}
     prepare: |
-        - [ ] (for Wed) [Reading Check 6.1.p - Dates and Times](https://usu.instructure.com/courses/819584/modules/items/7946533){target="_blank"}  
-        - [ ] (for Fri) [Reading Check 6.2.p - Visualizing Distributions](https://usu.instructure.com/courses/819584/modules/items/7666801){target="_blank"}
-        - [ ] [Homework 1](https://usu.instructure.com/courses/819584/assignments/5290611){target="_blank"} [qmd template](../homework/_homework01.qmd){target="_blank"} [html](../homework/homework01.qmd){target="_blank"}
+        - [ ] (for Wed) [6.2.p - Reading Check: Dates and Times](https://usu.instructure.com/courses/830547/assignments/5532644/){target="_blank"}  
+        - [ ] (for Fri) [6.3.p - Reading Check: Visualizing Data Distributions](https://usu.instructure.com/courses/830547/quizzes/1524431){target="_blank"}
+        - [ ] [Homework 1](https://usu.instructure.com/courses/830547/assignments/5532649){target="_blank"} [qmd template](../homework/_homework01.qmd){target="_blank"} [html](../homework/homework01.qmd){target="_blank"}
     class1: |
         - President's Day
     class2: |
-        - [6.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292944){target="_blank"}
+        - [6.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524472){target="_blank"}
         - Slides: [Dates and Times](../slides/16-dates-times.qmd){target="_blank"}
-        - [6.2.i - Activity: Dates and Times](https://usu.instructure.com/courses/819584/quizzes/1502123){target="_blank"} [quarto](../activity/_16-lubridate.qmd) [html](../activity/16-lubridate.qmd){target="_blank"}
+        - [6.2.i - Activity: Solving the Zodiac Murders](https://usu.instructure.com/courses/830547/quizzes/1524415){target="_blank"} [quarto](../activity/_16-lubridate.qmd) [html](../activity/16-lubridate.qmd){target="_blank"}
         - Extra Practice: Covid Time Series [quarto](../activity/_16-covid-time-series.qmd){target="_blank"} [html](../activity/16-covid-time-series.qmd) [solutions](../activity/16-covid-time-series-sol.qmd){target="_blank"}
     class3: |
-        - [6.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292945){target="_blank"}
+        - [6.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524442){target="_blank"}
         - Slides: [Visualizing Data Distributions](../slides/17-vis-dist.qmd){target="_blank"}
         - Demo: [Visualizing Data Distributions](../video-materials/17-visualizing-distributions.qmd){target="_blank"}
         - Additional Distribution Visualizations: [World Cappuccino Index](../slides/17-vis-dist-ex.qmd){target="_blank"}
-        - [6.3.i - Activity: Datasaurus](https://usu.instructure.com/courses/819584/quizzes/1462899){target="_blank"} [html](../activity/17-datasaurus.qmd){target="_blank"} [quarto template](../activity/_17-datasaurus.qmd){target="_blank"}
+        - [6.3.i - Activity: "Datasaurus"](https://usu.instructure.com/courses/830547/quizzes/1524457){target="_blank"} [html](../activity/17-datasaurus.qmd){target="_blank"} [quarto template](../activity/_17-datasaurus.qmd){target="_blank"}
 
     extra: |
         - [SC Ch 27 - Dates and Times](https://srvanderplas.github.io/stat-computing-r-python/part-wrangling/07-datetime.html){target="_blank"}
@@ -208,20 +208,20 @@ schedule:
         - [ ] (for Wed) [IDS I Ch 10 - Data Visualization in Practice](https://rafalab.dfci.harvard.edu/dsbook-part-1/dataviz/dataviz-in-practice.html){target="_blank"}
         - [ ] (for Fri) [IDS I Ch 9 - Data Visualization Principles](https://rafalab.dfci.harvard.edu/dsbook-part-1/dataviz/dataviz-principles.html){target="_blank"}
     prepare: |
-        - [ ] (for Mon) [Reading Check 7.1](https://usu.instructure.com/courses/819584/quizzes/1502604){target="_blank"}
-        - [ ] (for Wed) [Reading Check 7.2](https://usu.instructure.com/courses/819584/quizzes/1502606){target="_blank"}
-        - [ ] (for Fri) [Reading Check 7.3](https://usu.instructure.com/courses/819584/quizzes/1502605){target="_blank"}
+        - [ ] (for Mon) [7.1.p - Reading Check: ggplot2](https://usu.instructure.com/courses/830547/quizzes/1524394){target="_blank"}
+        - [ ] (for Wed) [7.2.p - Reading Check: Data Visualization in Practice](https://usu.instructure.com/courses/830547/quizzes/1524461){target="_blank"}
+        - [ ] (for Fri) [7.3.p - Reading Check: Data Visualization Principles](https://usu.instructure.com/courses/830547/quizzes/1524439){target="_blank"}
     class1: |
-        - [7.1.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292946){target="_blank"}
+        - [7.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524476){target="_blank"}
         - Slides: [Data Visualization with `ggplot2`](../slides/19-ggplot2.qmd){target="_blank"}
-        - [7.1.i - Activity: Introduction to `ggplot2`](https://usu.instructure.com/courses/819584/quizzes/1462912){target="_blank"} [qmd template](../activity/_19-ggplot2.qmd) [html](../activity/19-ggplot2.qmd)
+        - [7.1.i - Activity: Intro to ggplot I](https://usu.instructure.com/courses/830547/quizzes/1524433){target="_blank"} [qmd template](../activity/_19-ggplot2.qmd) [html](../activity/19-ggplot2.qmd)
     class2: |
-        - [7.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292947){target="_blank"}
+        - [7.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524420){target="_blank"}
         - Slides: [Advanced `ggplot2` and Data Vis Principles](../slides/20-adv-ggplot2.qmd){target="_blank"}
-        - [7.2.i - Activity: Advanced `ggplot2`](https://usu.instructure.com/courses/819584/quizzes/1462843) [qmd template](../activity/_20-ggplot2-adv.qmd), [html](../activity/20-ggplot2-adv.qmd), [solutions](../activity/20-ggplot2-adv-sol.qmd)
+        - [7.2.i - Activity: Intro to ggplot2 II](https://usu.instructure.com/courses/830547/quizzes/1524428) [qmd template](../activity/_20-ggplot2-adv.qmd), [html](../activity/20-ggplot2-adv.qmd), [solutions](../activity/20-ggplot2-adv-sol.qmd)
     class3: |
-        - [7.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292962){target="_blank"}
-        - [7.3.L - Lab: Effective Data Visualization](https://usu.instructure.com/courses/819584/modules/items/7952204){target="_blank"} [qmd template](../lab/_21-effective-data-vis.qmd){target="_blank"}, [html](../lab/21-effective-data-vis.qmd), [visual solutions](../lab/21-effective-data-vis-visual-sol.qmd)
+        - [7.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524414){target="_blank"}
+        - [7.3.L - Lab: Graphics](https://usu.instructure.com/courses/830547/assignments/5532645){target="_blank"} [qmd template](../lab/_21-effective-data-vis.qmd){target="_blank"}, [html](../lab/21-effective-data-vis.qmd), [visual solutions](../lab/21-effective-data-vis-visual-sol.qmd)
     extra: |
       This is my research area, so here's an info-dump from my textbook. 
       I'm happy to discuss data visualization at any point in office hours! 
@@ -242,21 +242,23 @@ schedule:
         - [ ] (for Wed) Think about how you might visualize your personal data collection using principles of good graphics.
         - [ ] (for Fri) [IDS 2, Ch 5 - Discrete Probability](https://rafalab.dfci.harvard.edu/dsbook-part-2/prob/discrete-probability.html){target="_blank"}
     prepare: |
-        - [ ] (for Mon) [Reading Check 8.1](https://usu.instructure.com/courses/819584/quizzes/1502607){target="_blank"}
-        - [ ] [Project Visualizations](https://usu.instructure.com/courses/819584/assignments/5290607){target="_blank"}. Follow the [Project Setup instructions](../homework/project-setup.qmd) first.
-        - [ ] (for Fri) [Reading Check 8.3](https://usu.instructure.com/courses/819584/quizzes/1502608){target="_blank"}
-        - Start looking at [Homework 2](https://usu.instructure.com/courses/819584/assignments/5290612){target="_blank"}, [qmd template](../homework/_homework02.qmd), [html](../homework/homework02.qmd), [visual solutions](../homework/homework02-visual-sol.qmd)
+        - [ ] (for Mon) [8.1.p - Reading Check: Numerical Summaries and Group Comparisons](https://usu.instructure.com/courses/830547/quizzes/1524413){target="_blank"}
+        - [ ] [PDC Project - Check In (2)](https://usu.instructure.com/courses/830547/quizzes/1524463){target="_blank"}
+        - [ ] (for Fri) [8.3.p - Reading Check: Discrete Probability](https://usu.instructure.com/courses/830547/quizzes/1524445){target="_blank"}
+        - Start looking at [Homework 2](https://usu.instructure.com/courses/830547/assignments/5290612){target="_blank"}, [qmd template](../homework/_homework02.qmd), [html](../homework/homework02.qmd), [visual solutions](../homework/homework02-visual-sol.qmd)
+        - [ ] (During March) [Get what you pay for!](https://usu.instructure.com/courses/830547/assignments/5290610/){target="_blank"} [qmd template](../demos/_get_what_you_pay_for_template.qmd)
     class1: |
-        - [8.1.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5292963){target="_blank"}
+        - [8.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524387){target="_blank"}
         - Slides: [Summary Statistics](../slides/22-summary-stats.qmd){target="_blank"}
-        - [8.1.i - Activity: Summary Statistics](https://usu.instructure.com/courses/819584/quizzes/1462889){target="_blank"}, [quarto](../activity/_22-summary-stats.qmd){target="_blank"}, [html](../activity/22-summary-stats.qmd){target="_blank"}
+        - [8.1.i - Activity: Summary Statistics](https://usu.instructure.com/courses/830547/quizzes/1524477){target="_blank"}, [quarto](../activity/_22-summary-stats.qmd){target="_blank"}, [html](../activity/22-summary-stats.qmd){target="_blank"}
     class2: |
-        - [8.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293065){target="_blank"}
+        - [8.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524408){target="_blank"}
+        - [8.2.i - In-Class Mid-semester Course Evaluation](https://usu.instructure.com/courses/830547/quizzes/1524440)        
         - Slides: [Visualizing Personal Data](../slides/23-vis-personal-data.qmd){target="_blank"}
     class3: |
-        - [8.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293066){target="_blank"}
+        - [8.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524447){target="_blank"}
         - Slides: [Discrete Probability](../slides/24-discrete-prob.qmd){target="_blank"}
-        - [8.3.i -Activity: Discrete Probability](https://usu.instructure.com/courses/819584/quizzes/1462850){targert="_blank"}, [quarto](../activity/_24-discrete-probability.qmd){target="_blank"}, [html](../activity/24-discrete-probability.qmd){target="_blank"}, [visual solutions](../activity/24-discrete-probability-sol.qmd){target="_blank"}
+        - [8.3.i - Activity: Discrete Probability](https://usu.instructure.com/courses/830547/quizzes/1524429){targert="_blank"}, [quarto](../activity/_24-discrete-probability.qmd){target="_blank"}, [html](../activity/24-discrete-probability.qmd){target="_blank"}, [visual solutions](../activity/24-discrete-probability-sol.qmd){target="_blank"}
 
   - week: 8.5
     name: Spring Break
@@ -271,22 +273,23 @@ schedule:
         - [ ] (for Mon) [IDS 2, Ch 6 - Continuous Probability](https://rafalab.dfci.harvard.edu/dsbook-part-2/prob/continuous-probability.html){target="_blank"}
         - [ ] (for Wed) [IDS 2, Ch 4 - Connecting Data and Probability](https://rafalab.dfci.harvard.edu/dsbook-part-2/prob/connecting-data-and-probability.html){target="_blank"}
     prepare: |
-        - [ ] (for Mon) [Reading Check 9.1](https://usu.instructure.com/courses/819584/quizzes/1502609){target="_blank"}
-        - [ ] (for Wed) [Reading Check 9.2](https://usu.instructure.com/courses/819584/quizzes/1504916){target="_blank"}
-        - [ ] Continue looking at [Homework 2](https://usu.instructure.com/courses/819584/assignments/5290612) [qmd template](../homework/_homework02.qmd) [html](../homework/homework02.qmd)
+        - [ ] (for Mon) [9.1.p - Reading Check: Continuous Probability](https://usu.instructure.com/courses/830547/quizzes/1524471){target="_blank"}
+        - [ ] (for Wed) [9.2.p - Reading Check: Connecting Data and Probability](https://usu.instructure.com/courses/830547/quizzes/1524458){target="_blank"}
+        - [ ] [Project Visualizations](https://usu.instructure.com/courses/830547/assignments/5290607){target="_blank"}. Follow the [Project Setup instructions](../homework/project-setup.qmd) first.
+        - [ ] Continue looking at [Homework 2](https://usu.instructure.com/courses/830547/assignments/5290612) [qmd template](../homework/_homework02.qmd) [html](../homework/homework02.qmd)
     class1: |
-        - [9.1.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293067){target="_blank"}
+        - [9.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524390){target="_blank"}
         - Slides: [Continuous Probability](../slides/25-cts-prob.qmd){target="_blank"}
-        - [Activity 9.1.i Continuous Probability](https://usu.instructure.com/courses/819584/quizzes/1462841){target="_blank"}, [qmd template](../activity/_25-continuous-probability.qmd){target="_blank"}, [html](../activity/25-continuous-probability.qmd){target="_blank"}
+        - [9.1.i - Activity: Continuous Probability](https://usu.instructure.com/courses/830547/quizzes/1524444){target="_blank"}, [qmd template](../activity/_25-continuous-probability.qmd){target="_blank"}, [html](../activity/25-continuous-probability.qmd){target="_blank"}
     class2: |
-        - [9.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293068){target="_blank"}
+        - [9.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524403){target="_blank"}
         - Slides: [Connecting Data and Probability](../slides/26-data-prob.qmd){target="_blank"}
-        - [9.2.i - Activity: Experimental Design](https://usu.instructure.com/courses/819584/quizzes/1504937/){target="_blank"} [quarto](../activity/_26-experimental-design.qmd){target="_blank"}, [html](../activity/26-experimental-design.qmd){target="_blank"}
+        - [9.2.i - Activity: IgNobel Experimental Design](https://usu.instructure.com/courses/830547/quizzes/1524475){target="_blank"} [quarto](../activity/_26-experimental-design.qmd){target="_blank"}, [html](../activity/26-experimental-design.qmd){target="_blank"}
     class3: |
-        - [9.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293102){target="_blank"}
-        - [9.3.L - Lab: Probability](https://usu.instructure.com/courses/819584/quizzes/1504998){target="_blank"} [quarto template](../lab/_27-probability.qmd){target="_blank"}, [html](../lab/27-probability.qmd){target="_blank"}
+        - [9.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524391){target="_blank"}
+        - [9.3.L - Lab: Probability](https://usu.instructure.com/courses/830547/quizzes/1524412){target="_blank"} [quarto template](../lab/_27-probability.qmd){target="_blank"}, [html](../lab/27-probability.qmd){target="_blank"}
     extra: |
-        - [Homework 2](https://usu.instructure.com/courses/819584/assignments/5290612){target="_blank"}, [qmd template](../homework/_homework02.qmd), [html](../homework/homework02.qmd), [visual solutions](../homework/homework02-visual-sol.qmd)
+        - [Homework 2](https://usu.instructure.com/courses/830547/assignments/5290612){target="_blank"}, [qmd template](../homework/_homework02.qmd), [html](../homework/homework02.qmd), [visual solutions](../homework/homework02-visual-sol.qmd)
         
   - week: 10
     name: Random Variables
@@ -296,19 +299,19 @@ schedule:
         - [ ] (for Mon) [IDS 2 Ch 7 - Random Variables](https://rafalab.dfci.harvard.edu/dsbook-part-2/prob/random-variables.html){target="_blank"}
         - [ ] (for Fri) [IDS 2 Intro to Statistical Inference](https://rafalab.dfci.harvard.edu/dsbook-part-2/inference/intro-inference.html){target="_blank"}
     prepare: |
-        - [ ] (for Mon) [Reading Check 10.1](https://usu.instructure.com/courses/819584/quizzes/1505508){target="_blank"}
-        - [ ] (for Fri) [Reading Check 10.3](https://usu.instructure.com/courses/819584/quizzes/1505546){target="_blank"}
-        - [ ] [Homework 2](https://usu.instructure.com/courses/819584/assignments/5290612){target="_blank"}, [qmd template](../homework/_homework02.qmd), [html](../homework/homework02.qmd), [visual solutions](../homework/homework02-visual-sol.qmd)
+        - [ ] (for Mon) [10.1.p - Reading Check: Random Variables](https://usu.instructure.com/courses/830547/quizzes/1524430){target="_blank"}
+        - [ ] (for Fri) [10.3.p - Reading Check: Statistical Inference](https://usu.instructure.com/courses/830547/quizzes/1524422){target="_blank"}
+        - [ ] [Homework 2](https://usu.instructure.com/courses/830547/assignments/5532650){target="_blank"}, [qmd template](../homework/_homework02.qmd), [html](../homework/homework02.qmd), [visual solutions](../homework/homework02-visual-sol.qmd)
     class1: |
-        - [10.1.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293103){target="_blank"}
+        - [10.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524424){target="_blank"}
         - [Random Variables](../slides/28-rv.qmd){target="_blank"}
     class2: |
-        - [10.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293124/){target="_blank"}
+        - [10.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532621/){target="_blank"}
         - [Random Variables](../slides/28-rv.qmd){target="_blank"}
-        - [10.2.i - Activity: Random Variables](https://usu.instructure.com/courses/819584/quizzes/1462908){target="_blank"} [quarto template](../activity/_29-rv.qmd){target="_blank"}, [html](../activity/29-rv.qmd){target="_blank"}
+        - [10.2.i - Activity: Random Variables](https://usu.instructure.com/courses/830547/quizzes/1524399){target="_blank"} [quarto template](../activity/_29-rv.qmd){target="_blank"}, [html](../activity/29-rv.qmd){target="_blank"}
     class3: |
-        - [10.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293125/){target="_blank"}
-        - [10.3.L - Lab: Random Variables](https://usu.instructure.com/courses/819584/quizzes/1505545) [quarto template](../lab/_30-rv.qmd){target="_blank"}, [HTML](../lab/30-rv.qmd){target="_blank"}
+        - [10.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532622/){target="_blank"}
+        - [10.3.L - Lab: Random Variables](https://usu.instructure.com/courses/830547/quizzes/1524425) [quarto template](../lab/_30-rv.qmd){target="_blank"}, [HTML](../lab/30-rv.qmd){target="_blank"}
     
   - week: 11
     name: Parameters and Estimates
@@ -319,24 +322,24 @@ schedule:
         - [ ] (for Wed) [IDS 2 Ch 8 - Sampling Models and the Central Limit Theorem](https://rafalab.dfci.harvard.edu/dsbook-part-2/prob/sampling-models-and-clt.html){target="_blank"}
         - [ ] (for Fri) [IDS 2 Ch 13 - Hypothesis Testing](https://rafalab.dfci.harvard.edu/dsbook-part-2/inference/hypothesis-testing.html){target="_blank"} and review [IDS 2 Ch 9.4 - Confidence Intervals](https://rafalab.dfci.harvard.edu/dsbook-part-2/inference/estimates-confidence-intervals.html#confidence-intervals){target="_blank"}
     prepare: |
-        - [ ] (for Mon) [Reading Check 11.1 - Parameters and Estimates](https://usu.instructure.com/courses/819584/quizzes/1506119){target="_blank"}
-        - [ ] (for Wed) [Reading Check 11.2 - Central Limit Theorem](https://usu.instructure.com/courses/819584/modules/items/7666842){target="_blank"}
-        - [ ] (for Fri) [Reading Check 11.3 - Hypothesis Testing](https://usu.instructure.com/courses/819584/modules/items/7666847){target="_blank"}
-        - Start Looking At [Homework 3](https://usu.instructure.com/courses/819584/assignments/5290613){target="_blank"}, [qmd template](../homework/_homework03.qmd), [html](../homework/homework03.qmd), [visual solutions](../homework/homework03-visual-sol.qmd)
+        - [ ] (for Mon) [11.1.p - Reading Check: Estimates and Confidence Intervals](https://usu.instructure.com/courses/830547/quizzes/1524421){target="_blank"}
+        - [ ] (for Wed) [11.2.p - Reading Check: Central Limit Theorem](https://usu.instructure.com/courses/830547/quizzes/1524388){target="_blank"}
+        - [ ] (Thurs) [PDC Project Spreadsheet Draft](https://usu.instructure.com/courses/830547/assignments/5532662){target="_blank"}
+        - [ ] (for Fri) [11.3.p - Reading Check: Confidence Intervals and Hypothesis Testing](https://usu.instructure.com/courses/830547/quizzes/1524418){target="_blank"}
+        - Start Looking At [Homework 3](https://usu.instructure.com/courses/830547/assignments/5532651){target="_blank"}, [qmd template](../homework/_homework03.qmd), [html](../homework/homework03.qmd), [visual solutions](../homework/homework03-visual-sol.qmd)
     class1: |
-        - [11.1.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293126/){target="_blank"}
+        - [11.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532623/){target="_blank"}
         - [Parameters and Estimates](../slides/31-param-est.qmd){target="_blank"}
-        - [11.1.i Activity - Parameters and Estimates](https://usu.instructure.com/courses/819584/quizzes/1462862){target="_blank"} [quarto template](../activity/_31-parameters-estimates.qmd){target="_blank"}, [html](../activity/31-parameters-estimates.qmd){target="_blank"}
+        - [11.1.i - Activity: Parameters and Estimates](https://usu.instructure.com/courses/830547/quizzes/1524411){target="_blank"} [quarto template](../activity/_31-parameters-estimates.qmd){target="_blank"}, [html](../activity/31-parameters-estimates.qmd){target="_blank"}
     class2: |
-        - [11.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293127/){target="_blank"}
+        - [11.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532624/){target="_blank"}
         - [Central Limit Theorem](../slides/32-clt.qmd){target="_blank"}
-        - [11.2.i Activity - Central Limit Theorem](https://usu.instructure.com/courses/819584/modules/items/7666844){target="_blank"} [quarto template](../activity/_32-clt.qmd){target="_blank"}, [html](../activity/32-clt.qmd)
+        - [11.2.i - Activity: Central Limit Theorem](https://usu.instructure.com/courses/830547/quizzes/1524448){target="_blank"} [quarto template](../activity/_32-clt.qmd){target="_blank"}, [html](../activity/32-clt.qmd)
     class3: |
-        - [11.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293128/){target="_blank"}
+        - [11.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532625/){target="_blank"}
         - [Hypothesis Testing](../slides/33-hypothesis.qmd)
-        - [11.3.i Activity - Confidence Intervals](https://usu.instructure.com/courses/819584/quizzes/1462839){target="_blank"} [quarto template](../activity/_33-confidence-intervals.qmd){target="_blank"}, [html](../activity/33-confidence-intervals.qmd){target="_blank"}
+        - [11.3.i - Activity: Confidence Intervals](https://usu.instructure.com/courses/830547/quizzes/1524393){target="_blank"} [quarto template](../activity/_33-confidence-intervals.qmd){target="_blank"}, [html](../activity/33-confidence-intervals.qmd){target="_blank"}
     extra: |
-        - Start Looking at [Homework 3](https://usu.instructure.com/courses/819584/assignments/5290613){target="_blank"}, [qmd template](../homework/_homework03.qmd){target="_blank"}, [html](../homework/homework03.qmd){target="_blank"}, [visual solutions](../homework/homework03-visual-sol.qmd){target="_blank"}
         - [Population and Estimated Parameters, Clearly Explained](https://www.youtube.com/watch?v=vikkiwjQqfU){target="_blank"} - Josh Starmer
         - [Parameter Estimation and Fitting Distributions](https://www.youtube.com/watch?v=7XVA2JRzYoE){target="_blank"} - Steve Brunton
         - [Confidence Interval and Hypothesis Testing](https://youtu.be/QD6CZBFEog0){target="_blank"} - Simplilearn Statistics Tutorial for Beginners
@@ -345,19 +348,20 @@ schedule:
     name: Statistical Inference
     start: 2027-04-05
     end: 2027-04-11
+    prepare: |
+        - [ ] (Thurs) [PDC Project Statistical Tests Draft](https://usu.instructure.com/courses/830547/assignments/5532640){target="_blank"}
     class1: |
-        - [12.1.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293129/){target="_blank"}
+        - [12.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532626/){target="_blank"}
         - [Last week's slides](../slides/33-hypothesis.qmd){target="_blank"}
-        - [12.1.i Activity - Confidence Intervals and Hypothesis Testing](https://usu.instructure.com/courses/819584/quizzes/1507480){target="_blank"} [quarto template](../activity/_34-hypothesis-testing.qmd){target="_blank"}, [html](../activity/34-hypothesis-testing.qmd){target="_blank"}
+        - [12.1.i - Activity: Confidence Intervals and Hypothesis Testing](https://usu.instructure.com/courses/830547/quizzes/1524456){target="_blank"} [quarto template](../activity/_34-hypothesis-testing.qmd){target="_blank"}, [html](../activity/34-hypothesis-testing.qmd){target="_blank"}
     class2: |
-        - [12.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293132/){target="_blank"}
+        - [12.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532628/){target="_blank"}
         - Project Work Day: Inference and Statistical Tests [sample data CSV](../homework/sample-project-data.csv), [sample analysis code](../homework/project-code-demo.R)
     class3: |
-        - [12.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293131/){target="_blank"}
-        - [12.3.L Lab: Statistical Inference](https://usu.instructure.com/courses/819584/assignments/5465506){target="_blank"} [quarto template](../lab/_35-inference.qmd){target="_blank"}, [html preview](../lab/35-inference.qmd){target="_blank"}
+        - [12.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532629/){target="_blank"}
+        - [12.3.L Lab: Statistical Inference](https://usu.instructure.com/courses/830547/assignments/5465506){target="_blank"} [quarto template](../lab/_35-inference.qmd){target="_blank"}, [html preview](../lab/35-inference.qmd){target="_blank"}
     extra: |
-        - [Homework 3](https://usu.instructure.com/courses/819584/assignments/5290613){target="_blank"}, [qmd template](../homework/_homework03.qmd){target="_blank"}, [html](../homework/homework03.qmd){target="_blank"}, [visual solutions](../homework/homework03-visual-sol.qmd){target="_blank"}
-        
+        - [Homework 3](https://usu.instructure.com/courses/830547/assignments/5532651)        
   - week: 13
     name: Regression
     start: 2027-04-12
@@ -368,23 +372,23 @@ schedule:
         - [ ] (for Wed) [IDS 2 Ch 16 - The Linear Model Framework](https://rafalab.dfci.harvard.edu/dsbook-part-2/linear-models/linear-model-framework.html){target="_blank"}
         - [ ] (for Fri) [IDS 2 Ch 20 - Multivariable Regression](https://rafalab.dfci.harvard.edu/dsbook-part-2/linear-models/multivariable-regression.html){target="_blank"}
     prepare: |        
-        - [ ] (for Mon) [Check 13.1.p - Make sure you have R 4.6.x](https://usu.instructure.com/courses/819584/quizzes/1511895){target="_blank"}
-        - [ ] [Spreadsheet: Data Collection Project](https://usu.instructure.com/courses/819584/assignments/5290630){target="_blank"}
-        - [ ] (for Wed) [14.1.p Reading Check - Intro to Regression](https://usu.instructure.com/courses/819584/quizzes/1462854){}
-        - [ ] (for Fri) [14.2.p Reading Check - Linear Models & Multivariable Regression](){target="_blank"}
-        - [ ] [Homework 3](https://usu.instructure.com/courses/819584/assignments/5290613){target="_blank"}, [qmd template](../homework/_homework03.qmd), [html](../homework/homework03.qmd), [visual solutions](../homework/homework03-visual-sol.qmd)
-        - Start working on [Homework 4](https://usu.instructure.com/courses/819584/assignments/5290614){target="_blank"}, [qmd template](../homework/_homework04.qmd), [html](../homework/homework04.qmd), [visual solutions](../homework/homework04-visual-sol.qmd)
+        - [ ] (for Mon) [13.1.p - Prepare: Ensure RTools is Installed](https://usu.instructure.com/courses/830547/quizzes/1524416){target="_blank"}
+        - [ ] (for Wed) [13.1.p - Reading Check: Intro to Regression](https://usu.instructure.com/courses/830547/quizzes/1524455)
+        - [ ] [PDC Project Report Draft Submission](https://usu.instructure.com/courses/830547/assignments/5532646)
+        - [ ] (for Fri) [13.3.p - Reading Check: Multivariate Regression](https://usu.instructure.com/courses/830547/quizzes/1524406){target="_blank"}
+        - [ ] [Homework 3](https://usu.instructure.com/courses/830547/assignments/5532651){target="_blank"}, [qmd template](../homework/_homework03.qmd), [html](../homework/homework03.qmd), [visual solutions](../homework/homework03-visual-sol.qmd)
+        - Start working on [Homework 4](https://usu.instructure.com/courses/830547/assignments/5532652){target="_blank"}, [qmd template](../homework/_homework04.qmd), [html](../homework/homework04.qmd), [visual solutions](../homework/homework04-visual-sol.qmd)
     class1: |
-        - [13.1.a - Attendance Quiz 11/23](https://usu.instructure.com/courses/819584/assignments/5293133/){target="_blank"}
-        - [13.1.i - Activity: Regression By Hand](https://usu.instructure.com/courses/819584/assignments/5484701){target="_blank"} [qmd template](../activity/_37-regression-by-hand.qmd){target="_blank"}, [html](../activity/37-regression-by-hand.qmd){target="_blank"}, [Shiny code](../code/regression/app.R)
+        - [13.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532630/){target="_blank"}
+        - [13.1.i - Activity: Regression By Hand](https://usu.instructure.com/courses/830547/assignments/5484701){target="_blank"} [qmd template](../activity/_37-regression-by-hand.qmd){target="_blank"}, [html](../activity/37-regression-by-hand.qmd){target="_blank"}, [Shiny code](../code/regression/app.R)
     class2: |
-        - [13.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293135/){target="_blank"}
+        - [13.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532632/){target="_blank"}
         - [Linear Models](../slides/40-linear-models.qmd){target="_blank"}
-        - [13.2.i Activity: Intro to Regression](https://usu.instructure.com/courses/819584/quizzes/1462872){target="_blank"} [quarto template](../activity/_40-intro-regression.qmd){target="_blank"}, [html](../activity/40-intro-regression.qmd){target="_blank"}
+        - [13.2.i - Activity: Intro to Regression](https://usu.instructure.com/courses/830547/quizzes/1524450){target="_blank"} [quarto template](../activity/_40-intro-regression.qmd){target="_blank"}, [html](../activity/40-intro-regression.qmd){target="_blank"}
     class3: |
-        - [13.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293134/){target="_blank"}
+        - [13.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532633/){target="_blank"}
         - [Multivariate Regression](../slides/41-multivariate.qmd){target="_blank"}
-        - [13.3.i Activity: Regression II](https://usu.instructure.com/courses/819584/quizzes/1462838){target="_blank"} [quarto template](../activity/_41-regression2.qmd){target="_blank"}, [html](../activity/41-regression2.qmd){target="_blank"}
+        - [13.3.i - Activity: Linear Regression II](https://usu.instructure.com/courses/830547/quizzes/1524465){target="_blank"} [quarto template](../activity/_41-regression2.qmd){target="_blank"}, [html](../activity/41-regression2.qmd){target="_blank"}
 
         
   - week: 14
@@ -395,25 +399,29 @@ schedule:
         - [ ] (for Mon) [IDS 2 Ch 15 - Regression](https://rafalab.dfci.harvard.edu/dsbook-part-2/linear-models/regression.html){target="_blank"}  
         - [ ] (for Mon) [Tidyverse code for IDS 2 Ch 15](../video-materials/37-regression.qmd){target="_blank"}
     prepare: |
-        - [Homework 4](https://usu.instructure.com/courses/819584/assignments/5290614){target="_blank"}, [qmd template](../homework/_homework04.qmd), [html](../homework/homework04.qmd), [visual solutions](../homework/homework04-visual-sol.qmd)
+        - [Homework 4](https://usu.instructure.com/courses/830547/assignments/5532652){target="_blank"}, [qmd template](../homework/_homework04.qmd), [html](../homework/homework04.qmd), [visual solutions](../homework/homework04-visual-sol.qmd)
     class1: |
-        - [14.1.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293136/){target="_blank"}
-        - [14.1.L - Lab: Regression](https://usu.instructure.com/courses/819584/assignments/5458707) [quarto template](../lab/_42-regression.qmd){target="_blank"}, [regression data](../lab/regression_ahab.csv), [html](../lab/42-regression.qmd){target="_blank"}
+        - [14.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532635/){target="_blank"}
+        - [14.1.L - Lab: Regression](https://usu.instructure.com/courses/830547/assignments/5532634){target="_blank"} [quarto template](../lab/_42-regression.qmd){target="_blank"}, [regression data](../lab/regression_ahab.csv), [html](../lab/42-regression.qmd){target="_blank"}
     class2: |
-        - [Project Presentation Expectations](../slides/43-project-expectations.qmd)
-        - [14.2.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293137/){target="_blank"}
-        - Project Meetings -- Attendance is Required!
+        - [Project Presentation Expectations](../slides/43-project-expectations.qmd){target="_blank"}
+        - [14.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532636/){target="_blank"}
+        - [PDC Project Peer Review (CLASS ATTENDANCE REQUIRED)](https://usu.instructure.com/courses/830547/assignments/5532620){target="_blank"}
     class3: |
-        - [14.3.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293139/){target="_blank"}
-        - Project Meetings -- Attendance is Required!
+        - [14.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532637/){target="_blank"}
+        - [PDC Project Peer Review (CLASS ATTENDANCE REQUIRED)](https://usu.instructure.com/courses/830547/assignments/5532620){target="_blank"}
         
   - week: 15
     name: Wrapping Up
     start: 2027-04-26
     end: 2027-04-27
+    prepare: |
+        - [ ] (Tues) [Homework 4](https://usu.instructure.com/courses/830547/assignments/5532652){target="_blank"}
+        - [ ] (Tues) [PDC Project Report (Final Draft)](https://usu.instructure.com/courses/830547/assignments/5532647){target="_blank"}
+        - [ ] (Tues) [PDC Project Presentation Slide](https://usu.instructure.com/courses/830547/assignments/5532656){target="_blank"}
     class1: |
-        - [15.1.a - Attendance Quiz](https://usu.instructure.com/courses/819584/assignments/5293139/){target="_blank"}
-        - Project Meetings -- Attendance is Required!
+        - [15.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532638/){target="_blank"}
+        - [PDC Project Peer Review (CLASS ATTENDANCE REQUIRED)](https://usu.instructure.com/courses/830547/assignments/5532620){target="_blank"}
 
   - week: 16
     name: Finals Week
