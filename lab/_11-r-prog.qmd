@@ -23,7 +23,9 @@ lower_case <- c("a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
 
 upper_case <- c("A", "B", "C", "D", "E", "F", "G", "H" "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z")
 
-punctuation <- c(".", ",", "!", "?", "'", """, "(", ")", " ", "-", ";", ":")
+punctuation <- c(".", ",", "!", "?", "'", """, "(", ")", " ", "-", ";", ":", "\n", "=", "/")
+
+numbers <- as.character(0:9)
 
 ```
 
@@ -31,7 +33,7 @@ punctuation <- c(".", ",", "!", "?", "'", """, "(", ")", " ", "-", ";", ":")
 
 ```{r}
 
-my_symbols <- cbind(lower_case, upper_case, punctuation)
+my_symbols <- cbind(lower_case, upper_case, punctuation, numbers)
 
 ```
 
@@ -89,12 +91,12 @@ By altering this top secret set of numbers, you will be able to create a message
 12. Round all numbers to the nearest whole number.
 13. Replace all instances of the number 39 with 20.
 
-**Checkpoint:** Headquarters has informed you that your final message should have 344 even numbers.
+**Checkpoint:** Headquarters has informed you that your final message should have 611 even numbers.
 
 
 ## Part 3: The secret message!
 
 Use your final vector of numbers as indices for my_symbols to discover the final message!  
-Google the first line of this message, if you do not recognize it, to see what it is.
+Paste the last line of this message into your browser address bar, if you do not recognize it, to see what it is.
 
 Paste the message in the Canvas quiz for this assignment, and upload this file (save first!). 
