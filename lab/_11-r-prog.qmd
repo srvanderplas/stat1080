@@ -100,3 +100,9 @@ Use your final vector of numbers as indices for my_symbols to discover the final
 Paste the last line of this message into your browser address bar, if you do not recognize it, to see what it is.
 
 Paste the message in the Canvas quiz for this assignment, and upload this file (save first!). 
+
+
+# AI Use Disclosure
+
+If you used AI to help you debug, add your prompts here, along with the AI model, and other information required by the syllabus. You can use `##` headings to separate different prompts - just put `## Title` on a new line, change Title to a description of what you were trying to accomplish, and then paste your prompts and AI responses in below the heading. 
+

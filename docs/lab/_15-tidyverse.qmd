@@ -72,7 +72,7 @@ First, we declare our package dependencies and load the data.
 #| warning: false
 library(tidyverse)
 
-colleges <- read_csv("https://raw.githubusercontent.com/srvanderplas/stat1080/lab/colleges.csv")
+colleges <- read_csv("https://raw.githubusercontent.com/srvanderplas/stat1080/refs/heads/main/lab/colleges.csv")
 ```
 
 
@@ -104,7 +104,7 @@ Drop the schools that are private and for-profit (category 3).
 
 ```{r}
 #| error: true
-colleges_clean <- colleges_clean %>%
+colleges_clean <- colleges_clean |>
   filter(CONTROL == 1, CONTROL == 2) 
 ```
 
@@ -112,7 +112,7 @@ Adjust the appropriate variables to be numeric.
 
 ```{r}
 #| error: true
-colleges_clean <- colleges_clean %>%
+colleges_clean <- colleges_clean |>
   mutate(
     TUITIONFEE_IN = numeric(TUITIONFEE_IN),
     TUITIONFEE_OUT = numeric(TUITIONFEE_OUT),
@@ -125,7 +125,7 @@ Adjust the appropriate variables to be factors.
 
 ```{r}
 #| error: true
-colleges_clean %>% mutate(
+colleges_clean |> mutate(
     CONTROL = as.factor(CONTROL),
     REGION = as.factor(REGION)
 )
@@ -134,7 +134,7 @@ colleges_clean %>% mutate(
 Create a new variable called TUITION_DIFF which contains the difference between in and out of state costs.
 
 ```{r, eval = FALSE}
-colleges_clean <- colleges_clean %>% 
+colleges_clean <- colleges_clean |> 
     TUITION_DIFF = TUITIONFEE_OUT - TUITIONFEE_IN
 ```
 
@@ -144,7 +144,7 @@ Drop all the rows with missing data.
 
 ```{r}
 #| error: true
-colleges_clean <- colleges_clean %>% drop.na()
+colleges_clean <- colleges_clean |> drop.na()
 ```
 
 
@@ -153,16 +153,16 @@ Lastly, notice that each of these steps started with
 
 ```{r}
 #| error: true
-colleges_clean <- colleges_clean %>% ...
+colleges_clean <- colleges_clean |> ...
 ```
 
 That is pretty redundant!  Instead, we could perform all these tasks as one long "pipeline".  Combine your (fixed) code chunks into a single chunk that cleans the data.
 
 ```{r}
 #| error: true
-colleges_clean <- colleges %>%
-  select(INSTNM, CITY, STABBR, ZIP, CONTROL, ADM_RATE, SAT_AVG, TUITIONFEE_IN, TUITIONFEE_OUT, UGDS, REGION) %>%
-  filter(CONTROL != 3) %>%
+colleges_clean <- colleges |>
+  select(INSTNM, CITY, STABBR, ZIP, CONTROL, ADM_RATE, SAT_AVG, TUITIONFEE_IN, TUITIONFEE_OUT, UGDS, REGION) |>
+  filter(CONTROL != 3) |>
   mutate(
     TUITIONFEE_IN = as.numeric(TUITIONFEE_IN),
     TUITIONFEE_OUT = as.numeric(TUITIONFEE_OUT),
@@ -171,7 +171,7 @@ colleges_clean <- colleges %>%
     CONTROL = as.factor(CONTROL),
     TUITION_DIFF = TUITIONFEE_OUT - TUITIONFEE_IN,
     REGION = as.factor(REGION)
-    ) %>%
+    ) |>
     drop_na()
 ```
 
@@ -202,20 +202,27 @@ Clues:
 
 ```{r}
 #| error: true
-colleges_clean %>%
-  filter(REGION == 1,
-         ADM_RATE < 0.4789,
-         TUITION_DIFF == 0) %>%
+colleges_clean |>
+  # Criteria 1
+  filter(REGION == ##...##) |>
+  # Criteria 2
+  filter(ADM_RATE < quantile(ADM_RATE, ##...##)) |>
+  # Criteria 3
+  filter(TUITION_DIFF == ##...##) |>
+  # Criteria 4
+  mutate(SAT_even = SAT_AVG %% 2 == 0) |>
+  filter(##...##) |> # Get only odd SAT scores
+  # Criteria 5
+  filter(CITY != ##...##) |>
+  filter(STABBR != ##...##) |>
+  # Criteria 6
   mutate(
-    SAT_even = SAT_AVG %% 2 != 0
-  ) %>%
-  filter(SAT_even,
-         CITY != "Boston",
-         STABBR != "NH") %>%
-  mutate(
-    app = as.numeric(UGDS)/4/ADM_RATE
-  ) %>%
-  filter(app > 3000)
+    freshmen = as.numeric(UGDS)/4,
+    app = freshmen/ADM_RATE
+  ) |>
+  filter(app > 3000) |>
+  # Criteria 7
+  filter(TUITIONFEE_IN==##...##)
 ```
 
 What college will Epheila attend? Submit your answer in the Canvas quiz and upload this qmd file (save first!). 
