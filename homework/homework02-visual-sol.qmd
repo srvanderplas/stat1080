@@ -1,30 +1,36 @@
 ---
 title: "Homework 2 - STAT 1080"
-author: "(Put Name Here)"
+author: "Firstname Lastname"
 editor: source
 format: 
   html:
     self-contained: true
 execute:
-  echo: false   # show code by default
+  echo: true   # show code by default
   warning: false
   message: false
 ---
+
+```{r}
+if (!"pak" %in% installed.packages()) {
+  install.packages("pak")
+  library(pak)
+}
+if (!"stat1080r" %in% installed.packages()) {
+  pak::pak("beanb2/stat1080r")
+}
+if (!"tidyverse" %in% installed.packages()) {
+  pak::pak("tidyverse")
+}
+library(stat1080r)
+library(tidyverse)
+```
 
 ## Introduction 
 
 This assignment will give you experience visualizing and interpreting numerical information.
 You won’t need to bring in your own datasets — everything you need comes from R packages. 
 Homework datasets and solutions are included in the `stat1080r` course package, so make sure you have the latest version installed before you begin. 
-
-```{r}
-#| eval: false
-# You can run this code to install the pak package, and then
-# use pak to install the stat1080r package from github.
-install.packages("pak")
-pak::pak("https://github.com/beanb2/stat1080r")
-```
-
 
 You’ll complete this file by finishing the code and filling in the answer prompts. 
 Replace each `#...#` with the code needed to answer the question. 
@@ -43,13 +49,9 @@ There are 3 problems in this assignment (each with several parts), worth a total
 We will be using the same cereals dataset that we used in Homework 1. 
 
 ```{r}
-library(tidyverse)
-library(stat1080r)
-
 head(cereal)
 glimpse(cereal)
 ```
-
 ##  Part a (2 points)
 
 First, remove the rows that contain missing (i.e., `NA`) values for `Sugars` using the `filter()` function with a tidyverse pipe (i.e., `|>`). 

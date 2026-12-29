@@ -1,14 +1,31 @@
 ---
-title: "Homework 3 Visual Solutions"
+title: "Homework 3 - STAT 1080"
+author: "Firstname Lastname"
 editor: source
 format: 
   html:
     self-contained: true
 execute:
-  echo: false
+  echo: true   # show code by default
   warning: false
   message: false
 ---
+
+```{r}
+if (!"pak" %in% installed.packages()) {
+  install.packages("pak")
+  library(pak)
+}
+if (!"stat1080r" %in% installed.packages()) {
+  pak::pak("beanb2/stat1080r")
+}
+if (!"tidyverse" %in% installed.packages()) {
+  pak::pak("tidyverse")
+}
+library(stat1080r)
+library(tidyverse)
+```
+
 
 This assignment is intended to give you experience programming and analyzing random variables in R and using those random variables to conduct statistical inference. 
 You won’t need to bring in your own datasets—everything you need comes from R packages. 
@@ -23,7 +40,8 @@ Be sure it successfully renders to HTML with all your answers showing.
 Also remember to run `lintr` on your assignment so that you don't lose points for style.
 
 There are 3 problems in this assignment (each with several parts), worth a total of 80 points.
-Don’t forget to check the style guidelines at the end before submitting. Note that you must use the "modern" pipe command `|>` in your code. 
+Don’t forget to check the style guidelines at the end before submitting. 
+Note that you must use the "modern" pipe command `|>` in your code. 
 Please avoid the use of the old `%>%` in your code which will result in a loss of points.
 
 # Problem 1 (15 points)
@@ -33,9 +51,6 @@ Our goal in this problem is to identify the mistake in the dataset using summary
 For this, we will compare summary statistics from the `cereal` and `cereal_infected` datasets. 
 
 ```{r}
-library(tidyverse)
-library(stat1080r)
-
 head(cereal_infected)
 glimpse(cereal_infected)
 ```

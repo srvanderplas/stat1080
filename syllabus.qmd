@@ -183,7 +183,7 @@ Access is free for the first 25 compute hours.
 However, if your compute hours exceed the free allotment, you may need to upgrade to a student account for $5/month.
 I recommend waiting to upgrade your account until you absolutely have to. 
 
-**It will not be feasible to complete the programming assignments in this class on your phone.**
+**It will not be feasible to complete this class's assignments on your phone.**
 
 If your equipment breaks unexpectedly during the semester, contact the [IT service desk](https://it.usu.edu/service-desk) for help. [Loaner laptops](https://asklibrary.usu.edu/faq/382124) may be available for short or long term use; you can then use the chromebook/tablet instructions to access RStudio in a browser until your device is fixed. 
 
@@ -208,6 +208,7 @@ tmp <- scheduletbl[,c(1:3,5)] |>
   mutate(`Important Dates` = str_replace(`Important Dates`, "NA", "")) |>
   arrange(weeksort) |>
   select(-weeksort) |>
+  rename(Wk = Week) |>
   knitr::kable()
 ```
 

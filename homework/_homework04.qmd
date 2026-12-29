@@ -1,6 +1,6 @@
 ---
 title: "Homework 4 - STAT 1080"
-author: "(Put Name Here)"
+author: "Firstname Lastname"
 editor: source
 format: 
   html:
@@ -10,6 +10,26 @@ execute:
   warning: false
   message: false
 ---
+
+```{r}
+if (!"pak" %in% installed.packages()) {
+  install.packages("pak")
+  library(pak)
+}
+if (!"stat1080r" %in% installed.packages()) {
+  pak::pak("beanb2/stat1080r")
+}
+if (!"tidyverse" %in% installed.packages()) {
+  pak::pak("tidyverse")
+}
+if (!"broom" %in% installed.packages()) {
+  pak::pak("broom")
+}
+library(stat1080r)
+library(tidyverse)
+library(broom) # for the tidy function
+```
+
 
 This assignment is intended to give you experience with linear regression. 
 You won’t need to bring in your own datasets—everything you need comes from R packages. 
@@ -39,10 +59,6 @@ You can check out the data documentation using `?housing_hawkes` in R.
 The dataset includes real estate prices from 270 house/condo listings in Mount Pleasant, South Carolina in the year 2017. 
 
 ```{r}
-library(tidyverse)
-library(broom) # for the tidy function
-library(stat1080r)
-
 head(housing_hawkes)
 ```
 
@@ -398,8 +414,10 @@ If the answers do not show up the way you want them, check your markdown formatt
     - [ ] Addins -> Style active file
     - [ ] Addins -> Lint current file
     - [ ] Address any issues that the lint command raises
+    - [ ] Run the `styler` addon to style/format the file
+    - [ ] Run the `lintr` style checks again. It is acceptable to have commented code notes.
 
-- [ ] Render your file again, to check that the `styler` and `lintr` addons didn't mess up any formatting. 
+- [ ] Render your file again, to check that the `styler` and `lintr` addons didn't mess up any formatting and to ensure that your file still renders.
 
 - [ ] Upload your **qmd** file (NOT the html file) to Canvas
 

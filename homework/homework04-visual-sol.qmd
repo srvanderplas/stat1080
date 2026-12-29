@@ -1,15 +1,35 @@
 ---
-title: "Homework 4 - Visual Solutions"
-author: "(Put Name Here)"
+title: "Homework 4 - STAT 1080"
+author: "Firstname Lastname"
 editor: source
 format: 
   html:
     self-contained: true
 execute:
-  echo: false   # show code by default
+  echo: true   # show code by default
   warning: false
   message: false
 ---
+
+```{r}
+if (!"pak" %in% installed.packages()) {
+  install.packages("pak")
+  library(pak)
+}
+if (!"stat1080r" %in% installed.packages()) {
+  pak::pak("beanb2/stat1080r")
+}
+if (!"tidyverse" %in% installed.packages()) {
+  pak::pak("tidyverse")
+}
+if (!"broom" %in% installed.packages()) {
+  pak::pak("broom")
+}
+library(stat1080r)
+library(tidyverse)
+library(broom) # for the tidy function
+```
+
 
 This assignment is intended to give you experience with linear regression. 
 You won’t need to bring in your own datasets—everything you need comes from R packages. 
@@ -39,13 +59,8 @@ You can check out the data documentation using `?housing_hawkes` in R.
 The dataset includes real estate prices from 270 house/condo listings in Mount Pleasant, South Carolina in the year 2017. 
 
 ```{r}
-library(tidyverse)
-library(broom) # for the tidy function
-library(stat1080r)
-
 head(housing_hawkes)
 ```
-
 ##  Part a (2 points)
 
 Before we try creating any regression models, lets first make sure that a linear model is an appropriate way to represent the data. 

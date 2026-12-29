@@ -1,6 +1,6 @@
 ---
 title: "Homework 1 - STAT 1080"
-author: "(Put Name Here)"
+author: "Firstname Lastname"
 editor: source
 format: 
   html:
@@ -10,6 +10,21 @@ execute:
   warning: false
   message: false
 ---
+
+```{r}
+if (!"pak" %in% installed.packages()) {
+  install.packages("pak")
+  library(pak)
+}
+if (!"stat1080r" %in% installed.packages()) {
+  pak::pak("beanb2/stat1080r")
+}
+if (!"tidyverse" %in% installed.packages()) {
+  pak::pak("tidyverse")
+}
+library(stat1080r)
+library(tidyverse)
+```
 
 ## Introduction
 
@@ -32,9 +47,6 @@ This problem will make use of the cereals dataset.
 The code below shows you how to look at the first six rows of that dataset. 
 
 ```{r}
-library(tidyverse)
-library(stat1080r)
-
 head(cereal)
 ```
 

@@ -3,7 +3,7 @@ title: "Submission Checklist"
 ---
 # Submission Checklist
 
-- [ ] Check your filename -- is it of the form `lastname_firstname_homework01.qmd`?
+- [ ] Check your filename -- is it of the form `lastname_firstname_homework0x.qmd`?
 
 - [ ] Check the author (specified around line 3 of this file) -- is your name there?
 
@@ -18,8 +18,10 @@ If the answers do not show up the way you want them, check your markdown formatt
     - [ ] Addins -> Style active file
     - [ ] Addins -> Lint current file
     - [ ] Address any issues that the lint command raises
+    - [ ] Run the `styler` addon to style/format the file
+    - [ ] Run the `lintr` style checks again. It is acceptable to have commented code notes.
 
-- [ ] Render your file again, to check that the `styler` and `lintr` addons didn't mess up any formatting. 
+- [ ] Render your file again, to check that the `styler` and `lintr` addons didn't mess up any formatting and to ensure that your file still renders.
 
 - [ ] Upload your **qmd** file (NOT the html file) to Canvas
 
