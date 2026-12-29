@@ -40,7 +40,7 @@ my_symbols <- c(lower_case, upper_case, punctuation, numbers)
 3. Turn the `my_symbols` vector into a data frame, with the variable name "Symbol"
 
 ```{r}
-my_symbols <- dataframe(my_symbols)
+my_symbols <- data.frame(my_symbols)
 names(my_symbols) = Symbol
 ```
 
@@ -124,6 +124,8 @@ soln[38:465] <- sqrt(soln[38:465])
 soln <- round(soln)
 
 soln[soln == 39] <- 20
+
+sum(soln %% 2 == 0)
 ```
 
 
