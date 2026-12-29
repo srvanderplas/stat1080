@@ -355,8 +355,13 @@ These absences are not intended as vacation days, but to account for the myriad 
 ### Illness {#sec-illness}
 
 If you are feeling ill, please **do not come to class**.
-Instead, review the material and work on the homework assignment, and then schedule an appointment with me to meet virtually.
+You may use your excuse-free absences for this purpose. If you have already used your 3 excuse-free absences, then the following procedure applies:
+
+1. As soon as you are feeling better, review the material and work on the in-class activities and watch the lecture after it is posted
+2. [Schedule an appointment with me to meet virtually](https://calendly.com/vanderplas-stat/office-hours).
 In the appointment reason field on Calendly, indicate that this appointment is to substitute for your in-class participation on the date you missed.
+
+After our meeting, I will then give you credit for attendance on the day you missed.
 
 If you need to miss more than 3 classes for illness (after your 3 excuse free absences), I will ask you to work with the Disability Resource Center in order to continue using this substitute for attendance.
 
@@ -379,10 +384,10 @@ Examples:
 
 - You have chronic migraines and have missed 8 classes this semester.
     - Action: Go to the DRC and get an accommodation for flexible attendance requirements. 
-    - Flexibility: Additional appointments to substitute for attendance beyond the 3 provided to all students. Note: DRC accommodations are *not* retroactive, so take care of this as soon as you realize you have an issue.
+    - Flexibility: Additional appointments to substitute for attendance beyond the 3 provided to all students. Note: DRC accommodations are *not* retroactive, so take care of this as soon as you suspect you have an issue.
 
 - A train derailed, blocking your access to campus. You missed your scheduled presentation time.
-    - Action: Email as soon as you know there is going to be a delay to explain the situation. If you are able, take pictures to document and attach to the email. (Note: only for situations, not illness or injury, please!) Attempt to find an alternate route to campus.
+    - Action: Email as soon as you know or suspect there will be a delay to explain the situation. If you are able, take pictures to document and attach to the email. (Note: only for situations, not illness or injury, please!) Attempt to find an alternate route to campus.
     - Flexibility: Present during a different time, or record a presentation. 
     - Note: Flexibility here may be conditional on my ability to verify the situation.
 
