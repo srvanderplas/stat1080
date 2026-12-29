@@ -32,8 +32,7 @@ project:
  
 engine: knitr
 website:
-  page-navigation: true
-  title: "STAT 1080 - Fall 2026"
+  title: "STAT 1080 - Spring 2027"
   description: "Homepage for STAT 1080 - Data and the Stories They Tell."
   site-url: "https://srvanderplas.github.io/stat1080"
 
@@ -43,7 +42,7 @@ website:
   open-graph: true
 
   page-footer:
-    left: "&copy; Copyright 2026, Susan Vanderplas"
+    left: "&copy; Copyright 2027, Susan Vanderplas"
     background: "$secondary"
 
   navbar:
@@ -107,7 +106,6 @@ format:
     grid:
       sidebar-width: 400px
       body-width: 800px
-      margin-width: 0px
     theme:
       light: [flatly, theme.scss]
       dark: [darkly, theme-dark.scss]
