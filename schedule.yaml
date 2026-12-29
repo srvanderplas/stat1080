@@ -127,10 +127,10 @@ schedule:
         - Slides: [R programming basics](../slides/10-r-prog.qmd){target="_blank"}
     class2: |
         - [4.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524453){target="_blank"}
-        - [4.2.L - Lab: R Programming Puzzles](https://usu.instructure.com/courses/830547/assignments/5532641){target="_blank"} (Canvas) [HTML version](../lab/11-r-prog.qmd){target="_blank"} [quarto template](../lab/_11-r-prog.qmd){target="_blank"}
+        - [4.2.L - Lab: R Programming Puzzles](https://usu.instructure.com/courses/830547/assignments/5546002/){target="_blank"} (Canvas) [HTML version](../lab/11-r-prog.qmd){target="_blank"} [quarto template](../lab/_11-r-prog.qmd){target="_blank"}
     class3: | 
         - [4.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524423){target="_blank"}
-        - [4.2.L - Lab: R Programming Puzzles](https://usu.instructure.com/courses/830547/assignments/5532641){target="_blank"} (Canvas) [HTML version](../lab/11-r-prog.qmd){target="_blank"} [quarto template](../lab/_11-r-prog.qmd){target="_blank"}
+        - [4.2.L - Lab: R Programming Puzzles](https://usu.instructure.com/courses/830547/assignments/5546002/){target="_blank"} (Canvas) [HTML version](../lab/11-r-prog.qmd){target="_blank"} [quarto template](../lab/_11-r-prog.qmd){target="_blank"}
     extra: |
         - [Tidyverse vs. Base R](https://www.youtube.com/watch?v=cYu-JKP6fhA){target="_blank"} (YouTube, Susan B.)
         - [Data Rectangling](https://www.youtube.com/watch?v=4MfUCX_KpdE){target="_blank"} (YouTube, Jenny Bryan, Plotcon 2016) - The importance of getting data into the right format.

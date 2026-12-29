@@ -64,7 +64,7 @@ This chunk will load up the encoded secret message as a vector:
 
 ```{r}
 
-top_secret <- read.csv("https://raw.githubusercontent.com/kbodwin/decodeR/refs/heads/master/Base_R/Secret_Code")$V1
+top_secret <- read.csv("https://raw.githubusercontent.com/srvanderplas/stat1080/refs/heads/main/lab/Secret_Code")$x
 
 ```
 
@@ -98,6 +98,18 @@ sum(soln < 17)
 
 **Checkpoint:** Headquarters has informed you that at this stage of decoding, all numbers in indices 500 and beyond are below 100.
 
+```{r}
+
+soln <-  matrix(soln, ncol = 5)
+soln[,1] <- soln[,1] - (1:191)*2
+soln[18:24, 3] <- soln[18:24, 3] - 100
+soln[,4:5] <- soln[,4:5]*2
+soln <- c(soln)
+
+sum(soln[500:len] > 100)
+
+```
+
 
 11. Take the square root of all numbers in indices 38 to 465.
 12. Round all numbers to the nearest whole number.
@@ -105,10 +117,40 @@ sum(soln < 17)
 
 **Checkpoint:** Headquarters has informed you that your final message should have 611 even numbers.
 
+```{r}
+
+soln[38:465] <- sqrt(soln[38:465])
+
+soln <- round(soln)
+
+soln[soln == 39] <- 20
+```
+
 
 ## Part 3: The secret message!
 
 Use your final vector of numbers as indices for my_symbols to discover the final message!  
 Paste the last line of this message into your browser address bar, if you do not recognize it, to see what it is.
 
+If your vector is `soln`, then you might use the following code to format it for readability.
+
+```{r}
+#| error: true
+paste0(my_symbols$Symbol[soln], collapse = "") |>
+  strsplit("\n") |>
+  unlist()
+```
+
+To write it to a file so that the message is easier to copy to Canvas, you might use this code:
+
+```{r}
+#| error: true
+paste0(my_symbols$Symbol[soln], collapse = "") |>
+  strsplit("\n") |>
+  unlist() |>
+  writeLines(con = "Secret_Code_Decrypted")
+```
+
+
 Paste the message in the Canvas quiz for this assignment, and upload this file (save first!). 
+
