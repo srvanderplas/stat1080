@@ -13,7 +13,8 @@ Today you will be creating and manipulating vectors, lists, and data frames to u
 As you work through this activity, you will encounter some code that does not work as you want it to. 
 Don't despair!  
 Errors (when R is unable to run your code) and bugs (when the code doesn't do what you hoped) are a natural part of coding.  
-Even the best of the best deal with these problems regularly - learning to track down the issue is a skill that you can learn and practice.
+Even the best of the best deal with these problems regularly. 
+Learning to track down the issue by reading error messages is a **skill that you can learn and practice**.
 
 ### Advice for dealing with errors
 
@@ -25,9 +26,12 @@ It is a good habit to check the results of your code every time you finish a tas
 
 * In the text before the code chunk, make sure to briefly state what the point of the chunk is.  This will remind later readers - which might be your future self! - what the desired output is.
 
-* If you created a new object, take a look at it, either by clicking its name in your *Environment* tab or by typing its name into the console.  Make sure it looks about how you expect.
+* If you created a new object, take a look at it, either by clicking its name in your *Environment* tab or by typing its name into the console.  Make sure it looks the way you expect.
+
+* Make sure you save your results to an object using `<-`, so that your changes are preserved!
 
 * If you created or updated a data frame, make sure your edits did what you hoped.  Use the *Environment* or the `head()` function to investigate your changes.
+
 
 
 **Two heads are better than one**
@@ -48,7 +52,8 @@ The whole of the internet is at your disposal!  Use it early, use it often.
 
 Some tricks:
 
-* Copy-paste the exact error message into Google. Chances are, somebody else had a similar problem and got a similar message.
+* Copy-paste the exact error message into Google or AI. Chances are, somebody else had a similar problem and got a similar message.     
+Note: If you use AI, please leave a note at the bottom with the AI version and prompts you used. 
 
 * Include package names in your search terms.  For example, "bar plot in ggplot" is a better search than "bar plot in R".
 
@@ -67,7 +72,7 @@ First, we declare our package dependencies and load the data.
 #| warning: false
 library(tidyverse)
 
-colleges <- read_csv("https://www.dropbox.com/s/bt5hvctdevhbq6j/colleges.csv?dl=1")
+colleges <- read_csv("https://raw.githubusercontent.com/srvanderplas/stat1080/lab/colleges.csv")
 ```
 
 
@@ -214,3 +219,9 @@ colleges_clean %>%
 ```
 
 What college will Epheila attend? Submit your answer in the Canvas quiz and upload this qmd file (save first!). 
+
+
+# AI Use Disclosure
+
+If you used AI to help you debug, add your prompts here, along with the AI model, and other information required by the syllabus. You can use `##` headings to separate different prompts - just put `## Title` on a new line, change Title to a description of what you were trying to accomplish, and then paste your prompts and AI responses in below the heading. 
+
