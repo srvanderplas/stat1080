@@ -9,6 +9,40 @@ format:
     embed-resources: true
 ---
 
+
+```{r}
+#| echo: false
+
+if(!"dplyr" %in% installed.packages()) {
+  install.packages("dplyr")
+}
+if(!"tidyr" %in% installed.packages()) {
+  install.packages("tidyr")
+}
+if(!"readr" %in% installed.packages()) {
+  install.packages("readr")
+}
+if(!"stringr" %in% installed.packages()) {
+  install.packages("stringr")
+}
+if(!"ggplot2" %in% installed.packages()) {
+  install.packages("ggplot2")
+}
+
+# If any of these commands produce an error, contact your instructor/TA for help
+library(dplyr)
+library(tidyr)
+library(readr)
+library(stringr)
+library(ggplot2)
+
+if (!"mclust" %in% installed.packages()) {
+  install.packages("mclust")
+}
+library(mclust)
+data("banknote")
+```
+
 You can find the visual solutions for this assignment [here](srvanderplas.github.io/stat1080/lab/21-effective-data-vis-visual-sol.html).
 
 ## Swiss Banknotes
@@ -21,13 +55,6 @@ The following code will check to see if `mclust` is installed, and if it is not,
 #| echo: false
 #| include: false
 #| label: setup
-if (!"mclust" %in% installed.packages()) {
-  install.packages("mclust")
-}
-library(mclust)
-data("banknote")
-library(ggplot2)
-
 options(digits = 3)
 set_theme(theme_bw())
 ```
@@ -145,7 +172,7 @@ In the chunk below, edit the `fig-cap` chunk option (replacing "Your description
 ##            )) +
 ##   geom_jitter(alpha = .6) +
 #### Uncomment this line if you need extra help with what the plot shows
-##   # geom_abline(slope = 1.1, intercept = 7-138.5*1.1, linetype = "dotted") + 
+##  geom_abline(slope = 1.1, intercept = 6.85-138.5*1.1, linetype = "dotted") +
 ##   labs(title = "Swiss Banknotes", 
 ##        subtitle = "Genuine and counterfeit bill dimensions", 
 ##        x = "Diagonal length (mm)", 

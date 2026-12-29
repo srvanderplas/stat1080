@@ -5,11 +5,30 @@ format:
     embed-resources: true
 error: true
 ---
+
+
+
 ```{r}
 #| echo: false
-#| include: false
-# This is just to ensure that colleges.csv gets added to github
-colleges <- read.csv("colleges.csv")
+
+if(!"dplyr" %in% installed.packages()) {
+  install.packages("dplyr")
+}
+if(!"tidyr" %in% installed.packages()) {
+  install.packages("tidyr")
+}
+if(!"readr" %in% installed.packages()) {
+  install.packages("readr")
+}
+if(!"stringr" %in% installed.packages()) {
+  install.packages("stringr")
+}
+
+# If any of these commands produce an error, contact your instructor/TA for help
+library(dplyr)
+library(tidyr)
+library(readr)
+library(stringr)
 ```
 
 
@@ -103,7 +122,7 @@ The "REGION" variable.
 
 ```{r}
 #| error: true
-colleges_clean <- colleges %>%
+colleges_clean <- colleges |>
   select(INSTNM, CITY, STABBR, ZIP, CONTROL, ADM_RATE, SAT_AVG, TUITIONFEE_IN, TUITIONFEE_OUT, UGDS, REGION) 
 ```
 
@@ -111,7 +130,7 @@ Drop the schools that are private and for-profit (category 3).
 
 ```{r}
 #| error: true
-colleges_clean <- colleges_clean %>%
+colleges_clean <- colleges_clean |>
   filter(CONTROL %in% c(1,2)) 
 ```
 
@@ -119,7 +138,7 @@ Adjust the appropriate variables to be numeric.
 
 ```{r}
 #| error: true
-colleges_clean <- colleges_clean %>%
+colleges_clean <- colleges_clean |>
   mutate(
     TUITIONFEE_IN = as.numeric(TUITIONFEE_IN),
     TUITIONFEE_OUT = as.numeric(TUITIONFEE_OUT),
@@ -132,7 +151,7 @@ Adjust the appropriate variables to be factors.
 
 ```{r}
 #| error: true
-colleges_clean %>% mutate(
+colleges_clean |> mutate(
     CONTROL = as.factor(CONTROL),
     REGION = as.factor(REGION)
 )
@@ -141,7 +160,7 @@ colleges_clean %>% mutate(
 Create a new variable called TUITION_DIFF which contains the difference between in and out of state costs.
 
 ```{r, eval = FALSE}
-colleges_clean <- colleges_clean %>% 
+colleges_clean <- colleges_clean |> 
     mutate(TUITION_DIFF = TUITIONFEE_OUT - TUITIONFEE_IN)
 ```
 
@@ -151,7 +170,7 @@ Drop all the rows with missing data.
 
 ```{r}
 #| error: true
-colleges_clean <- colleges_clean %>% na.omit()
+colleges_clean <- colleges_clean |> na.omit()
 ```
 
 
@@ -160,16 +179,16 @@ Lastly, notice that each of these steps started with
 
 ```{r}
 #| error: true
-colleges_clean <- colleges_clean %>% ...
+colleges_clean <- colleges_clean |> ...
 ```
 
 That is pretty redundant!  Instead, we could perform all these tasks as one long "pipeline".  Combine your (fixed) code chunks into a single chunk that cleans the data.
 
 ```{r}
 #| error: true
-colleges_clean <- colleges %>%
-  select(INSTNM, CITY, STABBR, ZIP, CONTROL, ADM_RATE, SAT_AVG, TUITIONFEE_IN, TUITIONFEE_OUT, UGDS, REGION) %>%
-  filter(CONTROL != 3) %>%
+colleges_clean <- colleges |>
+  select(INSTNM, CITY, STABBR, ZIP, CONTROL, ADM_RATE, SAT_AVG, TUITIONFEE_IN, TUITIONFEE_OUT, UGDS, REGION) |>
+  filter(CONTROL != 3) |>
   mutate(
     TUITIONFEE_IN = as.numeric(TUITIONFEE_IN),
     TUITIONFEE_OUT = as.numeric(TUITIONFEE_OUT),
@@ -178,7 +197,7 @@ colleges_clean <- colleges %>%
     CONTROL = as.factor(CONTROL),
     TUITION_DIFF = TUITIONFEE_OUT - TUITIONFEE_IN,
     REGION = as.factor(REGION)
-    ) %>%
+    ) |>
     na.omit()
 ```
 
@@ -209,19 +228,19 @@ Clues:
 
 ```{r}
 #| error: true
-colleges_clean %>%
+colleges_clean |>
   filter(REGION == 1,
          ADM_RATE < quantile(ADM_RATE, .25),
-         TUITION_DIFF == 0) %>%
+         TUITION_DIFF == 0) |>
   mutate(
     SAT_even = SAT_AVG %% 2 != 0
-  ) %>%
+  ) |>
   filter(SAT_even,
          CITY != "Boston",
-         STABBR != "NH") %>%
+         STABBR != "NH") |>
   mutate(
     app = as.numeric(UGDS)/4/ADM_RATE
-  ) %>%
+  ) |>
   filter(app > 3000)
 
 colleges_clean |>
