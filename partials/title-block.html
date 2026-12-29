@@ -19,7 +19,7 @@ $endif$
 
 $if(instructor)$
 <dl>
-$for(instructor)$
+<!--$for(instructor)$-->
 $if(instructor.name)$
 <dt>Instructor</dt><dd>$instructor.name$</dd>
 $endif$
@@ -27,10 +27,11 @@ $if(instructor.email)$
 <dt>E-mail</dt><dd><a href="mailto:$instructor.email$">$instructor.email$</a></dd>
 $endif$ 
 $if(instructor.office)$
-<dt>Office</dt><dd>$instructor.office$$else$TBD</dd>
+<dt>Office</dt><dd>$instructor.office$</dd>
 $endif$
 $if(instructor.site)$<dt>Website</dt><dd>$instructor.site$</dd>$endif$
-$sep$, $endfor$
+<!--$sep$,
+$endfor$-->
 </dl>
 $endif$ 
 
@@ -40,14 +41,10 @@ $endif$
 </dl>
 $if(class)$
   <dl>
-  <dt>Time</dt>           <dd>$if(class.time)$    $class.time$ $else$ TBD $endif$</dd>
-  <dt>Location</dt>       <dd>$if(class.room)$    $class.room$ $else$ TBD $endif$</dd>
-  $if(class.final)$
-  <dt>Final Exam</dt>     <dd>$class.final$</dd>
-  $endif$
-  $if(class.site)$
-  <dt>Course Website</dt> <dd>$class.site$</dd>
-  $endif$
+  $if(class.time)$<dt>Time</dt>           <dd>    $class.time$ </dd>     $endif$
+  $if(class.room)$<dt>Location</dt>       <dd>    $class.room$ </dd>     $endif$
+  $if(class.final)$<dt>Final Exam</dt>    <dd>    $class.final$</dd>     $endif$
+  $if(class.site)$<dt>Course Website</dt> <dd>    $class.site$</dd>      $endif$
   </dl>
 $endif$
 </header>

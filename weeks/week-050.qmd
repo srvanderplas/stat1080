@@ -38,7 +38,7 @@ February 08-14, 2027
 ## 🎉 Friday 🥳
 
 - [5.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524426){target="_blank"}
-- [5.3.L - Lab: Exploring Colleges with the Tidyverse](https://usu.instructure.com/courses/830547/assignments/5532642){target="_blank"} (Canvas) [html file](../lab/15-tidyverse.qmd){target="_blank"} [qmd template](../lab/_15-tidyverse.qmd){target="_blank"}
+- [5.3.L - Lab: Exploring Colleges with the Tidyverse](https://usu.instructure.com/courses/830547/assignments/5547056){target="_blank"} (Canvas) [html file](../lab/15-tidyverse.qmd){target="_blank"} [qmd template](../lab/_15-tidyverse.qmd){target="_blank"}
 
 
 

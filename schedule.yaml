@@ -161,7 +161,7 @@ schedule:
         - [5.2.i - Activity: Covid Explorations II](https://usu.instructure.com/courses/830547/quizzes/1524436) [html](../activity/14-covid-tidyverse2.qmd) [qmd template](../activity/_14-covid-tidyverse2.qmd) [solutions](../activity/14-covid-tidyverse2-solutions.qmd)
     class3: |
         - [5.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524426){target="_blank"}
-        - [5.3.L - Lab: Exploring Colleges with the Tidyverse](https://usu.instructure.com/courses/830547/assignments/5532642){target="_blank"} (Canvas) [html file](../lab/15-tidyverse.qmd){target="_blank"} [qmd template](../lab/_15-tidyverse.qmd){target="_blank"}
+        - [5.3.L - Lab: Exploring Colleges with the Tidyverse](https://usu.instructure.com/courses/830547/assignments/5547056){target="_blank"} (Canvas) [html file](../lab/15-tidyverse.qmd){target="_blank"} [qmd template](../lab/_15-tidyverse.qmd){target="_blank"}
     extra: |
         - [SC Ch 10 - Functions, section 4: Pipes](https://srvanderplas.github.io/stat-computing-r-python/part-gen-prog/02-prog-functions.html#pipes){target="_blank"}
         - [SC Ch 16 - Programming with Data](https://srvanderplas.github.io/stat-computing-r-python/part-gen-prog/07-prog-data.html){target="_blank"} - data explorations worked out with R/tidyverse code. You don't know how to do graphics yet, but hopefully the data operations make sense.

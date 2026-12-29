@@ -7,8 +7,8 @@ number-depth: 3
 format:
   html:
     theme:
-      light: [flatly, theme.scss, _variables-flatly.scss]
-      dark: [darkly, theme.scss, _variables-darkly.scss]
+      light: [flatly, theme.scss]
+      dark: [darkly, theme.scss]
     mainfont: "Atkinson Hyperlegible"
     template-partials:
     - partials/title-block.html
@@ -32,13 +32,13 @@ instructor:
   - name: Dr. Susan Vanderplas
   - office: Ray B. West 412
   - email: susan.vanderplas@usu.edu
-semester: Fall 2026
+semester: Spring 2027
 officehours: | 
   <https://calendly.com/vanderplas-stat/office-hours> 
 class:
-  room: ELSC 053
-  time: MWF 12:30-1:20
-  final: Dec 16, 12:30-2:20
+  room: LSB 231
+  time: MWF 8:30-9:20
+  final: May 3, 7:30-9:20 am
 ---
 ```{r}
 #| label: metadata-block
@@ -199,7 +199,16 @@ This schedule is **tentative** and **subject to change** as the semester progres
 #| echo: false
 library(kableExtra)
 
-tmp <- scheduletbl[,1:3] |> kable()
+tmp <- scheduletbl[,c(1:3,5)] |> 
+  group_by(Week, weeksort, Topic) |> 
+  mutate(Date = str_extract(`Important Dates`, "(\\d{2}-\\d{2})")) |>
+  arrange(Date) |>
+  summarize(`Important Dates` = paste(`Important Dates`, collapse = ", ")) |>
+  ungroup() |>
+  mutate(`Important Dates` = str_replace(`Important Dates`, "NA", "")) |>
+  arrange(weeksort) |>
+  select(-weeksort) |>
+  knitr::kable()
 ```
 
 ::: {.content-visible when-format="html"}
@@ -209,7 +218,7 @@ tmp <- scheduletbl[,1:3] |> kable()
 #| echo: false
  
 tmp |>
-  kable_styling(bootstrap_options = c("striped", "hover"))
+  kableExtra::kable_styling(bootstrap_options = c("striped", "hover"))
 ```
 
 :::
@@ -293,13 +302,10 @@ Individuals who detract from an atmosphere of civility and respect or make it di
 ### Recommendations for Course Success
 Learning data science takes practice. Complex ideas rarely click the first time. Succeed by:
 
-1. Running examples on your own machine.    
-E.g. changing things, breaking things, figuring out why they broke and how to fix them!
-2. Asking and answering questions in class.    
-Be brave, be bold, be wrong! 
-3. Reviewing material between sessions.    
-Even if you're just preparing a list of "stump the prof" questions!
-4. Starting assignments soon after they are posted.
+1. Run examples on your own machine. **Change things, break things**, figure out why they broke and how to fix them!
+2. Ask and answer questions in class. **Be brave, be bold, be wrong!** 
+3. Review material between sessions. *Even if you're just preparing a list of "stump the prof" questions!*
+4. Start assignments soon after they are posted.
 
 **Don’t be afraid to make mistakes -- that’s how real learning happens.**
 
