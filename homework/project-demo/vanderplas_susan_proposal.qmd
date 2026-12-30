@@ -39,7 +39,11 @@ To assess the impact of lifestyle and environmental factors on my allergy sympto
 
 - **Temperature** (quantitative): I will use a script written by Copilot to get minimum and maximum temperature ($^\circ F$) for the previous day from OpenMeteo's weather API. My computer will be set to run this script at noon every day and update the CSV file for air quality. I will use separate CSV files for automatically recorded information, and then merge the data together using R.   
 
-- *Replace and add more list items as needed*
+- **Skin_allergy** (qualitative): This will be measured on a 1=low to 5=high scale, where 1 is minimal symptoms and 5 is a systematic hive outbreak. 
+
+- **Eyes_allergy** (qualitative): This will be measured on a 1=low to 5=high scale, where 1 is no itching or watery eyes and 5 is extremely disruptive symptoms, including severe itching or severely watery eyes. 
+
+- **Resp_allergy** (qualitative): This will assess the impact of any respiratory symptoms on a 1=low to 5=high scale. 1 indicates no lifestyle impacts, 2 is mild congestion or drainage, 3 is intermittent coughing, moderate congestion or drainage, and difficulty with physical activity, 4 is frequent coughing and/or severe congestion or drainage and limited physical activity, and 5 is severe coughing and serious impacts to physical activity. 
 
 # Variable Summaries
 
@@ -125,3 +129,10 @@ Final Notes:
   -- ./data -- <- Data subfolder
   -- -- data.csv -- <- Your CSV file with your data
   
+# AI Disclosure
+
+## Data Gathering
+
+I asked Copilot (2026-12-29) to generate a script that I can run to collect data automatically. 
+
+The prompts and output are provided in `data/proposal-ai-disclosure.txt`. 

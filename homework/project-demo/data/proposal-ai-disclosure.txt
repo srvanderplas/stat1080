@@ -1,0 +1,410 @@
+Write an R script that will gather minimum and maximum daily temperature from Hyrum, UT, and air quality from https://air.utah.gov/currentconditions.php?id=sm (smithfield). Get the ozone, pm 2.5, and pm 10 values.
+The most reliable approach is to use two data sources:
+
+Hyrum, Utah temperatures: Open-Meteo's weather API, which provides daily minimum and maximum temperatures in °F.
+Smithfield air quality: Utah Division of Air Quality's official CSV feed, which provides hourly ozone, PM2.5, and PM10 measurements.
+Importantly, Utah DEQ provides a https://air.utah.gov/csvFeed.php?id=sm, so there's no need to scrape the HTML page. The feed also provides timestamps and uses -9999 for missing measurements.
+utah
+
+Complete R script
+This script:
+
+Retrieves yesterday's minimum and maximum temperatures for Hyrum.
+Retrieves the latest available air quality readings for Smithfield.
+Preserves the timestamps of the air quality measurements.
+Handles missing pollutant measurements.
+Appends the results to a CSV file for ongoing collection.
+
+
+library(tidyverse)
+library(httr2)
+library(lubridate)
+ 
+# -------------------------------------------------------
+# Configuration
+# -------------------------------------------------------
+ 
+timezone <- "America/Denver"
+ 
+# Approximate coordinates of Hyrum, UT
+latitude <- 41.634
+longitude <- -111.852
+ 
+output_file <- "hyrum_air_quality.csv"
+ 
+today <- as_date(now(tzone = timezone))
+yesterday <- today - days(1)
+ 
+ 
+# -------------------------------------------------------
+# 1. Daily temperature for Hyrum, UT
+# -------------------------------------------------------
+ 
+weather <- request(
+  "https://api.open-meteo.com/v1/forecast"
+) |>
+  req_url_query(
+    latitude = latitude,
+    longitude = longitude,
+    daily = "temperature_2m_max,temperature_2m_min",
+    temperature_unit = "fahrenheit",
+    timezone = timezone,
+    past_days = 2,
+    forecast_days = 1
+  ) |>
+  req_perform() |>
+  resp_body_json(simplifyVector = TRUE)
+ 
+temperature <- tibble(
+  date = as_date(weather$daily$time),
+  tmax = weather$daily$temperature_2m_max,
+  tmin = weather$daily$temperature_2m_min
+) |>
+  filter(date == yesterday)
+ 
+ 
+# -------------------------------------------------------
+# 2. Air quality for Smithfield, UT
+# -------------------------------------------------------
+ 
+air_url <- "https://air.utah.gov/csvFeed.php?id=sm"
+ 
+air_response <- request(air_url) |>
+  req_perform()
+ 
+air_text <- resp_body_string(air_response)
+ 
+air_quality <- read_tsv(
+  I(air_text),
+  show_col_types = FALSE
+) |>
+  mutate(
+    datetime = mdy_hms(dtstamp, tz = timezone),
+    across(
+      c(ozone, pm25, pm10),
+      ~ na_if(as.numeric(.x), -9999)
+    )
+  ) |>
+  arrange(desc(datetime)) |>
+  select(datetime, ozone, pm25, pm10)
+ 
+ 
+# -------------------------------------------------------
+# 3. Extract latest available measurements
+# -------------------------------------------------------
+ 
+latest_air <- air_quality |>
+  slice_head(n = 1) |>
+  transmute(
+    air_datetime = datetime,
+    ozone_ppm = ozone,
+    pm25_ugm3 = pm25,
+    pm10_ugm3 = pm10
+  )
+ 
+ 
+# -------------------------------------------------------
+# 4. Combine data
+# -------------------------------------------------------
+ 
+result <- temperature |>
+  mutate(
+    collection_datetime = now(tzone = timezone)
+  ) |>
+  bind_cols(latest_air) |>
+  select(
+    collection_datetime,
+    date,
+    tmin,
+    tmax,
+    air_datetime,
+    ozone_ppm,
+    pm25_ugm3,
+    pm10_ugm3
+  )
+ 
+print(result)
+ 
+ 
+# -------------------------------------------------------
+# 5. Append to historical CSV
+# -------------------------------------------------------
+ 
+if (file.exists(output_file)) {
+ 
+  historical <- read_csv(
+    output_file,
+    show_col_types = FALSE
+  )
+ 
+  result <- bind_rows(historical, result) |>
+    distinct(collection_datetime, .keep_all = TRUE)
+}
+ 
+write_csv(result, output_file)
+Output
+The resulting CSV contains these variables:
+
+Variable	Description	Units
+collection_datetime	When the script ran	Mountain time
+date	Date of temperature observations	Date
+tmin	Hyrum daily minimum temperature	°F
+tmax	Hyrum daily maximum temperature	°F
+air_datetime	Smithfield air quality observation time	Mountain time
+ozone_ppm	Ozone concentration	ppm
+pm25_ugm3	PM2.5 concentration	µg/m³
+pm10_ugm3	PM10 concentration	µg/m³
+Important considerations
+1. Temperature and air quality cover different periods.
+
+The script collects yesterday's complete temperature range but the latest available hourly air quality measurements.
+
+This avoids treating today's incomplete temperature range as a complete daily observation.
+
+2. PM10 may be missing.
+
+The Smithfield feed includes a PM10 field, but that doesn't guarantee an available measurement. Missing values are recorded as NA, rather than zero.
+utah
+
+3. Temperatures are modeled estimates.
+
+Open-Meteo provides gridded weather estimates rather than measurements from a thermometer physically located in Hyrum. Its API supports daily maximum and minimum temperatures.
+open-meteo
+
+4. Air quality readings are preliminary.
+
+Utah DEQ notes that its current air quality data are updated hourly and have not been quality assured.
+utah
+
+One important question
+Are you trying to build a historical daily dataset, with one row per day containing:
+
+Hyrum minimum temperature
+Hyrum maximum temperature
+Smithfield daily average ozone
+Smithfield daily average PM2.5
+Smithfield daily average PM10
+Or do you want to collect the current measurements each time the script runs?
+
+The script above does the latter for air quality. If your goal is a historical daily dataset, I would structure the air quality retrieval and aggregation differently so that all five measurements correspond to the same calendar day.
+
+
+
+
+
+
+Sources
+
+Separate temperature collection and air quality so that they are in different scripts and write to different spreadsheets
+I'll separate the collection into two independent R scripts, each writing to its own CSV file. Both will use Mountain time, and the air quality script will retain the observation timestamp.
+
+1. collect_temperature.R
+Collects yesterday's minimum and maximum temperatures for Hyrum, Utah, and saves them to hyrum_temperature.csv.
+
+
+
+library(tidyverse)
+library(httr2)
+library(lubridate)
+ 
+# Configuration
+timezone <- "America/Denver"
+latitude <- 41.634
+longitude <- -111.852
+ 
+output_file <- "hyrum_temperature.csv"
+ 
+yesterday <- as_date(now(tzone = timezone)) - days(1)
+ 
+# Retrieve temperature data
+weather <- request(
+  "https://api.open-meteo.com/v1/forecast"
+) |>
+  req_url_query(
+    latitude = latitude,
+    longitude = longitude,
+    daily = "temperature_2m_max,temperature_2m_min",
+    temperature_unit = "fahrenheit",
+    timezone = timezone,
+    past_days = 2,
+    forecast_days = 1
+  ) |>
+  req_perform() |>
+  resp_body_json(simplifyVector = TRUE)
+ 
+temperature <- tibble(
+  date = as_date(weather$daily$time),
+  tmin = weather$daily$temperature_2m_min,
+  tmax = weather$daily$temperature_2m_max
+) |>
+  filter(date == yesterday)
+ 
+# Append to existing data, updating the date if necessary
+if (file.exists(output_file)) {
+  historical <- read_csv(
+    output_file,
+    show_col_types = FALSE
+  )
+ 
+  temperature <- bind_rows(historical, temperature) |>
+    arrange(date) |>
+    distinct(date, .keep_all = FALSE)
+}
+ 
+write_csv(temperature, output_file)
+ 
+print(temperature)
+2. collect_air_quality.R
+Collects the latest ozone, PM2.5, and PM10 measurements from the Smithfield monitoring station and saves them to smithfield_air_quality.csv.
+
+
+
+library(tidyverse)
+library(httr2)
+library(lubridate)
+ 
+# Configuration
+timezone <- "America/Denver"
+ 
+output_file <- "smithfield_air_quality.csv"
+ 
+air_url <- "https://air.utah.gov/csvFeed.php?id=sm"
+ 
+# Retrieve air quality data
+air_response <- request(air_url) |>
+  req_perform()
+ 
+air_text <- resp_body_string(air_response)
+ 
+air_quality <- read_tsv(
+  I(air_text),
+  show_col_types = FALSE
+) |>
+  mutate(
+    datetime = mdy_hms(dtstamp, tz = timezone),
+    across(
+      c(ozone, pm25, pm10),
+      ~ na_if(as.numeric(.x), -9999)
+    )
+  ) |>
+  arrange(desc(datetime)) |>
+  slice_head(n = 1) |>
+  transmute(
+    datetime,
+    ozone_ppm = ozone,
+    pm25_ugm3 = pm25,
+    pm10_ugm3 = pm10
+  )
+ 
+# Append to existing data, avoiding duplicate timestamps
+if (file.exists(output_file)) {
+  historical <- read_csv(
+    output_file,
+    show_col_types = FALSE
+  ) |>
+    mutate(datetime = ymd_hms(datetime, tz = timezone))
+ 
+  air_quality <- bind_rows(historical, air_quality) |>
+    arrange(datetime) |>
+    distinct(datetime, .keep_all = TRUE)
+}
+ 
+write_csv(air_quality, output_file)
+ 
+print(air_quality)
+Output files
+Script	Output file	Frequency of observations
+collect_temperature.R	hyrum_temperature.csv	Daily
+collect_air_quality.R	smithfield_air_quality.csv	Latest available hourly reading
+Both scripts can run independently and will create their CSV files automatically if they don't exist.
+
+Note: These are CSV files, which open directly in Excel and work naturally with readr and the tidyverse. The temperature script collects yesterday's completed day, while the air quality script collects the most recent reported reading.
+
+I also recommend running the temperature script once daily and the air quality script hourly if you're building a long-term dataset.
+
+The main change is that the two data sources now have separate collection schedules, output files, and duplicate-handling logic.
+
+
+
+
+
+
+can you also get the overall AQI value?
+Yes. We can add an aqi column to collect_air_quality.R while leaving the temperature script unchanged.
+
+One important distinction: the overall AQI is not included in Utah DEQ's CSV feed. The feed contains pollutant concentrations, including ozone, PM2.5, and PM10.
+utah
+
+For a directly reported overall AQI, the World Air Quality Index project publishes an AQI for the Smithfield monitoring station using Utah DEQ data.
+aqicn
+
+Recommended modification
+You can retrieve that AQI through the WAQI API, which requires a free API token.
+
+Add this code after the existing air_quality calculation:
+
+
+
+# -------------------------------------------------------
+# Retrieve overall AQI for Smithfield
+# -------------------------------------------------------
+ 
+waqi_token <- Sys.getenv("WAQI_TOKEN")
+ 
+if (!nzchar(waqi_token)) {
+  stop("Set the WAQI_TOKEN environment variable first.")
+}
+ 
+aqi_response <- request(
+  "https://api.waqi.info/feed/@12856/"
+) |>
+  req_url_query(token = waqi_token) |>
+  req_perform() |>
+  resp_body_json()
+ 
+aqi <- if (identical(aqi_response$status, "ok")) {
+  suppressWarnings(as.numeric(aqi_response$data$aqi))
+} else {
+  NA_real_
+}
+ 
+# Add AQI to the air quality data
+air_quality <- air_quality |>
+  mutate(aqi = aqi)
+You can obtain a token from the https://aqicn.org/api/.
+
+Store it in your .Renviron file:
+
+
+
+WAQI_TOKEN=your_api_token_here
+Restart R after editing .Renviron.
+
+Updated output
+Your smithfield_air_quality.csv will contain:
+
+Column	Description
+datetime	Utah DEQ observation timestamp
+ozone_ppm	Ozone concentration
+pm25_ugm3	PM2.5 concentration
+pm10_ugm3	PM10 concentration
+aqi	Overall AQI reported by WAQI
+Two cautions:
+
+The WAQI AQI and Utah DEQ pollutant concentrations may have different observation timestamps.
+This is a reported overall AQI, not one calculated from the three concentrations in your CSV.
+If you prefer to avoid a second data source and API token, we can instead calculate the EPA AQI directly from the Utah DEQ measurements. That requires the appropriate rolling averages, particularly 8-hour ozone and 24-hour particulate concentrations, rather than simply converting the latest hourly values.
+
+
+
+
+
+
+
+Sources
+
+Update the full air quality script
+
+Explain how to get a WAQI token
+
+Use the EPA AQI calculation
