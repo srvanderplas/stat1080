@@ -100,7 +100,7 @@ Course Fee (@sec-course-fee): $30, supports Aggie Math Learning Center. Make use
 Required Equipment & Software (@sec-software):
 
 1. A device with a keyboard and a screen resolution of > 1000x1000 pixels that:
-    a. Can run R (https://r-project.org, version >= 4.5.0) and RStudio
+    a. Can run R (https://r-project.org, version >= 4.6.0) and RStudio
     b. (OR) Can access the web RStudio platform in a browser. 
   
 2. Software packages which are up to date as of the beginning of the semester.
