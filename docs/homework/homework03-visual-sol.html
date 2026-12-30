@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Firstname Lastname">
 
-<title>Homework 3 Visual Solutions – STAT 1080 - Spring 2027</title>
+<title>Homework 3 - STAT 1080 – STAT 1080 - Spring 2027</title>
 <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -22,6 +23,41 @@ ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -4147,9 +4183,9 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="Homework 3 Visual Solutions – STAT 1080 - Spring 2027">
+<meta property="og:title" content="Homework 3 - STAT 1080 – STAT 1080 - Spring 2027">
 <meta property="og:description" content="Homepage for STAT 1080 - Data and the Stories They Tell.">
-<meta property="og:image" content="https://srvanderplas.github.io/stat1080/homework/homework03-visual-sol_files/figure-html/unnamed-chunk-10-1.png">
+<meta property="og:image" content="https://srvanderplas.github.io/stat1080/homework/homework03-visual-sol_files/figure-html/unnamed-chunk-11-1.png">
 <meta property="og:site_name" content="STAT 1080 - Spring 2027">
 <meta property="og:image:height" content="960">
 <meta property="og:image:width" content="1344">
@@ -4494,13 +4530,19 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Homework 3 Visual Solutions</h1>
+<h1 class="title">Homework 3 - STAT 1080</h1>
 </div>
 
 
 
 <div class="quarto-title-meta column-page-left">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Firstname Lastname </p>
+          </div>
+  </div>
     
   
     
@@ -4511,6 +4553,20 @@ window.Quarto = {
 </header>
 
 
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="st">&quot;pak&quot;</span> <span class="sc">%in%</span> <span class="fu">installed.packages</span>()) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">install.packages</span>(<span class="st">&quot;pak&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">library</span>(pak)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="st">&quot;stat1080r&quot;</span> <span class="sc">%in%</span> <span class="fu">installed.packages</span>()) {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">&quot;beanb2/stat1080r&quot;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="st">&quot;tidyverse&quot;</span> <span class="sc">%in%</span> <span class="fu">installed.packages</span>()) {</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">&quot;tidyverse&quot;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stat1080r)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>This assignment is intended to give you experience programming and analyzing random variables in R and using those random variables to conduct statistical inference. You won’t need to bring in your own datasets—everything you need comes from R packages. Homework datasets and solutions are included in the <code>stat1080r</code> course package, so make sure you have the latest version installed before you begin.</p>
 <p>You’ll complete this file by finishing the code and filling in the answer prompts. Replace each <code>#...#</code> with the code needed to answer the question. Sometimes I’ll give you a code “shell” (marked with <code>##</code>) that you’ll need to uncomment and complete.</p>
 <p>When you’re done, submit your <code>.qmd</code> file in Canvas. Be sure it successfully renders to HTML with all your answers showing. Also remember to run <code>lintr</code> on your assignment so that you don’t lose points for style.</p>
@@ -4519,6 +4575,7 @@ window.Quarto = {
 <h1>Problem 1 (15 points)</h1>
 <p>A small, but consequential, mistake has crept into the cereal dataset that we have used in previous homework assignments in this course. Our goal in this problem is to identify the mistake in the dataset using summary statistics and visuals. For this, we will compare summary statistics from the <code>cereal</code> and <code>cereal_infected</code> datasets.</p>
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(cereal_infected)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Shelf                      Name Manufacturer Type Calories Protein Fat
 1    Top                 100%_Bran            N    C       70       4   1
@@ -4535,6 +4592,7 @@ window.Quarto = {
 5    200   1.0          14.0      8        NA       25      1 0.75
 6    180   1.5          10.5     10        70       25      1 0.75</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(cereal_infected)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 77
 Columns: 15
@@ -4633,6 +4691,12 @@ $ Cups          &lt;dbl&gt; 0.33, 1.00, 0.33, 0.50, 0.75, 0.75, 1.00, 0.75, 0.67
 <p>We would like to think that a sample size of 100 is large enough to invoke the central limit theorem. Create a qqplot of the simulated net gains/losses to check if the assumption is reasonably justified. Your plot should exactly match the one provided in the <code>hw3_sol</code>. Note that your plot should make use of the <code>sim_k</code> vector from earlier. You should also make use of the <code>scale()</code> function to map the <code>sim_k</code> values from their original units to the number of standard deviations away from the mean.</p>
 <!-- Part 2e Answer 1 -->
 <div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="fu">aes</span>(<span class="at">sample =</span> <span class="fu">scale</span>(sim_k))) <span class="sc">+</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>() <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>p2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -4689,6 +4753,12 @@ $ Cups          &lt;dbl&gt; 0.33, 1.00, 0.33, 0.50, 0.75, 0.75, 1.00, 0.75, 0.67
 <p>Plot a histogram of the replicates. Use a bin width of 1/51, as that will fit the data best.</p>
 <!-- Part 3c Answer -->
 <div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="fu">aes</span>(<span class="at">x =</span> oxy_mc), <span class="at">col =</span> <span class="st">&quot;black&quot;</span>, <span class="at">binwidth=</span><span class="dv">1</span><span class="sc">/</span><span class="dv">51</span>) <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">6000</span>)) <span class="sc">+</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>p1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">

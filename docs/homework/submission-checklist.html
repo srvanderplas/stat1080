@@ -411,7 +411,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="submission-checklist" class="level1">
 <h1>Submission Checklist</h1>
 <ul class="task-list">
-<li><p><label><input type="checkbox">Check your filename – is it of the form <code>lastname_firstname_homework01.qmd</code>?</label></p></li>
+<li><p><label><input type="checkbox">Check your filename – is it of the form <code>lastname_firstname_homework0x.qmd</code>?</label></p></li>
 <li><p><label><input type="checkbox">Check the author (specified around line 3 of this file) – is your name there?</label></p></li>
 <li><p><label><input type="checkbox">Render your file using the blue arrow at the top of the RStudio text editor window.</label></p>
 <ul class="task-list">
@@ -425,8 +425,10 @@ If the answers do not show up the way you want them, check your markdown formatt
 <li><label><input type="checkbox">Addins -&gt; Style active file</label></li>
 <li><label><input type="checkbox">Addins -&gt; Lint current file</label></li>
 <li><label><input type="checkbox">Address any issues that the lint command raises</label></li>
+<li><label><input type="checkbox">Run the <code>styler</code> addon to style/format the file</label></li>
+<li><label><input type="checkbox">Run the <code>lintr</code> style checks again. It is acceptable to have commented code notes.</label></li>
 </ul></li>
-<li><p><label><input type="checkbox">Render your file again, to check that the <code>styler</code> and <code>lintr</code> addons didn’t mess up any formatting.</label></p></li>
+<li><p><label><input type="checkbox">Render your file again, to check that the <code>styler</code> and <code>lintr</code> addons didn’t mess up any formatting and to ensure that your file still renders.</label></p></li>
 <li><p><label><input type="checkbox">Upload your <strong>qmd</strong> file (NOT the html file) to Canvas</label></p></li>
 <li><p><label><input type="checkbox">Double-check your submission - is the file you uploaded the one you want to be graded?</label></p></li>
 </ul>

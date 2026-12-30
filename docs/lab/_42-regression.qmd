@@ -5,6 +5,25 @@ error: true
 ---
 
 
+```{r}
+#| echo: false
+
+if(!"dplyr" %in% installed.packages()) {
+  install.packages("dplyr")
+}
+if(!"tidyr" %in% installed.packages()) {
+  install.packages("tidyr")
+}
+if(!"ggplot2" %in% installed.packages()) {
+  install.packages("ggplot2")
+}
+# If any of these commands produce an error, contact your instructor/TA for help
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+```
+
+
 
 Captain Ahab has become convinced that the elusive whale Moby Dick is harboring a stowaway named Ishmael, who somehow keeps escaping every encounter. The Pequod's crew records daily observations in hopes of predicting how far Moby Dick travels while searching for Ishmael.
 
@@ -20,7 +39,7 @@ fog	| Average fog density index (0-10)
 day	| Day of voyage
 
 ```{r}
-voyage <- read.csv("https://srvanderplas.github.io/stat1080/lab/regression_ahab.csv")
+voyage <- read.csv("https://raw.githubusercontent.com/srvanderplas/stat1080/refs/heads/main/lab/regression_ahab.csv")
 ```
 
 # Simple Linear Regression

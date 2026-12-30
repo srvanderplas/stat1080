@@ -1,6 +1,6 @@
 ---
 title: "Homework 1 - STAT 1080"
-author: "(Put Name Here)"
+author: "Firstname Lastname"
 editor: source
 format: 
   html:
@@ -10,6 +10,22 @@ execute:
   warning: false
   message: false
 ---
+
+```{r}
+if (!"pak" %in% installed.packages()) {
+  install.packages("pak")
+  library(pak)
+}
+if (!"stat1080r" %in% installed.packages()) {
+  pak::pak("beanb2/stat1080r")
+}
+if (!"tidyverse" %in% installed.packages()) {
+  pak::pak("tidyverse")
+}
+library(stat1080r)
+library(tidyverse)
+```
+
 
 ## Introduction
 
@@ -32,9 +48,6 @@ This problem will make use of the cereals dataset.
 The code below shows you how to look at the first six rows of that dataset. 
 
 ```{r}
-library(tidyverse)
-library(stat1080r)
-
 head(cereal)
 ```
 
@@ -130,7 +143,7 @@ Please ensure that the provided code prints a `TRUE` statement when the document
 <!-- Part 1c Answer -->
 
 ```{r}
-weight_u <- cereal |> 
+weight_u <- cereal |>
   pull(Weight) |>
   unique()
 
@@ -234,7 +247,7 @@ Arrange cereals_man using the average sugar content in descending order.
 <!-- Part 2a Answer -->
 
 ```{r}
-## cereals_man <- cereal |> 
+## cereals_man <- cereal |>
 ##   filter(#...#) |> # remove rows with missing Sugar information
 ##   group_by(#...#) |> # group by Manufacturer
 ##   summarize(sugars_mean = #...#,
@@ -259,8 +272,8 @@ Your final answer should match the `hw1_sol[["cereals_shelf"]]` exactly.
 <!-- Part 2b Answer -->
 
 ```{r}
-# Adapt the code from the previous problem. This time using a 
-# different grouping variable. 
+# Adapt the code from the previous problem. This time using a
+# different grouping variable.
 ## cereals_shelf <- #...#
 
 ## all.equal(cereals_shelf, hw1_sol[["cereals_shelf"]])
@@ -313,7 +326,7 @@ To complete this problem, you must:
 <!-- Part 2e Answer -->
 
 ```{r}
-#...#
+# ...#
 ```
 
 **Answer:** 
@@ -350,8 +363,10 @@ If the answers do not show up the way you want them, check your markdown formatt
     - [ ] Addins -> Style active file
     - [ ] Addins -> Lint current file
     - [ ] Address any issues that the lint command raises
+    - [ ] Run the `styler` addon to style/format the file
+    - [ ] Run the `lintr` style checks again. It is acceptable to have commented code notes.
 
-- [ ] Render your file again, to check that the `styler` and `lintr` addons didn't mess up any formatting. 
+- [ ] Render your file again, to check that the `styler` and `lintr` addons didn't mess up any formatting and to ensure that your file still renders.
 
 - [ ] Upload your **qmd** file (NOT the html file) to Canvas
 

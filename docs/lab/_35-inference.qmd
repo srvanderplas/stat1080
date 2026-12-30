@@ -5,6 +5,29 @@ embed-resources: true
 format: html
 ---
 
+
+```{r}
+#| echo: false
+
+if(!"dplyr" %in% installed.packages()) {
+  install.packages("dplyr")
+}
+if(!"tidyr" %in% installed.packages()) {
+  install.packages("tidyr")
+}
+if(!"stringr" %in% installed.packages()) {
+  install.packages("stringr")
+}
+if(!"ggplot2" %in% installed.packages()) {
+  install.packages("ggplot2")
+}
+# If any of these commands produce an error, contact your instructor/TA for help
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(ggplot2)
+```
+
 [The Great Emu War](http://www.todayifoundout.com/index.php/2014/01/great-emu-war-1932/) occurred between November 2 and December 10, 1932 in the Campion district of western Australia.
 In the wake of WWI, veterans were given land to farm in the region with the goal of increasing the economic output of the region. 
 Previously, this land was part of an Emu seasonal migration zone between the drier interior region and the coast. 
@@ -112,7 +135,7 @@ casualty_rate_p <- ##...##
 ## Machine Gun Range
 
 The Emus were reported to understand the range of the machine guns. 
-While learning in most animals takes place from repeated exposure, we might imagine instead that the Emus designed an observational study and have the ability to precisely measure the range of the machine guns.^[Emus are said to be related to very intelligent dinosaurs such as Velociraptors. Jurassic Park demonstrated the intelligence of the species; we should not underestimate their descendants.].
+While learning in most animals takes place from repeated exposure, we might imagine instead that the Emus designed an observational study and have the ability to precisely measure the range of the machine guns.^[Emus are said to be related to very intelligent dinosaurs such as Velociraptors. Jurassic Park demonstrated the intelligence of the animals in this clade; we should not underestimate their descendants.].
 Over 53 bursts of machine gun fire, the mean range of the machine gun was measured to be 1553 yd (SD = 204.74). 
 
 ## Experimental design

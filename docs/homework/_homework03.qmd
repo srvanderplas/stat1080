@@ -1,6 +1,6 @@
 ---
 title: "Homework 3 - STAT 1080"
-author: "(Put Name Here)"
+author: "Firstname Lastname"
 editor: source
 format: 
   html:
@@ -10,6 +10,22 @@ execute:
   warning: false
   message: false
 ---
+
+```{r}
+if (!"pak" %in% installed.packages()) {
+  install.packages("pak")
+  library(pak)
+}
+if (!"stat1080r" %in% installed.packages()) {
+  pak::pak("beanb2/stat1080r")
+}
+if (!"tidyverse" %in% installed.packages()) {
+  pak::pak("tidyverse")
+}
+library(stat1080r)
+library(tidyverse)
+```
+
 
 This assignment is intended to give you experience programming and analyzing random variables in R and using those random variables to conduct statistical inference. 
 You won’t need to bring in your own datasets—everything you need comes from R packages. 
@@ -35,9 +51,6 @@ Our goal in this problem is to identify the mistake in the dataset using summary
 For this, we will compare summary statistics from the `cereal` and `cereal_infected` datasets. 
 
 ```{r}
-library(tidyverse)
-library(stat1080r)
-
 head(cereal_infected)
 glimpse(cereal_infected)
 ```
@@ -540,8 +553,10 @@ If the answers do not show up the way you want them, check your markdown formatt
     - [ ] Addins -> Style active file
     - [ ] Addins -> Lint current file
     - [ ] Address any issues that the lint command raises
+    - [ ] Run the `styler` addon to style/format the file
+    - [ ] Run the `lintr` style checks again. It is acceptable to have commented code notes.
 
-- [ ] Render your file again, to check that the `styler` and `lintr` addons didn't mess up any formatting. 
+- [ ] Render your file again, to check that the `styler` and `lintr` addons didn't mess up any formatting and to ensure that your file still renders.
 
 - [ ] Upload your **qmd** file (NOT the html file) to Canvas
 
