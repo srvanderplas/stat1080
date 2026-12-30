@@ -12,6 +12,24 @@ output_file <- "~/Documents/USU/Class/Stat1080-2027A/homework/project-demo/data/
 
 yesterday <- as_date(now(tzone = timezone)) - days(1)
 
+null_data_spec <- tibble(date = NA_Date_, tmin = NA_real_, tmax = NA_real_) |>
+  filter(!is.na(date))
+
+# Get existing data, updating the date if necessary
+if (file.exists(output_file)) {
+  historical <- read_csv(
+    output_file,
+    col_names = c("date", "tmin", "tmax"),
+    col_types = "Ddd",
+    show_col_types = F,
+    skip = 1
+  ) |>
+    full_join(null_data_spec)
+} else {
+  historical <- null_data_spec
+}
+
+
 # Retrieve temperature data
 weather <- request(
   "https://api.open-meteo.com/v1/forecast"
@@ -34,19 +52,13 @@ temperature <- tibble(
   tmax = weather$daily$temperature_2m_max
 ) |>
   filter(date == yesterday)
-t
-# Append to existing data, updating the date if necessary
-if (file.exists(output_file)) {
-  historical <- read_csv(
-    output_file,
-    show_col_types = FALSE
-  )
-  
-  temperature <- bind_rows(historical, temperature) |>
-    arrange(date) |>
-    distinct(date, .keep_all = FALSE)
-}
 
-write_csv(temperature, output_file)
+tempout <- bind_rows(historical, temperature) |>
+  group_by(date) |> 
+  fill(c(tmin, tmax), .direction = "downup") |>
+  unique()
+
+
+write_csv(tempout, output_file)
 
 print(temperature)
