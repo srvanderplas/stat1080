@@ -275,7 +275,7 @@ schedule:
     prepare: |
         - [ ] (for Mon) [9.1.p - Reading Check: Continuous Probability](https://usu.instructure.com/courses/830547/quizzes/1524471){target="_blank"}
         - [ ] (for Wed) [9.2.p - Reading Check: Connecting Data and Probability](https://usu.instructure.com/courses/830547/quizzes/1524458){target="_blank"}
-        - [ ] [Project Visualizations](https://usu.instructure.com/courses/830547/assignments/5290607){target="_blank"}. Follow the [Project Setup instructions](../homework/project-setup.qmd) first.
+        - [ ] [Project Visualizations](https://usu.instructure.com/courses/830547/assignments/5290607){target="_blank"}. 
         - [ ] Continue looking at [Homework 2](https://usu.instructure.com/courses/830547/assignments/5290612) [qmd template](../homework/_homework02.qmd) [html](../homework/homework02.qmd)
     class1: |
         - [9.1.a - Attendance Quiz](https://usu.instructure.com/courses/830547/quizzes/1524390){target="_blank"}
@@ -356,7 +356,7 @@ schedule:
         - [12.1.i - Activity: Confidence Intervals and Hypothesis Testing](https://usu.instructure.com/courses/830547/quizzes/1524456){target="_blank"} [quarto template](../activity/_34-hypothesis-testing.qmd){target="_blank"}, [html](../activity/34-hypothesis-testing.qmd){target="_blank"}
     class2: |
         - [12.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532628/){target="_blank"}
-        - Project Work Day: Inference and Statistical Tests [sample data CSV](../homework/sample-project-data.csv), [sample analysis code](../homework/project-code-demo.R)
+        - Project Work Day: Inference and Statistical Tests [sample data CSV](../project/sample-project-data.csv), [sample analysis code](../project/project-code-demo.R)
     class3: |
         - [12.3.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532629/){target="_blank"}
         - [12.3.L Lab: Statistical Inference](https://usu.instructure.com/courses/830547/assignments/5465506){target="_blank"} [quarto template](../lab/_35-inference.qmd){target="_blank"}, [html preview](../lab/35-inference.qmd){target="_blank"}

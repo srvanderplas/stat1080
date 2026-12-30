@@ -27,3 +27,7 @@ title: "Project Setup Instructions"
   - Linux: I'm not aware of any file manager that hides these by default, but if yours does, download a better one – Dolphin (KDE) works nicely.
 
 :::
+
+## Download and Setup
+
+3. Download the [project zip template](project-template.zip){target="_blank"}. Some computers block zip file downloads, so if nothing happens, go to your download manager in your browser and see if it says anything about a blocked download. You can also try going to github
