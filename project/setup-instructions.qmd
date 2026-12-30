@@ -1,0 +1,29 @@
+---
+title: "Project Setup Instructions"
+---
+
+# Prepare
+
+1. Create a Stat1080 folder for all of your work in the course, if you haven't already. Store it somewhere you will be able to find it again (ideally, not in Downloads)
+
+2. Set your operating system to show file extensions as part of the file name.    
+
+::: {.callout collapse=true}
+
+## Instructions by Operating System 
+
+  - Windows instructions
+
+    1.  In the search box on the taskbar, type **file explorer**, and in the search results, select **File Explorer**.
+
+    2.  In File Explorer, select **View** \> **Show** \> **File name extensions**.
+
+        ![Screenshot showing the location of File name extension](https://support.microsoft.com/en-us/windows/media/filenameextensions.png){alt="Screenshot showing the location of File name extension"}
+
+  - [Mac instructions](https://support.apple.com/guide/mac-help/show-or-hide-filename-extensions-on-mac-mchlp2304/mac){target="_blank"}
+
+  - Chromebook instructions: Shift + Alt + M will open your file manager. It seems like chromebooks show file extensions, but if yours does not, look through the file manager menu/settings for an option to enable that.
+
+  - Linux: I'm not aware of any file manager that hides these by default, but if yours does, download a better one – Dolphin (KDE) works nicely.
+
+:::
