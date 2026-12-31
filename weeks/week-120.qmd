@@ -21,7 +21,7 @@ April 05-11, 2027
 ## 🐪️ Wednesday 🐦‍⬛ 
 
 - [12.2.a - Attendance Quiz](https://usu.instructure.com/courses/830547/assignments/5532628/){target="_blank"}
-- Project Work Day: Inference and Statistical Tests [sample data CSV](../homework/sample-project-data.csv), [sample analysis code](../homework/project-code-demo.R)
+- Project Work Day: Inference and Statistical Tests [sample data CSV](../project/sample-project-data.csv), [sample analysis code](../project/project-code-demo.R)
 
 
 ## 🎉 Friday 🥳

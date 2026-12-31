@@ -1,0 +1,138 @@
+---
+title: "Personal Data Collection Project"
+author: "Susan Vanderplas"
+editor: source
+format: 
+  html:
+    self-contained: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+```{r}
+#| label: setup
+#| echo: false
+#| include: false
+
+library(tidyverse)
+```
+
+
+# Introduction
+
+## Motivation
+<!-- Please describe in a few short paragraphs why you will measure to measure the things you chose to measure. What is your motivation for this project? -->
+
+Several years ago, I was diagnosed with an allergic condition that causes me to occasionally break out in hives, but I also have seasonal allergies and asthma. As I'm new to Cache Valley, I am interested to know how my allergy symptoms relate to cold, air quality, sleep, and physical activity. 
+
+## Variables
+
+<!-- Provide details about each variable, including the measurement process and the units of measure. -->
+<!-- As you select your variables, consider what will happen if you are injured (and cannot e.g. exercise). You should collect additional variables to ensure you will meet the project requirements even in the case of injury or illness. -->
+<!-- You can talk about each of the variables in an itemized list using the following template. -->
+To assess the impact of lifestyle and environmental factors on my allergy symptoms, I will track the following variables daily: 
+
+- **Steps** (quantitative): This will be measured by my Pebble Time 2 smart watch. I will transfer the data periodically to my spreadsheet. 
+- **Sleep (minutes)** (quantitative): Sleep As Android estimates sleep start/end from phone activity, lighting, and smart watch measurements. I will manually transfer this information into the spreadsheet on a daily basis. 
+- **Air quality** (quantitative): I will use a script written by Copilot to get air quality data from the Smithfield, UT monitoring station run by the Utah Department of Environmental Quality (https://air.utah.gov/csvFeed.php?id=sm). My computer will be set to run this script at noon every day and update the CSV file for air quality. I will use separate CSV files for automatically recorded information, and then merge the data together using R. The script will collect ozone (ppm), pm2.5 ($\mu g/m^3$), and pm10 ($\mu g/m^3$). I will also get the overall air quality from the WAQI API (https://aqicn.org/city/utah/cache/smithfield/); this involves 24-hour rolling averages and other details that I don't want to have to calculate on my own. 
+
+- **Temperature** (quantitative): I will use a script written by Copilot to get minimum and maximum temperature ($^\circ F$) for the previous day from OpenMeteo's weather API. My computer will be set to run this script at noon every day and update the CSV file for air quality. I will use separate CSV files for automatically recorded information, and then merge the data together using R.   
+
+- **Skin_allergy** (qualitative): This will be measured on a 1=low to 5=high scale, where 1 is minimal symptoms and 5 is a systematic hive outbreak. 
+
+- **Eyes_allergy** (qualitative): This will be measured on a 1=low to 5=high scale, where 1 is no itching or watery eyes and 5 is extremely disruptive symptoms, including severe itching or severely watery eyes. 
+
+- **Resp_allergy** (qualitative): This will assess the impact of any respiratory symptoms on a 1=low to 5=high scale. 1 indicates no lifestyle impacts, 2 is mild congestion or drainage, 3 is intermittent coughing, moderate congestion or drainage, and difficulty with physical activity, 4 is frequent coughing and/or severe congestion or drainage and limited physical activity, and 5 is severe coughing and serious impacts to physical activity. 
+
+# Variable Summaries
+
+<!-- Please report various statistical summaries of your project, this includes things such as:   -->
+
+<!-- - The means and standard deviations of quantitative variables, and the proportions for qualitative variables. -->
+<!-- - The total number of observations for each variable and the proportion of missing values as applicable. -->
+
+<!-- Note that you must use R code to show how these quantities were calculated, though you should write these quantities in rounded form in the text to make them easier to read.  -->
+
+```{r}
+# Read in your dataset from the data folder. 
+## mydata <- read_csv("data/filename.csv")
+
+```
+
+```{r}
+# Code here for statistical summaries: 
+
+```
+
+*Replace this text with descriptions of why each summary is meaningful for your report, discussing any anomalies in your data that may be problematic during the visualization or analysis steps.*
+
+# Visuals
+
+<!-- You need to include at least two separate visuals of your data, though you may have more. -->
+<!-- All variables need to be visualized in some for at least once. -->
+<!-- At least one visual should be a time series plot of at least one of your variables. -->
+<!-- Your visualizations must include at least one scatterplot or violin plot (with multiple factors) showing the relationship between two variables (this plot may not be a time series plot). If you have many overlapping observations, you should use geom_jitter instead of geom_point. -->
+
+```{r}
+#| fig-cap: "Each figure should have a caption that describes the x and y axes (what variables are shown), the plot type, and the main finding from the plot."
+# Make a new R chunk for every visual you need to create. 
+
+
+```
+
+*Replace this text with a description of what each table or visual tells you and why they are meaningful to include in your report.* 
+
+# Models or tests
+<!-- You need to try to (1) conduct one hypothesis test using either p-values or confidence intervals AND/OR (2) create one linear regression model where you try to predict one variable using another or you check to see if two variables are related to each other. -->
+<!-- This section can be as simple as checking to see if two of your variables are related over time using a linear regression (make sure your variables are in proper date-time format!), though you are welcome to do something more complex if you wish. -->
+<!-- You *must* use tests which have been discussed in class -- a t-test, linear regression, or multiple regression are all reasonable. Do NOT use cor.test unless you are prepared to explain to me exactly how the test works and why you used it over a linear regression. -->
+
+*Replace this text with the purpose of your test.*
+
+$H_0:$ *replace with your null hypothesis, in words and/or symbols.*
+
+$H_A:$ *replace with your alternate hypothesis, in words and/or symbols.*
+
+```{r}
+# You can put the code to evaluate your statistical test or your linear model here.
+
+```
+
+<!-- You must correctly interpret your test or model in the context of the data.  -->
+*Replace this text with an interpretation of whatever test or model you create.*
+
+# Additional Items (optional)
+This section is not necessary, but you are welcome to add other elements to this report as you want. Be creative! 
+
+# Conclusions
+<!-- Summarize the things you learned from this project.  -->
+<!-- What did you learn from the data and test? -->
+
+<!-- What did you learn from recording data over the course of the semester?  -->
+
+<!-- What did you learn from this course, in terms of appropriate methods for collecting, analyzing, and interpreting numerical information?  -->
+
+<!-- How will (or, will) this project change the way you make decisions in the future? -->
+
+
+
+Final Notes:
+
+- Ensure that your file compiles without errors
+- Ensure that your project lives in a "project" folder, which has one subfolder, "data". The project folder should contain only the following files: `lastname_firstname_proposal.qmd`, `lastname_firstname.qmd`, `data/mydata.csv`, `submission-checklist.qmd` (optional), `project.Rproj` (optional)
+  ./project -- <- Main folder
+  -- ./project.Rproj -- <- the RStudio project file
+  -- ./README.md -- <- contains the description of all of the check-ins and submission stages for the project. 
+  -- ./lastname_firstname.qmd -- <- your project qmd file (lastname, firstname should be your name, not placeholders)
+  -- ./_submission-checklist.qmd -- <- submission checklist qmd file
+  -- ./data -- <- Data subfolder
+  -- -- data.csv -- <- Your CSV file with your data
+  
+# AI Disclosure
+
+## Data Gathering
+
+I asked Copilot (2026-12-29) to generate a script that I can run to collect data automatically. 
+
+The prompts and output are provided in `data/proposal-ai-disclosure.txt`. 
